@@ -1,9 +1,17 @@
 name: 📚 English Lesson Feedback
+# 실행 목록에 누가 불렀는지 보인다: worker(정시 트리거) / manual(버튼) / 예비(schedule)
+# 아래 '정시 트리거 감시' 단계가 이 이름 끝의 'worker' 를 센다 — 형식을 바꾸면 그 단계도 같이 고칠 것.
+run-name: "📚 English Lesson Feedback · ${{ github.event_name == 'schedule' && '예비(schedule)' || inputs.trigger || 'manual' }}"
 on:
+  # ⏰ 정시 실행은 GitHub schedule 이 아니라 Cloudflare Worker 가 맡는다 (2026-12-04~).
+  #    GitHub schedule 은 이 저장소에서 6~21시간 늦거나 반나절 넘게 안 돌았다(2026-12-01~03 실측: 15시간·21시간·14시간+).
+  #    make-money 저장소의 ops/cron-trigger/ (Worker 'make-money-cron')가 평일 09:40·10:40·13:40 KST 에
+  #    이 워크플로를 workflow_dispatch(trigger=worker)로 부른다. 새 녹음이 없으면 알림 없이 끝나므로 여러 번 불러도 된다.
+  #    Punctual runs come from a Cloudflare Worker cron (make-money repo, ops/cron-trigger); this schedule is only the fallback.
   schedule:
-    # UTC 00:10 = KST 09:10 (월~금)
-    # ※ GitHub Actions 무료 cron은 지연이 크다 → 실제 실행 KST 13:20~14:40 경 (2026-10 최근 10회 실측)
-    - cron: '10 0 * * 1-5'
+    # 예비 / fallback — UTC 05:10 = KST 14:10 (월~금, 실제 시작은 더 늦다). Worker 3회 뒤에 돌아 늦게 올라온 녹음을 줍고,
+    # 최근 30시간 동안 Worker 가 한 번도 안 왔으면 텔레그램으로 알린다(맨 아래 감시 단계).
+    - cron: '10 5 * * 1-5'
 
   workflow_dispatch:
     inputs:
@@ -21,12 +29,19 @@ on:
         default: 'auto'
         type: choice
         options: ['auto', 'yes', 'no']
+      trigger:
+        description: '호출 출처 표시 (worker = 정시 트리거 / manual = 사람) — 실행 이름에만 쓰인다'
+        required: false
+        default: 'manual'
 permissions:
   contents: write
-# 🛡️ 중복 실행 방지: 버튼을 여러 번 눌러도 마지막 1개만 실행
+  actions: read   # 감시 단계가 실행 목록을 읽는다
+# 🛡️ 겹치면 앞 실행을 끝까지 두고 뒤 실행이 기다린다(대기는 마지막 1개만 남는다).
+#    정시 트리거가 하루 여러 번 오므로, 앞 실행을 취소하면 처리 도중 끊겨 '실패' 알림·중복 메일이 날 수 있다.
+#    기다린 실행은 아래 checkout 이 최신 main 을 받으므로 '새 녹음 없음'으로 조용히 끝난다.
 concurrency:
   group: english-feedback
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   process-lesson:
     runs-on: ubuntu-latest
@@ -42,6 +57,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          # 브랜치 끝(시작 시점의 최신)을 받는다 — 기본값은 '불린 시점'의 커밋이라, 기다리던 실행이
+          # 앞 실행의 처리 기록(docs/processed.txt)을 못 보고 push 도 거절당한다.
+          ref: ${{ github.ref }}
       - name: 🐍 Python 설정
         uses: actions/setup-python@v5
         with:
@@ -95,6 +113,28 @@ jobs:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           DRIVE_DONE_FOLDER_ID: ${{ secrets.DRIVE_DONE_FOLDER_ID }}
+
+      # 정시 트리거 감시 — 예비(schedule) 실행에서만. 최근 30시간 안에 worker 가 부른 실행이 0건이면 알린다.
+      # (30시간 = 예비 실행이 다음 날 새벽으로 밀려도 전날 Worker 실행이 창 안에 들어온다. 월요일도 같은 날 아침 실행이 잡힌다.)
+      # 조회 자체가 실패하면 알리지 않고 이 단계만 실패로 남는다(오경보 방지).
+      - name: 👀 정시 트리거 감시 (예비 실행에서만)
+        if: always() && github.event_name == 'schedule'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          since=$(date -u -d '30 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow english-feedback.yml --event workflow_dispatch \
+                --created ">=$since" --limit 50 --json displayTitle \
+                --jq '[.[] | select(.displayTitle | endswith("· worker"))] | length')
+          echo "최근 30시간 worker 실행: ${n}건 (기준 $since)"
+          if [ "$n" = "0" ]; then
+            curl -s -X POST "https://telegram-notify-hub.dk0327.workers.dev/send" \
+              -H "X-Notify-Secret: $KNH_SEND_SECRET" -H "Content-Type: application/json" \
+              -d '{"channel":"telegram","text":"⚠️ 전화영어 정시 트리거가 30시간 동안 오지 않았습니다 — 예비 실행은 돌았습니다. 토큰 만료·권한을 확인하세요 (make-money 저장소 ops/cron-trigger/README.md)"}' || true
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KNH_SEND_SECRET: ${{ secrets.KNH_SEND_SECRET }}
 
       # 처리 실패·시간 초과(취소) 시 텔레그램으로 알림 (조용히 죽는 것 방지)
       # failure() 만으로는 15분 시간 초과로 '취소'된 실행에 알림이 가지 않았다 (08-05·08-17·08-21·09-23 수업 누락)
