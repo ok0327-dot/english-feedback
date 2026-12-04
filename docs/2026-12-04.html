@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+    <title>전화영어 복습 - 2026년 12월 04일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans KR',sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.75;min-height:100vh}
+        .header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-bottom:1px solid rgba(255,255,255,.06);padding:48px 24px 40px;text-align:center}
+        .header-date{font-size:13px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .header h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:16px}
+        .header-meta{display:flex;justify-content:center;gap:24px;font-size:14px;color:#64748b}
+        .header-meta span{display:flex;align-items:center;gap:6px}
+        .cta-section{text-align:center;padding:40px 24px}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:16px;font-weight:600;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:50px;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.35)}
+        .cta-btn svg{width:20px;height:20px}
+        .cta-sub{margin-top:12px;font-size:13px;color:#64748b}
+        .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#38bdf8;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid rgba(56,189,248,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:1000}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .container{max-width:720px;margin:0 auto;padding:0 24px 80px}
+        .tabs{display:flex;gap:4px;background:#1a1a24;padding:4px;border-radius:12px;margin-bottom:32px}
+        .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:500;color:#64748b;background:0 0;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+        .tab.active{background:#262636;color:#f1f5f9}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .feedback h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .feedback h2:first-child{margin-top:0}
+        .feedback p{margin:8px 0;color:#cbd5e1}
+        .feedback .item{padding:6px 0 6px 16px;border-left:2px solid #334155;margin:6px 0;color:#cbd5e1}
+        .feedback .numbered{padding:8px 0 8px 16px;color:#cbd5e1}
+        .feedback .numbered strong{color:#38bdf8}
+        .feedback strong{color:#f1f5f9}
+        .feedback code{background:#1e293b;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#38bdf8}
+        .feedback table{width:100%;border-collapse:collapse;margin:12px 0}
+        .feedback th,.feedback td{padding:10px 14px;text-align:left;border-bottom:1px solid #262636}
+        .feedback th{color:#94a3b8;font-weight:500;font-size:13px}
+        .feedback td{color:#cbd5e1}
+        .arrow{color:#38bdf8;font-weight:700}
+        .transcript{background:#1a1a24;border-radius:12px;padding:28px;font-size:14px;line-height:2;color:#94a3b8;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Noto Sans KR',monospace}
+        .transcript .tutor{color:#38bdf8}
+        .transcript .student{color:#a78bfa}
+        @media(max-width:640px){.header{padding:32px 16px}.header h1{font-size:22px}.cta-btn{padding:14px 28px;font-size:15px}.container{padding:0 16px 60px}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-date">2026년 12월 04일</div>
+        <h1>📚 전화영어 복습</h1>
+        <div class="header-meta">
+            <span>⏱ 22분 4초</span>
+            <span>🎙 전화영어_025180304_20261204080012.m4a</span>
+        </div>
+    </div>
+    <div class="cta-section">
+        <button class="cta-btn" onclick="startReview()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Gemini에서 복습 대화 시작하기
+        </button>
+        <div class="cta-sub">클릭하면 프롬프트가 복사되고 Gemini가 열립니다</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">📋 AI 피드백</button>
+            <button class="tab" onclick="switchTab('transcript')">🎙 수업 전사</button>
+        </div>
+        <div id="tab-feedback" class="tab-content active">
+            <div class="feedback"><p><strong>Topic: Cultural Understanding – Personal Space at Work and in Public</strong></p>
+<br>
+<br>
+<p><strong>1. 📊 오늘의 대화 요약 (Summary)</strong></p>
+<br>
+<div class="item">이번 주말에 부모님 댁에 가서 김장을 돕는다는 이야기로 가볍게 시작했어요.</div>
+<div class="item">Daily Topic 교재의 'Personal Space' 단원에서 사무실 사진을 묘사했어요. 이어서 다음 이야기를 나눴어요.</div>
+<div class="item">회사에서 동료와의 거리와 신체 접촉</div>
+<div class="item">30년 전과 지금의 한국 문화 변화</div>
+<div class="item">붐비는 지하철에서의 매너 (백팩을 앞으로 메는 습관)</div>
+<div class="item">불편하게 하는 동료가 있을 때 <strong>정중하지만 분명하게 말하기 <span class="arrow">→</span> 회사 신고 채널 쓰기 <span class="arrow">→</span> 자리 옮기기</strong></div>
+<div class="item">튜터가 캐나다(약 1m)와 중남미(팔꿈치~손 거리)의 personal space 기준을 소개했어요. 마지막에는 교재 Power Verb 8을 다른 교재로 바꾸는 문제를 상의했어요.</div>
+<br>
+<br>
+<p><strong>2. 💬 유창성 업그레이드 (Fluency & Natural Flow)</strong></p>
+<br>
+<p><strong>① 준비됐다고 말할 때</strong></p>
+<div class="item">❌ <strong>As Said:</strong> "Oh, I prepare, I'm prepared now."</div>
+<div class="item">✅ <strong>Natural:</strong> "Oh, I'm all set."</div>
+<div class="item">💎 <strong>Professional:</strong> "I have it ready, so we can start whenever you're ready."</div>
+<div class="item">💡 <strong>코칭 포인트:</strong></div>
+<p>Joey fixed it himself ("I'm prepared now"), which is great! But "I'm all set" is the go-to phrase for "I'm ready." It's short, relaxed, and sounds very natural.</p>
+<p><span class="arrow">→</span> 스스로 "I'm prepared now"로 고친 건 아주 좋았어요! 그런데 원어민은 '준비 끝!'을 말할 때 "I'm all set"을 가장 많이 써요. 짧고 편안해서 바로 튀어나오게 입에 붙여 두세요.</p>
+<br>
+<p><strong>② 김치가 한국인에게 중요하다고 말할 때</strong></p>
+<div class="item">❌ <strong>As Said:</strong> "Yeah, we helped with kimchi because kimchi is so important food in Korean person, people."</div>
+<div class="item">✅ <strong>Natural:</strong> "Kimchi is a really big part of Korean culture."</div>
+<div class="item">💎 <strong>Professional:</strong> "Kimchi holds a special place in Korean food culture."</div>
+<div class="item">💡 <strong>코칭 포인트:</strong></div>
+<p>Instead of searching for the right word for "Korean people," say "a big part of ___ culture." It's one ready-made chunk, so you don't get stuck.</p>
+<p><span class="arrow">→</span> '한국 사람에게'를 정확히 말하려고 고민하지 마세요. "a big part of ___ culture"를 통째로 쓰면 돼요. 이미 완성된 덩어리라서 말이 막히지 않아요.</p>
+<br>
+<p><strong>③ '모든 사람이 ~해 보여요'라고 말할 때</strong></p>
+<div class="item">❌ <strong>As Said:</strong> "Every people is focused and serious and bright."</div>
+<div class="item">✅ <strong>Natural:</strong> "Everyone looks focused and serious."</div>
+<div class="item">💎 <strong>Professional:</strong> "Everyone in the meeting seems engaged and focused."</div>
+<div class="item">💡 <strong>코칭 포인트:</strong></div>
+<p>"Every people" sounds strange to native ears. Just say "everyone" as one word. It goes with "is / looks," just like talking about one person.</p>
+<p><span class="arrow">→</span> "every people"은 원어민 귀에 어색하게 들려요. '모든 사람'은 <strong>everyone</strong> 한 단어로 말하세요. 뒤에는 한 사람 이야기할 때처럼 is, looks가 붙어요. Joey가 오늘 "every people"을 여러 번 말했으니, <strong>Everyone looks ~</strong> 를 통째로 입에 붙여 두세요.</p>
+<br>
+<p><strong>④ 예외를 말할 때 (농담 포함)</strong></p>
+<div class="item">❌ <strong>As Said:</strong> "Yes, but the one exception situation, if that stranger guy is the biggest rich, it's possible."</div>
+<div class="item">✅ <strong>Natural:</strong> "The only exception is if that stranger is super rich. Just kidding!"</div>
+<div class="item">💎 <strong>Professional:</strong> "The only exception would be if the person were a key client."</div>
+<div class="item">💡 <strong>코칭 포인트:</strong></div>
+<p>"The only exception is if…" is a perfect chunk for adding a condition. It sounds organized, and it makes your joke land better.</p>
+<p><span class="arrow">→</span> "The only exception is if…"(유일한 예외는 ~일 때예요)는 조건을 붙일 때 쓰기 좋은 덩어리예요. 말이 정돈되어 들리고, 농담도 더 잘 살아나요.</p>
+<br>
+<br>
+<p><strong>3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)</strong></p>
+<br>
+<p>Category: verb tense</p>
+<p>🎯 오늘의 패턴: 때에 따라 모양이 달라져요.</p>
+<div class="item"><strong>앞으로 할 일</strong>: will</div>
+<div class="item"><strong>평소에 늘 하는 일</strong>: 지금 모양 (move, watch)</div>
+<div class="item"><strong>예전부터 지금까지 바뀐 일</strong>: has changed</div>
+<br>
+<p>Joey는 이 셋을 습관처럼 지난 일 모양(helped, watched)으로 말하는 버릇이 있어요!</p>
+<br>
+<p>앞으로 할 일이나 평소에 늘 있는 일을 말하면서 <strong>이미 끝난 일처럼 -ed를 붙이는</strong> 경우가 많았어요. 그러면 원어민 귀에는 "어? 벌써 했다고?"처럼 들려서 헷갈려요.</p>
+<br>
+<table>
+<tr><th>❌ 원문 (As Said)</th><th>✅ 교정 (Corrected)</th><th>무엇이 다른가요?</th></tr>
+<tr><td>"So I will visit my parents in Null. And then we helped."</td><td>So I'll visit my parents, and then <strong>we'll help</strong> make kimchi.</td><td>이번 주말에 할 일이니 will</td></tr>
+<tr><td>"So I changed my textbook and, yeah, and start a new textbook."</td><td>So <strong>I'll change</strong> my textbook and <strong>start</strong> a new one.</td><td>오늘 오후에 할 일이니 will</td></tr>
+<tr><td>"But some guys had a noise and moved a lot."</td><td>But some people <strong>make</strong> noise and <strong>move</strong> around a lot.</td><td>지하철에서 늘 보는 일이니 지금 모양</td></tr>
+<tr><td>"Someone watched their clip or video, their phone, without the earphones."</td><td>Some people <strong>watch</strong> videos on their phones without earphones.</td><td>평소에 자주 있는 일이니 지금 모양</td></tr>
+<tr><td>"I'm just moved another seat."</td><td>I just <strong>move</strong> to another seat.</td><td>그럴 때마다 하는 행동이니 지금 모양</td></tr>
+<tr><td>"So, yeah, it is really change our culture."</td><td>It <strong>has really changed</strong> our culture.</td><td>30년 동안 바뀌어서 지금까지 이어지니 has + changed</td></tr>
+</table>
+<br>
+<p>📌 <strong>핵심 규칙:</strong> 말하기 전에 "언제 일이지?" 하고 1초만 생각하세요.</p>
+<div class="item">곧 할 일: <strong>I'll ~</strong></div>
+<div class="item">늘 하는 일: <strong>사전 모양 그대로 (move, watch)</strong></div>
+<div class="item">예전부터 지금까지 바뀐 일: <strong>has changed</strong></div>
+<div class="item">딱 그때 끝난 일: <strong>-ed</strong></div>
+<br>
+<p>🔁 <strong>따라 읽기</strong></p>
+<div class="item">🗣️ "This weekend, I'll visit my parents and we'll help make kimchi."</div>
+<div class="item">🗣️ "Some people watch videos on their phones without earphones."</div>
+<div class="item">🗣️ "Our culture has really changed over the last 30 years."</div>
+<br>
+<br>
+<p><strong>4. 📗 어휘 확장 (Vocabulary Vault)</strong></p>
+<br>
+<p><strong>① acquaintance</strong> /əˈkweɪntəns/ (noun)</p>
+<div class="item">뜻: 아는 사람, 안면이 있는 사람 (친구까지는 아닌 사이)</div>
+<div class="item">실전 예문: "I keep more personal space with new acquaintances, like auditees I've just met."</div>
+<br>
+<p><strong>② gauge</strong> /ɡeɪdʒ/ (verb)</p>
+<div class="item">뜻: (거리·분위기·반응 등을) 가늠하다, 판단하다</div>
+<div class="item">실전 예문: "It's hard to gauge how the team feels about the new audit schedule."</div>
+<br>
+<p><strong>③ cramped</strong> /kræmpt/ (adjective)</p>
+<div class="item">뜻: (공간이) 비좁은, 갑갑한</div>
+<div class="item">실전 예문: "The meeting room was so cramped that we moved to a bigger one."</div>
+<br>
+<p><strong>④ boundary</strong> /ˈbaʊndri/ (noun)</p>
+<div class="item">뜻: 경계선, (사람 사이에 지키는) 선</div>
+<div class="item">실전 예문: "It's important to set clear boundaries with coworkers."</div>
+<br>
+<p><strong>⑤ escalate</strong> /ˈeskəleɪt/ (verb)</p>
+<div class="item">뜻: (문제를) 윗선이나 공식 채널로 올리다</div>
+<div class="item">실전 예문: "If he doesn't stop, I'll escalate it through the company reporting channel."</div>
+<br>
+<br>
+<p><strong>5. 📝 실전 복습 챌린지 (Practice)</strong></p>
+<br>
+<p><strong>Q1. (쉬움)</strong> 튜터가 "준비됐어요?"라고 물었어요. "네, 준비 끝났어요!"라고 짧게 답해 보세요.</p>
+<p>> ✅ <strong>모범 답안:</strong> "Yes, I'm all set!"</p>
+<br>
+<p><strong>Q2. (중간)</strong> 엘리베이터에서 자주 보는 불편한 상황을 말해 보세요. "어떤 사람들은 엘리베이터에서 큰 소리로 통화해요. 모두가 불편해 보여요."</p>
+<p>> ✅ <strong>모범 답안:</strong> "Some people talk loudly on their phones in the elevator. Everyone looks uncomfortable."</p>
+<br>
+<p><strong>Q3. (어려움)</strong> 회의에서 이렇게 말해 보세요. "코로나 이후로 우리 회사 문화가 정말 많이 바뀌었어요. 유일한 예외는 회식 문화예요. 다음 달에 그 부분을 경영진에게 보고할 거예요."</p>
+<p>> ✅ <strong>모범 답안:</strong> "Our company culture has really changed since the pandemic. The only exception is our after-work dinner culture. I'll escalate that issue to management next month."</p>
+<br>
+<br>
+<p><strong>6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)</strong></p>
+<br>
+<p>✨ <strong>Good Job</strong></p>
+<p>> "Oh, yes. The pandemic changed everything."</p>
+<br>
+<p>짧고 분명한 완벽한 문장이에요! '팬데믹이 터졌던 그때'를 말하니까 -ed 모양(changed)이 딱 맞았어요. 그리고 "changed everything"이라는 강한 덩어리로 의견을 한 방에 전달했어요. 이렇게 <strong>짧게 핵심부터 말하고 <span class="arrow">→</span> 이유를 덧붙이는</strong> 흐름이 Joey의 가장 큰 무기예요. 💪</p>
+<br>
+<p>🚀 <strong>내일의 한 문장</strong></p>
+<p>> "Hi teacher! This weekend I helped my parents make kimchi. It was cramped in the kitchen, but I'm all set for the winter now!"</p>
+<br>
+<p>(지난 주말 일은 helped, 지금 상태는 I'm all set이에요. 오늘 배운 '언제 일이지?' 감각을 바로 써 보는 문장이에요.)</p>
+<br>
+<br>
+<p><strong>[성과 지표]</strong></p>
+<br>
+<p>📈 <strong>유창성 점수: 6 / 10</strong></p>
+<br>
+<p><strong>근거</strong></p>
+<div class="item">👍 <strong>강점:</strong></div>
+<div class="item">질문마다 길게 대답하려는 의지가 강했어요.</div>
+<div class="item">사진 묘사에서 사람들의 표정, 거리, 분위기까지 자세히 말했어요.</div>
+<div class="item">직접 겪은 경험(감사실 자리 배치, 회사 신고 채널, 기차에서 백팩을 앞으로 메는 습관)으로 이야기를 풍성하게 만들었어요.</div>
+<div class="item">"Just kidding" 같은 유머로 대화를 살린 것도 훌륭해요.</div>
+<div class="item">🔧 <strong>보완점:</strong></div>
+<div class="item">문장이 길어질수록 "So… that is… yeah… in the meantime…"처럼 말이 꼬이면서 뜻이 흐려지는 구간이 여러 번 있었어요(전사에 [?] 표시가 많았던 부분).</div>
+<div class="item">"In the meantime"을 '그래서/그럴 때'라는 뜻으로 반복해서 쓰는 습관이 있었어요. 이 표현은 원래 '그 사이에'라는 뜻이라 원어민에게는 어색하게 들려요. '그럴 때는'이라고 하고 싶으면 <strong>"In that case, …"</strong> 를 쓰세요.</div>
+<div class="item">"Every people", "Someone don't listen my saying"처럼 사람을 가리키는 말 뒤의 모양도 자주 흔들렸어요. "Everyone looks ~", "Some people don't listen to me" 같은 덩어리로 통째로 익혀 두세요.</div>
+<br>
+<p>🎯 <strong>다음 수업 '원포인트 액션 플랜'</strong></p>
+<p>> <strong>"한 문장 = 한 가지 생각, 시작 전에 '언제 일이지?' 1초 체크"</strong></p>
+<p>> 긴 설명이 필요할 때는 문장을 짧게 끊고 <strong>First, … / Also, … / So, …</strong> 로 이어 가세요. 문장을 시작하기 전에 '앞으로 할 일(I'll) / 늘 하는 일(지금 모양) / 끝난 일(-ed)'만 확인하면 전달력이 확 올라가요!</p></div>
+        </div>
+        <div id="tab-transcript" class="tab-content">
+            <div class="transcript"><span class="student">[Student]</span> Hello teacher, good morning.
+
+<span class="tutor">[Tutor]</span> Hi, Joey. Happy Friday.
+
+<span class="student">[Student]</span> Yeah, finally. It&#x27;s Friday.
+
+<span class="tutor">[Tutor]</span> You get to go home today, which is wonderful. Do you have any plans with the family or are you just going to hang out?
+
+<span class="student">[Student]</span> These days in the wintertime in Korea, people make kimchi.
+
+<span class="tutor">[Tutor]</span> Yes.
+
+<span class="student">[Student]</span> So I will visit my parents in Null. And then we helped. [?]
+
+<span class="tutor">[Tutor]</span> Oh, okay.
+
+<span class="student">[Student]</span> Yeah, we helped with kimchi because kimchi is so important food in Korean person, people.
+
+<span class="tutor">[Tutor]</span> Yes, it&#x27;s part of your history. Well, that sounds like that&#x27;ll be a good way to, a productive way to use your time. Okay, wonderful.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> All right, friend. If you&#x27;re ready, I wanted to ask you, which textbook did you want to work with today?
+
+<span class="student">[Student]</span> Yeah, of course, daily topic, yes.
+
+<span class="tutor">[Tutor]</span> Yeah, okay, yeah, we can go with daily topic, not a problem. Did you need a moment to bring it up? I can wait.
+
+<span class="student">[Student]</span> Oh, I prepare, I&#x27;m prepared now.
+
+<span class="tutor">[Tutor]</span> Oh, thank you, you&#x27;re always efficient. Okay, so today&#x27;s topic is cultural understanding, personal space.
+
+<span class="student">[Student]</span> Yes.
+
+<span class="tutor">[Tutor]</span> And as usual, question one says, what is happening in the picture? I&#x27;m going to get you to take your time and describe the picture in as much detail as possible.
+
+<span class="student">[Student]</span> Okay, I see. I can see a picture, office. And this office, in the office, five co-workers have a meeting on the table. And they are wearing the formal suit and have a meeting. And a woman is showing something on a tablet and another guy is thinking with his hand on his hand, his chin. And they distance is close. So I think the woman is a little uncomfortable in this situation. But she has a smile. And the mood is there. [?] Every people is focused and serious and bright. So it is, I guess it is afternoon or the morning in office situation. I think, yeah.
+
+<span class="tutor">[Tutor]</span> I would agree with you. I think it&#x27;s morning and it&#x27;s definitely spring or summer because the grass is green. Now it&#x27;s brown.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> Okay, that&#x27;s very good. So do you notice the amount of space between the three people in the foreground and then the space between the man and the woman? It&#x27;s different, isn&#x27;t it?
+
+<span class="student">[Student]</span> Oh, yes, they are so close. And that table is so small.
+
+<span class="tutor">[Tutor]</span> Yeah, so they&#x27;re sharing it. Okay.
+
+<span class="student">[Student]</span> I think the woman feels like they&#x27;re uncomfortable in this situation.
+
+<span class="tutor">[Tutor]</span> Really? Yeah, we&#x27;re going to talk about that more today. All right, let&#x27;s get you to read the questions for number two, and we&#x27;ll talk about them.
+
+<span class="student">[Student]</span> Okay. How close do you usually sit to others? Is it acceptable to touch your coworkers? Hmm, I see. [?]
+
+<span class="tutor">[Tutor]</span> So, I&#x27;m going to get you to look at the picture of those three people in the foreground again.
+
+<span class="student">[Student]</span> Uh-huh.
+
+<span class="tutor">[Tutor]</span> And compare it to the amount of space that you would have if you were sitting next to others. Would you have this amount of space? Would you have more? Would you have less?
+
+<span class="student">[Student]</span> I work on an audit team, so the audit team members have a different room. That room is more huge, so I have enough personal space. And when I&#x27;m meeting reservation, that meeting is to also have an attending member, so regular attending member. [?] So usually that is to have a more personal space. But in this picture, every people feel uncomfortable because that is so close and no personal space. And I can see their monitor. Someone walking through. [?]
+
+<span class="tutor">[Tutor]</span> Okay. So you think these people are uncomfortable with the amount of space between them. Oh, okay. That&#x27;s very interesting. All right. Is it acceptable to touch your co-workers?
+
+<span class="student">[Student]</span> No. But it okay. For example, when some people tap on my shoulder or shake a hand or it depends on how to cross my coworker and that coworker is also my friend, it is possible. [?] Yeah, just, yeah, if I have a cross that sit or tap on my shoulder and make a hand, anyway, yeah, it&#x27;s okay. [?] But just my coworker, it is uncomfortable situation.
+
+<span class="tutor">[Tutor]</span> I see. Okay, so what I think I hear you saying, Joey, is that when you are working with people with whom you are familiar, then, you know, tapping you on the shoulder, putting your hand on a shoulder, shaking hands, that&#x27;s okay because you know these people and you trust them.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> Maybe, tell me if I&#x27;m wrong, if you were meeting a new client or making a new acquaintance, you would not touch them and you might have more personal space between you and the new people, yes?
+
+<span class="student">[Student]</span> Yes, but the one exception situation, if that stranger guy is the biggest rich, it&#x27;s possible.
+
+<span class="tutor">[Tutor]</span> Possible. Okay.
+
+<span class="student">[Student]</span> Just kidding.
+
+<span class="tutor">[Tutor]</span> All right. Fair.
+
+<span class="student">[Student]</span> That&#x27;s my opinion.
+
+<span class="tutor">[Tutor]</span> Okay. Very good. Let&#x27;s get you to read and respond to question number three.
+
+<span class="student">[Student]</span> Do you feel like people in your country are generally respective of personal space? Why? [?] I see.
+
+<span class="tutor">[Tutor]</span> Let&#x27;s talk about Korean culture about personal space. [?]
+
+<span class="student">[Student]</span> Yes, I understand. We usually use the bow instead of the shaking hand. So we respect the space. But a long time ago, maybe 30 years ago, the people don&#x27;t respect other people&#x27;s space. So many old persons just cross their people and just touch to other people. [?] That is so normal. But nowadays, the society is more developed and the mind, the citizen mind gets changed. So nowadays, many people respect to other independent space and time, etc. So, yeah, it is really change our culture.
+
+<span class="tutor">[Tutor]</span> Sure. Would you say that since the pandemic, since COVID, that personal space has become more important?
+
+<span class="student">[Student]</span> Oh, yes. The pandemic changed everything.
+
+<span class="tutor">[Tutor]</span> Yes.
+
+<span class="student">[Student]</span> And yes, you&#x27;re right. That is more reason to respect the other space and time. I&#x27;m not sure, but every people... I&#x27;m not sure, I don&#x27;t know, but I feel the change there, yeah, 30 years ago and nowadays. But I think just reason the pandemic, I&#x27;m not sure, yeah, but maybe, yeah, maybe it&#x27;s possible.
+
+<span class="tutor">[Tutor]</span> Okay. I wanted to just share some information with you about different cultures, okay?
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> So in Canada and the U.S., we also have certain ideas about personal space. And usually in Canada, we try to gauge our personal space from our shoulder to our fingertips. So that&#x27;s just under a meter.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Okay. If you get closer than a meter, then you hope you either know the person or you&#x27;re comfortable with them. If they get closer to you, say the length from your elbow to your fingertip, that&#x27;s getting a little personal.
+
+<span class="student">[Student]</span> Oh, I see.
+
+<span class="tutor">[Tutor]</span> When I was teaching in Hispanic countries, Latin American countries, their personal space is much shorter. It is from your elbow to your hand. So people stand right beside you. And they&#x27;re all very comfortable. I have to admit that I could do that with women when I was teaching, but when men stood close to me, I felt a little uncomfortable. So you can tell that there is differences in different countries, yes?
+
+<span class="student">[Student]</span> Yes, you right. You right.
+
+<span class="tutor">[Tutor]</span> All right, very nice. [?]
+
+<span class="student">[Student]</span> Depends on the culture and society and country. [?]
+
+<span class="tutor">[Tutor]</span> Uh, okay. Okay. Let&#x27;s go to part two. Now, we&#x27;ve kind of been talking about a good distance. I&#x27;ve mentioned in Canada that we go about a meter. How much distance would you say is the comfort limit for Koreans? Is it a meter? Is it a bit more, a bit less?
+
+<span class="student">[Student]</span> I agree with you and usually the person&#x27;s space [?pace] is the range of their arm. Just one range of the arm. The meter is one or two meter. One meter is better. So yeah, if it is possible to touch or hit, hitting her pace just one meter or is more close [?clothes], it is the uncomfortable. [?] So I think just one meter is the adult in Korea, yeah, society. [?]
+
+<span class="tutor">[Tutor]</span> Makes sense. [?]
+
+<span class="student">[Student]</span> Um, yes, it is your question. Someone you are talking to, what do you think, is it good distance? Ah, is it right your question or is it different?
+
+<span class="tutor">[Tutor]</span> No, actually I was just going to say that I think what you&#x27;re saying to me is that the better you know the person, like they&#x27;re your friend or a relative, that amount of personal space is probably smaller than what you would have for a client or your boss.
+
+<span class="student">[Student]</span> Yes, when I&#x27;m in an uncomfortable situation, the touch or some close [?clothes]. In the meantime, I&#x27;m just saying politely and clearly. And some guys usually do close [?clothes]. In the meantime, I&#x27;m used to company reporting channel because some guys are so rude and they close always to women and young women. That is a problem. We usually use the company for the channel and that is my task. [?] So usually I receive that work.
+
+<span class="tutor">[Tutor]</span> Okay, fair enough. Okay. I want to change question two.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> And it says, what makes you feel uncomfortable? What I want to ask you is, what do you do when you are in a crowded space, such as a subway car, an elevator, you&#x27;re on the bus? How do you deal with the lack of personal space?
+
+<span class="student">[Student]</span> In the meantime, usually, for example, I take a train every Friday night.
+
+<span class="tutor">[Tutor]</span> That&#x27;s right.
+
+<span class="student">[Student]</span> Sometimes that is the pack, the train or subway or bus. [?] But everyone understands that situation. So if I understand that situation, we just accept [?upset] that situation. But some guys had a noise and moved a lot. That is uncomfortable. Someone watched their clip or video, their phone, without the earphones. And someone&#x27;s talking either on their phones and some guy is the hand their hand or shake their hand the back subway. [?] That is the rude and uncomfortable. But usually the people just stay cramped and don&#x27;t move. And everyone understanding their situation. So it&#x27;s okay.
+
+<span class="tutor">[Tutor]</span> Yeah. Yeah. I&#x27;ve heard that when you&#x27;re in a crowded subway or a crowded train, there are certain ways that people stand, that passengers stand. For instance, I&#x27;ve heard it&#x27;s acceptable to stand back-to-back with someone or shoulder-to-shoulder, like sideways, but it&#x27;s uncomfortable to stand face to face with someone. Is that correct?
+
+<span class="student">[Student]</span> Yes, many people usually the face [?pace] to the way is a little different. The way is not to face to face, just a different way. We stand the floor in a different way. [?] And when I take the bus or train, I usually have my backpack. And I move my backpack in front of me because it is possible to hit the other people. So usually I just put off my backpack and just hold my hand or hang on my front. So just careful that situation, the pace or some bag, etc. [?]
+
+<span class="tutor">[Tutor]</span> Yeah. Yeah. I have to admit that it&#x27;s kind of similar in many countries. I&#x27;ve been on crowded trains or crowded buses. You don&#x27;t stand face to face with someone unless you know the person next to you. Oh, yeah. So if it&#x27;s your wife or your girlfriend, it&#x27;s OK. But if it&#x27;s a complete stranger, it makes it very uncomfortable.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> Okay, very good. You&#x27;re doing great, Joey. Let&#x27;s move on to number three. Let&#x27;s get you to read that. We&#x27;ll talk about it.
+
+<span class="student">[Student]</span> Okay, the last question. What action would you take if someone made you feel uncomfortable in the workplace?
+
+<span class="tutor">[Tutor]</span> Be specific. [?]
+
+<span class="student">[Student]</span> Before I say, I just say the career and the career. [?] Because someone don&#x27;t understand why I say so and sometimes that&#x27;s, that&#x27;s, that transfer is a little bit rude. [?] So I&#x27;m just politely [?rightly] but clearly, that is the good message. And someone don&#x27;t listen my saying, so a meantime I do, yeah, use the company reporting [?pointing] channel or I&#x27;m just moved another seat. Yeah, because they don&#x27;t understand why I&#x27;m angry or why, yeah, some guys angry, just move, yeah, my seat.
+
+<span class="tutor">[Tutor]</span> Okay, so you move, you physically move. Have you ever found yourself putting a piece of furniture between you and another person, or do you just make more space?
+
+<span class="student">[Student]</span> Yes, when I enter my audit room, my audit room seat is close to my boss. That is so close. So before my boss close [?clothes], my boss entered the office, I moved my furniture the more power way. [?]
+
+<span class="tutor">[Tutor]</span> Sure.
+
+<span class="student">[Student]</span> And I feel more comfortable. [?]
+
+<span class="tutor">[Tutor]</span> I think that&#x27;s very common that when you&#x27;re having interactions with people, if things become emotional or heated, then you will either increase the space between you and that person, or sometimes people will put a piece of furniture in front, you know, between them and that person. I&#x27;ve seen people in the supermarket put a shopping cart between them and another person that they might be having a conflict with, so just to kind of keep the space open. Yeah, you just got to do what makes you feel comfortable. All right, Joey, you are done. I have a quick question for you if you have time, please.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Okay. I was reviewing your programs that you chose for your new textbook, and I was looking at the Power Verb 8, collocation. Now, one of the things that I noticed is that the book has a lot of Korean in it, which of course I don&#x27;t read. I asked Carrot if there was a teacher guide and they said no, unfortunately not. It&#x27;s a book that normally would be used with an instructor who speaks Korean. So my question for you is, do we want to try and work around the Korean since we&#x27;re focusing on English? Or would you consider another textbook?
+
+<span class="student">[Student]</span> Oh, it&#x27;s possible. Any choice is possible. But yeah, it&#x27;s possible to change my textbook. So tonight, today afternoon, I will call my Carrot English and change that textbook because that is the basic key. Yes, and maybe writing the Koreans. [?] So I changed my textbook and, yeah, and start a new textbook.
+
+<span class="tutor">[Tutor]</span> Yeah, okay. Okay, okay. So let&#x27;s keep the topic English, let&#x27;s keep the speaking practice, because I think once we start that you&#x27;re going to find it very helpful. But yes, if you could talk to your study manager about Power Verb 8, I&#x27;d really appreciate it. Thank you.
+
+<span class="student">[Student]</span> Okay, thank you so much, teacher.
+
+<span class="tutor">[Tutor]</span> Yes, all right, have a great weekend, stay safe at home. I&#x27;ll talk to you next time.
+
+<span class="student">[Student]</span> Thank you, have a great weekend. Bye bye, teacher.</div>
+        </div>
+    </div>
+    <div class="toast" id="toast">✅ 프롬프트가 복사되었습니다!</div>
+    <script>
+        const REVIEW_PROMPT="너는 나의 영어 회화 복습 파트너야. 오늘 내 전화영어 수업 내용을 기반으로 대화하면서 복습을 도와줘.\n\n[오늘 수업 전사 내용]\n[Student] Hello teacher, good morning.\n\n[Tutor] Hi, Joey. Happy Friday.\n\n[Student] Yeah, finally. It's Friday.\n\n[Tutor] You get to go home today, which is wonderful. Do you have any plans with the family or are you just going to hang out?\n\n[Student] These days in the wintertime in Korea, people make kimchi.\n\n[Tutor] Yes.\n\n[Student] So I will visit my parents in Null. And then we helped. [?]\n\n[Tutor] Oh, okay.\n\n[Student] Yeah, we helped with kimchi because kimchi is so important food in Korean person, people.\n\n[Tutor] Yes, it's part of your history. Well, that sounds like that'll be a good way to, a productive way to use your time. Okay, wonderful.\n\n[Student] Yeah.\n\n[Tutor] All right, friend. If you're ready, I wanted to ask you, which textbook did you want to work with today?\n\n[Student] Yeah, of course, daily topic, yes.\n\n[Tutor] Yeah, okay, yeah, we can go with daily topic, not a problem. Did you need a moment to bring it up? I can wait.\n\n[Student] Oh, I prepare, I'm prepared now.\n\n[Tutor] Oh, thank you, you're always efficient. Okay, so today's topic is cultural understanding, personal space.\n\n[Student] Yes.\n\n[Tutor] And as usual, question one says, what is happening in the picture? I'm going to get you to take your time and describe the picture in as much detail as possible.\n\n[Student] Okay, I see. I can see a picture, office. And this office, in the office, five co-workers have a meeting on the table. And they are wearing the formal suit and have a meeting. And a woman is showing something on a tablet and another guy is thinking with his hand on his hand, his chin. And they distance is close. So I think the woman is a little uncomfortable in this situation. But she has a smile. And the mood is there. [?] Every people is focused and serious and bright. So it is, I guess it is afternoon or the morning in office situation. I think, yeah.\n\n[Tutor] I would agree with you. I think it's morning and it's definitely spring or summer because the grass is green. Now it's brown.\n\n[Student] Yeah.\n\n[Tutor] Okay, that's very good. So do you notice the amount of space between the three people in the foreground and then the space between the man and the woman? It's different, isn't it?\n\n[Student] Oh, yes, they are so close. And that table is so small.\n\n[Tutor] Yeah, so they're sharing it. Okay.\n\n[Student] I think the woman feels like they're uncomfortable in this situation.\n\n[Tutor] Really? Yeah, we're going to talk about that more today. All right, let's get you to read the questions for number two, and we'll talk about them.\n\n[Student] Okay. How close do you usually sit to others? Is it acceptable to touch your coworkers? Hmm, I see. [?]\n\n[Tutor] So, I'm going to get you to look at the picture of those three people in the foreground again.\n\n[Student] Uh-huh.\n\n[Tutor] And compare it to the amount of space that you would have if you were sitting next to others. Would you have this amount of space? Would you have more? Would you have less?\n\n[Student] I work on an audit team, so the audit team members have a different room. That room is more huge, so I have enough personal space. And when I'm meeting reservation, that meeting is to also have an attending member, so regular attending member. [?] So usually that is to have a more personal space. But in this picture, every people feel uncomfortable because that is so close and no personal space. And I can see their monitor. Someone walking through. [?]\n\n[Tutor] Okay. So you think these people are uncomfortable with the amount of space between them. Oh, okay. That's very interesting. All right. Is it acceptable to touch your co-workers?\n\n[Student] No. But it okay. For example, when some people tap on my shoulder or shake a hand or it depends on how to cross my coworker and that coworker is also my friend, it is possible. [?] Yeah, just, yeah, if I have a cross that sit or tap on my shoulder and make a hand, anyway, yeah, it's okay. [?] But just my coworker, it is uncomfortable situation.\n\n[Tutor] I see. Okay, so what I think I hear you saying, Joey, is that when you are working with people with whom you are familiar, then, you know, tapping you on the shoulder, putting your hand on a shoulder, shaking hands, that's okay because you know these people and you trust them.\n\n[Student] Yeah, you're right.\n\n[Tutor] Maybe, tell me if I'm wrong, if you were meeting a new client or making a new acquaintance, you would not touch them and you might have more personal space between you and the new people, yes?\n\n[Student] Yes, but the one exception situation, if that stranger guy is the biggest rich, it's possible.\n\n[Tutor] Possible. Okay.\n\n[Student] Just kidding.\n\n[Tutor] All right. Fair.\n\n[Student] That's my opinion.\n\n[Tutor] Okay. Very good. Let's get you to read and respond to question number three.\n\n[Student] Do you feel like people in your country are generally respective of personal space? Why? [?] I see.\n\n[Tutor] Let's talk about Korean culture about personal space. [?]\n\n[Student] Yes, I understand. We usually use the bow instead of the shaking hand. So we respect the space. But a long time ago, maybe 30 years ago, the people don't respect other people's space. So many old persons just cross their people and just touch to other people. [?] That is so normal. But nowadays, the society is more developed and the mind, the citizen mind gets changed. So nowadays, many people respect to other independent space and time, etc. So, yeah, it is really change our culture.\n\n[Tutor] Sure. Would you say that since the pandemic, since COVID, that personal space has become more important?\n\n[Student] Oh, yes. The pandemic changed everything.\n\n[Tutor] Yes.\n\n[Student] And yes, you're right. That is more reason to respect the other space and time. I'm not sure, but every people... I'm not sure, I don't know, but I feel the change there, yeah, 30 years ago and nowadays. But I think just reason the pandemic, I'm not sure, yeah, but maybe, yeah, maybe it's possible.\n\n[Tutor] Okay. I wanted to just share some information with you about different cultures, okay?\n\n[Student] Okay.\n\n[Tutor] So in Canada and the U.S., we also have certain ideas about personal space. And usually in Canada, we try to gauge our personal space from our shoulder to our fingertips. So that's just under a meter.\n\n[Student] Okay.\n\n[Tutor] Okay. If you get closer than a meter, then you hope you either know the person or you're comfortable with them. If they get closer to you, say the length from your elbow to your fingertip, that's getting a little personal.\n\n[Student] Oh, I see.\n\n[Tutor] When I was teaching in Hispanic countries, Latin American countries, their personal space is much shorter. It is from your elbow to your hand. So people stand right beside you. And they're all very comfortable. I have to admit that I could do that with women when I was teaching, but when men stood close to me, I felt a little uncomfortable. So you can tell that there is differences in different countries, yes?\n\n[Student] Yes, you right. You right.\n\n[Tutor] All right, very nice. [?]\n\n[Student] Depends on the culture and society and country. [?]\n\n[Tutor] Uh, okay. Okay. Let's go to part two. Now, we've kind of been talking about a good distance. I've mentioned in Canada that we go about a meter. How much distance would you say is the comfort limit for Koreans? Is it a meter? Is it a bit more, a bit less?\n\n[Student] I agree with you and usually the person's space [?pace] is the range of their arm. Just one range of the arm. The meter is one or two meter. One meter is better. So yeah, if it is possible to touch or hit, hitting her pace just one meter or is more close [?clothes], it is the uncomfortable. [?] So I think just one meter is the adult in Korea, yeah, society. [?]\n\n[Tutor] Makes sense. [?]\n\n[Student] Um, yes, it is your question. Someone you are talking to, what do you think, is it good distance? Ah, is it right your question or is it different?\n\n[Tutor] No, actually I was just going to say that I think what you're saying to me is that the better you know the person, like they're your friend or a relative, that amount of personal space is probably smaller than what you would have for a client or your boss.\n\n[Student] Yes, when I'm in an uncomfortable situation, the touch or some close [?clothes]. In the meantime, I'm just saying politely and clearly. And some guys usually do close [?clothes]. In the meantime, I'm used to company reporting channel because some guys are so rude and they close always to women and young women. That is a problem. We usually use the company for the channel and that is my task. [?] So usually I receive that work.\n\n[Tutor] Okay, fair enough. Okay. I want to change question two.\n\n[Student] Okay.\n\n[Tutor] And it says, what makes you feel uncomfortable? What I want to ask you is, what do you do when you are in a crowded space, such as a subway car, an elevator, you're on the bus? How do you deal with the lack of personal space?\n\n[Student] In the meantime, usually, for example, I take a train every Friday night.\n\n[Tutor] That's right.\n\n[Student] Sometimes that is the pack, the train or subway or bus. [?] But everyone understands that situation. So if I understand that situation, we just accept [?upset] that situation. But some guys had a noise and moved a lot. That is uncomfortable. Someone watched their clip or video, their phone, without the earphones. And someone's talking either on their phones and some guy is the hand their hand or shake their hand the back subway. [?] That is the rude and uncomfortable. But usually the people just stay cramped and don't move. And everyone understanding their situation. So it's okay.\n\n[Tutor] Yeah. Yeah. I've heard that when you're in a crowded subway or a crowded train, there are certain ways that people stand, that passengers stand. For instance, I've heard it's acceptable to stand back-to-back with someone or shoulder-to-shoulder, like sideways, but it's uncomfortable to stand face to face with someone. Is that correct?\n\n[Student] Yes, many people usually the face [?pace] to the way is a little different. The way is not to face to face, just a different way. We stand the floor in a different way. [?] And when I take the bus or train, I usually have my backpack. And I move my backpack in front of me because it is possible to hit the other people. So usually I just put off my backpack and just hold my hand or hang on my front. So just careful that situation, the pace or some bag, etc. [?]\n\n[Tutor] Yeah. Yeah. I have to admit that it's kind of similar in many countries. I've been on crowded trains or crowded buses. You don't stand face to face with someone unless you know the person next to you. Oh, yeah. So if it's your wife or your girlfriend, it's OK. But if it's a complete stranger, it makes it very uncomfortable.\n\n[Student] Yeah, you're right.\n\n[Tutor] Okay, very good. You're doing great, Joey. Let's move on to number three. Let's get you to read that. We'll talk about it.\n\n[Student] Okay, the last question. What action would you take if someone made you feel uncomfortable in the workplace?\n\n[Tutor] Be specific. [?]\n\n[Student] Before I say, I just say the career and the career. [?] Because someone don't understand why I say so and sometimes that's, that's, that transfer is a little bit rude. [?] So I'm just politely [?rightly] but clearly, that is the good message. And someone don't listen my saying, so a meantime I do, yeah, use the company reporting [?pointing] channel or I'm just moved another seat. Yeah, because they don't understand why I'm angry or why, yeah, some guys angry, just move, yeah, my seat.\n\n[Tutor] Okay, so you move, you physically move. Have you ever found yourself putting a piece of furniture between you and another person, or do you just make more space?\n\n[Student] Yes, when I enter my audit room, my audit room seat is close to my boss. That is so close. So before my boss close [?clothes], my boss entered the office, I moved my furniture the more power way. [?]\n\n[Tutor] Sure.\n\n[Student] And I feel more comfortable. [?]\n\n[Tutor] I think that's very common that when you're having interactions with people, if things become emotional or heated, then you will either increase the space between you and that person, or sometimes people will put a piece of furniture in front, you know, between them and that person. I've seen people in the supermarket put a shopping cart between them and another person that they might be having a conflict with, so just to kind of keep the space open. Yeah, you just got to do what makes you feel comfortable. All right, Joey, you are done. I have a quick question for you if you have time, please.\n\n[Student] Okay.\n\n[Tutor] Okay. I was reviewing your programs that you chose for your new textbook, and I was looking at the Power Verb 8, collocation. Now, one of the things that I noticed is that the book has a lot of Korean in it, which of course I don't read. I asked Carrot if there was a teacher guide and they said no, unfortunately not. It's a book that normally would be used with an instructor who speaks Korean. So my question for you is, do we want to try and work around the Korean since we're focusing on English? Or would you consider another textbook?\n\n[Student] Oh, it's possible. Any choice is possible. But yeah, it's possible to change my textbook. So tonight, today afternoon, I will call my Carrot English and change that textbook because that is the basic key. Yes, and maybe writing the Koreans. [?] So I changed my textbook and, yeah, and start a new textbook.\n\n[Tutor] Yeah, okay. Okay, okay. So let's keep the topic English, let's keep the speaking practice, because I think once we start that you're going to find it very helpful. But yes, if you could talk to your study manager about Power Verb 8, I'd really appreciate it. Thank you.\n\n[Student] Okay, thank you so much, teacher.\n\n[Tutor] Yes, all right, have a great weekend, stay safe at home. I'll talk to you next time.\n\n[Student] Thank you, have a great weekend. Bye bye, teacher.\n\n[AI 피드백]\n**Topic: Cultural Understanding – Personal Space at Work and in Public**\n\n---\n\n**1. 📊 오늘의 대화 요약 (Summary)**\n\n- 이번 주말에 부모님 댁에 가서 김장을 돕는다는 이야기로 가볍게 시작했어요.\n- Daily Topic 교재의 'Personal Space' 단원에서 사무실 사진을 묘사했어요. 이어서 다음 이야기를 나눴어요.\n  - 회사에서 동료와의 거리와 신체 접촉\n  - 30년 전과 지금의 한국 문화 변화\n  - 붐비는 지하철에서의 매너 (백팩을 앞으로 메는 습관)\n  - 불편하게 하는 동료가 있을 때 **정중하지만 분명하게 말하기 → 회사 신고 채널 쓰기 → 자리 옮기기**\n- 튜터가 캐나다(약 1m)와 중남미(팔꿈치~손 거리)의 personal space 기준을 소개했어요. 마지막에는 교재 Power Verb 8을 다른 교재로 바꾸는 문제를 상의했어요.\n\n---\n\n**2. 💬 유창성 업그레이드 (Fluency & Natural Flow)**\n\n**① 준비됐다고 말할 때**\n- ❌ **As Said:** \"Oh, I prepare, I'm prepared now.\"\n- ✅ **Natural:** \"Oh, I'm all set.\"\n- 💎 **Professional:** \"I have it ready, so we can start whenever you're ready.\"\n- 💡 **코칭 포인트:**\n Joey fixed it himself (\"I'm prepared now\"), which is great! But \"I'm all set\" is the go-to phrase for \"I'm ready.\" It's short, relaxed, and sounds very natural.\n → 스스로 \"I'm prepared now\"로 고친 건 아주 좋았어요! 그런데 원어민은 '준비 끝!'을 말할 때 \"I'm all set\"을 가장 많이 써요. 짧고 편안해서 바로 튀어나오게 입에 붙여 두세요.\n\n**② 김치가 한국인에게 중요하다고 말할 때**\n- ❌ **As Said:** \"Yeah, we helped with kimchi because kimchi is so important food in Korean person, people.\"\n- ✅ **Natural:** \"Kimchi is a really big part of Korean culture.\"\n- 💎 **Professional:** \"Kimchi holds a special place in Korean food culture.\"\n- 💡 **코칭 포인트:**\n Instead of searching for the right word for \"Korean people,\" say \"a big part of ___ culture.\" It's one ready-made chunk, so you don't get stuck.\n → '한국 사람에게'를 정확히 말하려고 고민하지 마세요. \"a big part of ___ culture\"를 통째로 쓰면 돼요. 이미 완성된 덩어리라서 말이 막히지 않아요.\n\n**③ '모든 사람이 ~해 보여요'라고 말할 때**\n- ❌ **As Said:** \"Every people is focused and serious and bright.\"\n- ✅ **Natural:** \"Everyone looks focused and serious.\"\n- 💎 **Professional:** \"Everyone in the meeting seems engaged and focused.\"\n- 💡 **코칭 포인트:**\n \"Every people\" sounds strange to native ears. Just say \"everyone\" as one word. It goes with \"is / looks,\" just like talking about one person.\n → \"every people\"은 원어민 귀에 어색하게 들려요. '모든 사람'은 **everyone** 한 단어로 말하세요. 뒤에는 한 사람 이야기할 때처럼 is, looks가 붙어요. Joey가 오늘 \"every people\"을 여러 번 말했으니, **Everyone looks ~** 를 통째로 입에 붙여 두세요.\n\n**④ 예외를 말할 때 (농담 포함)**\n- ❌ **As Said:** \"Yes, but the one exception situation, if that stranger guy is the biggest rich, it's possible.\"\n- ✅ **Natural:** \"The only exception is if that stranger is super rich. Just kidding!\"\n- 💎 **Professional:** \"The only exception would be if the person were a key client.\"\n- 💡 **코칭 포인트:**\n \"The only exception is if…\" is a perfect chunk for adding a condition. It sounds organized, and it makes your joke land better.\n → \"The only exception is if…\"(유일한 예외는 ~일 때예요)는 조건을 붙일 때 쓰기 좋은 덩어리예요. 말이 정돈되어 들리고, 농담도 더 잘 살아나요.\n\n---\n\n**3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)**\n\nCategory: verb tense\n🎯 오늘의 패턴: 때에 따라 모양이 달라져요.\n- **앞으로 할 일**: will\n- **평소에 늘 하는 일**: 지금 모양 (move, watch)\n- **예전부터 지금까지 바뀐 일**: has changed\n\nJoey는 이 셋을 습관처럼 지난 일 모양(helped, watched)으로 말하는 버릇이 있어요!\n\n앞으로 할 일이나 평소에 늘 있는 일을 말하면서 **이미 끝난 일처럼 -ed를 붙이는** 경우가 많았어요. 그러면 원어민 귀에는 \"어? 벌써 했다고?\"처럼 들려서 헷갈려요.\n\n| ❌ 원문 (As Said) | ✅ 교정 (Corrected) | 무엇이 다른가요? |\n|---|---|---|\n| \"So I will visit my parents in Null. And then we helped.\" | So I'll visit my parents, and then **we'll help** make kimchi. | 이번 주말에 할 일이니 will |\n| \"So I changed my textbook and, yeah, and start a new textbook.\" | So **I'll change** my textbook and **start** a new one. | 오늘 오후에 할 일이니 will |\n| \"But some guys had a noise and moved a lot.\" | But some people **make** noise and **move** around a lot. | 지하철에서 늘 보는 일이니 지금 모양 |\n| \"Someone watched their clip or video, their phone, without the earphones.\" | Some people **watch** videos on their phones without earphones. | 평소에 자주 있는 일이니 지금 모양 |\n| \"I'm just moved another seat.\" | I just **move** to another seat. | 그럴 때마다 하는 행동이니 지금 모양 |\n| \"So, yeah, it is really change our culture.\" | It **has really changed** our culture. | 30년 동안 바뀌어서 지금까지 이어지니 has + changed |\n\n📌 **핵심 규칙:** 말하기 전에 \"언제 일이지?\" 하고 1초만 생각하세요.\n- 곧 할 일: **I'll ~**\n- 늘 하는 일: **사전 모양 그대로 (move, watch)**\n- 예전부터 지금까지 바뀐 일: **has changed**\n- 딱 그때 끝난 일: **-ed**\n\n🔁 **따라 읽기**\n- 🗣️ \"This weekend, I'll visit my parents and we'll help make kimchi.\"\n- 🗣️ \"Some people watch videos on their phones without earphones.\"\n- 🗣️ \"Our culture has really changed over the last 30 years.\"\n\n---\n\n**4. 📗 어휘 확장 (Vocabulary Vault)**\n\n**① acquaintance** /əˈkweɪntəns/ (noun)\n- 뜻: 아는 사람, 안면이 있는 사람 (친구까지는 아닌 사이)\n- 실전 예문: \"I keep more personal space with new acquaintances, like auditees I've just met.\"\n\n**② gauge** /ɡeɪdʒ/ (verb)\n- 뜻: (거리·분위기·반응 등을) 가늠하다, 판단하다\n- 실전 예문: \"It's hard to gauge how the team feels about the new audit schedule.\"\n\n**③ cramped** /kræmpt/ (adjective)\n- 뜻: (공간이) 비좁은, 갑갑한\n- 실전 예문: \"The meeting room was so cramped that we moved to a bigger one.\"\n\n**④ boundary** /ˈbaʊndri/ (noun)\n- 뜻: 경계선, (사람 사이에 지키는) 선\n- 실전 예문: \"It's important to set clear boundaries with coworkers.\"\n\n**⑤ escalate** /ˈeskəleɪt/ (verb)\n- 뜻: (문제를) 윗선이나 공식 채널로 올리다\n- 실전 예문: \"If he doesn't stop, I'll escalate it through the company reporting channel.\"\n\n---\n\n**5. 📝 실전 복습 챌린지 (Practice)**\n\n**Q1. (쉬움)** 튜터가 \"준비됐어요?\"라고 물었어요. \"네, 준비 끝났어요!\"라고 짧게 답해 보세요.\n> ✅ **모범 답안:** \"Yes, I'm all set!\"\n\n**Q2. (중간)** 엘리베이터에서 자주 보는 불편한 상황을 말해 보세요. \"어떤 사람들은 엘리베이터에서 큰 소리로 통화해요. 모두가 불편해 보여요.\"\n> ✅ **모범 답안:** \"Some people talk loudly on their phones in the elevator. Everyone looks uncomfortable.\"\n\n**Q3. (어려움)** 회의에서 이렇게 말해 보세요. \"코로나 이후로 우리 회사 문화가 정말 많이 바뀌었어요. 유일한 예외는 회식 문화예요. 다음 달에 그 부분을 경영진에게 보고할 거예요.\"\n> ✅ **모범 답안:** \"Our company culture has really changed since the pandemic. The only exception is our after-work dinner culture. I'll escalate that issue to management next month.\"\n\n---\n\n**6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)**\n\n✨ **Good Job**\n> \"Oh, yes. The pandemic changed everything.\"\n\n짧고 분명한 완벽한 문장이에요! '팬데믹이 터졌던 그때'를 말하니까 -ed 모양(changed)이 딱 맞았어요. 그리고 \"changed everything\"이라는 강한 덩어리로 의견을 한 방에 전달했어요. 이렇게 **짧게 핵심부터 말하고 → 이유를 덧붙이는** 흐름이 Joey의 가장 큰 무기예요. 💪\n\n🚀 **내일의 한 문장**\n> \"Hi teacher! This weekend I helped my parents make kimchi. It was cramped in the kitchen, but I'm all set for the winter now!\"\n\n(지난 주말 일은 helped, 지금 상태는 I'm all set이에요. 오늘 배운 '언제 일이지?' 감각을 바로 써 보는 문장이에요.)\n\n---\n\n**[성과 지표]**\n\n📈 **유창성 점수: 6 / 10**\n\n**근거**\n- 👍 **강점:**\n  - 질문마다 길게 대답하려는 의지가 강했어요.\n  - 사진 묘사에서 사람들의 표정, 거리, 분위기까지 자세히 말했어요.\n  - 직접 겪은 경험(감사실 자리 배치, 회사 신고 채널, 기차에서 백팩을 앞으로 메는 습관)으로 이야기를 풍성하게 만들었어요.\n  - \"Just kidding\" 같은 유머로 대화를 살린 것도 훌륭해요.\n- 🔧 **보완점:**\n  - 문장이 길어질수록 \"So… that is… yeah… in the meantime…\"처럼 말이 꼬이면서 뜻이 흐려지는 구간이 여러 번 있었어요(전사에 [?] 표시가 많았던 부분).\n  - \"In the meantime\"을 '그래서/그럴 때'라는 뜻으로 반복해서 쓰는 습관이 있었어요. 이 표현은 원래 '그 사이에'라는 뜻이라 원어민에게는 어색하게 들려요. '그럴 때는'이라고 하고 싶으면 **\"In that case, …\"** 를 쓰세요.\n  - \"Every people\", \"Someone don't listen my saying\"처럼 사람을 가리키는 말 뒤의 모양도 자주 흔들렸어요. \"Everyone looks ~\", \"Some people don't listen to me\" 같은 덩어리로 통째로 익혀 두세요.\n\n🎯 **다음 수업 '원포인트 액션 플랜'**\n> **\"한 문장 = 한 가지 생각, 시작 전에 '언제 일이지?' 1초 체크\"**\n> 긴 설명이 필요할 때는 문장을 짧게 끊고 **First, … / Also, … / So, …** 로 이어 가세요. 문장을 시작하기 전에 '앞으로 할 일(I'll) / 늘 하는 일(지금 모양) / 끝난 일(-ed)'만 확인하면 전달력이 확 올라가요!\n\n위 내용을 바탕으로:\n1. 먼저 오늘 수업에서 내가 틀렸거나 어색했던 표현을 하나 골라서, 관련된 상황을 영어로 질문해줘.\n2. 내가 영어로 대답하면, 자연스러운지 확인하고 더 나은 표현이 있으면 알려줘.\n3. 특히 \"반복 실수 패턴\"에서 지적된 부분을 집중적으로 연습시켜줘.\n4. 이런 식으로 오늘 배운 표현들을 하나씩 복습하자.\n5. 한국어 설명은 필요할 때만 간단히, 대화는 최대한 영어로 진행해줘.\n\n그럼 시작하자!";
+        function startReview(){navigator.clipboard.writeText(REVIEW_PROMPT).then(()=>{showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)}).catch(()=>{const t=document.createElement('textarea');t.value=REVIEW_PROMPT;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)})}
+        function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+        function switchTab(n){document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',n==='feedback'?i===0:i===1));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active')}
+    </script>
+</body>
+</html>
