@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+<title>🎙️ 라디오 2026-W48</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.7}
+.header{background:linear-gradient(135deg,#241a3a,#3a2410,#0f3460);padding:42px 24px 30px;text-align:center;border-bottom:1px solid rgba(255,255,255,.06)}
+.header h1{font-size:24px;color:#f5f0ff;margin-bottom:8px}
+.header .range{font-size:13px;color:#c4b5fd;letter-spacing:1px}
+.nav{max-width:760px;margin:0 auto;padding:14px 20px 0;display:flex;justify-content:space-between;font-size:13px}
+.nav a{color:#64748b;text-decoration:none;padding:6px 10px;border-radius:8px}.nav a:hover{color:#a78bfa;background:#16161d}
+.container{max-width:760px;margin:0 auto;padding:18px 20px 80px}
+.card{background:#16161d;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px;margin-bottom:18px}
+.card h2{font-size:16px;color:#f1f5f9;margin-bottom:12px}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.pbtn{border:none;border-radius:10px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;color:#0f0f13;background:linear-gradient(135deg,#a78bfa,#818cf8)}
+.pbtn.alt{background:#1e293b;color:#cbd5e1}
+.pbtn:active{transform:translateY(1px)}
+.speed{display:flex;align-items:center;gap:6px;font-size:12px;color:#94a3b8;margin-left:auto}
+.speed input{accent-color:#a78bfa}
+.stage{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.bubble{max-width:88%;padding:11px 14px;border-radius:14px;font-size:14px;border:1px solid transparent;transition:all .2s}
+.bubble .who{display:block;font-size:11px;font-weight:700;margin-bottom:3px;opacity:.8}
+.bubble.mc{align-self:flex-start;background:#1e1b2e;border-color:rgba(167,139,250,.25)}.bubble.mc .who{color:#a78bfa}
+.bubble.coach{align-self:flex-end;background:#1a2433;border-color:rgba(56,189,248,.22)}.bubble.coach .who{color:#38bdf8}
+.bubble.on{border-color:#fbbf24;box-shadow:0 0 0 1px #fbbf24}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mode{display:flex;flex-direction:column;gap:4px;align-items:center;padding:16px 10px;background:#0f0f13;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:#cbd5e1;cursor:pointer;font-size:13px;text-align:center}
+.mode:hover{border-color:rgba(167,139,250,.4);color:#a78bfa}.mode .ico{font-size:22px}.mode .sub{font-size:11px;color:#64748b}
+.muted{color:#64748b;font-size:12px}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#a78bfa;padding:13px 26px;border-radius:12px;font-size:14px;border:1px solid rgba(167,139,250,.25);opacity:0;transition:all .4s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.epweek{font-size:13px;color:#a78bfa;font-weight:700;margin-bottom:6px}
+audio{width:100%;margin-top:4px}
+.archive{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.archive a{font-size:12.5px;color:#94a3b8;text-decoration:none;padding:8px 12px;background:#0f0f13;border:1px solid rgba(255,255,255,.06);border-radius:8px}
+.archive a:hover{color:#a78bfa;border-color:rgba(167,139,250,.3)}
+.weeklist{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.weekrow{display:flex;align-items:center;gap:10px;font-size:13px;color:#cbd5e1;text-decoration:none;padding:11px 13px;background:#0f0f13;border:1px solid rgba(255,255,255,.06);border-radius:10px}
+.weekrow:hover{border-color:rgba(167,139,250,.4);color:#a78bfa}
+.weekrow.active{border-color:rgba(167,139,250,.5);background:#1e1b2e}
+.weekrow .wk{font-weight:700;color:#a78bfa;white-space:nowrap}
+.weekrow .wr{color:#64748b}
+.weekrow .wk-audio{margin-left:auto;font-size:14px;min-width:18px;text-align:right}
+.foot{text-align:center;font-size:11px;color:#475569;margin-top:26px;line-height:1.8}
+</style></head><body>
+<div class="header"><h1>🎙️ 라디오 · 2026-W48</h1>
+<div class="range">11/23~11/27 · 주차 기록 · 브라우저 음성으로 청취</div></div>
+<div class="nav"><a href="radio.html">← 최신 라디오</a><a href="review-index.html">📚 복습 목록 →</a></div>
+<div class="container">
+
+  <div class="card"><h2>🎧 오디오 에피소드 <span class="muted" style="font-weight:400">· 진짜 음성 · 이 주차</span></h2>
+    <div id="audio-latest" class="muted">에피소드 불러오는 중…</div></div>
+
+  <div class="card"><h2>🗂 주차별 라디오 기록 <span class="muted" style="font-weight:400">· 최신순 · 누적</span></h2>
+    <div class="weeklist"><a class="weekrow" data-wk="2026-W49" href="radio.html"><span class="wk">2026-W49</span><span class="wr">11/30~12/4 · 3회</span><span class="wk-audio"></span></a><a class="weekrow active" data-wk="2026-W48" href="radio-2026-W48.html"><span class="wk">2026-W48 · 현재</span><span class="wr">11/23~11/27 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W47" href="radio-2026-W47.html"><span class="wk">2026-W47</span><span class="wr">11/16~11/20 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W46" href="radio-2026-W46.html"><span class="wk">2026-W46</span><span class="wr">11/9~11/13 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W45" href="radio-2026-W45.html"><span class="wk">2026-W45</span><span class="wr">11/2~11/6 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W44" href="radio-2026-W44.html"><span class="wk">2026-W44</span><span class="wr">10/26~10/30 · 4회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W43" href="radio-2026-W43.html"><span class="wk">2026-W43</span><span class="wr">10/19~10/23 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W42" href="radio-2026-W42.html"><span class="wk">2026-W42</span><span class="wr">10/12~10/16 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W41" href="radio-2026-W41.html"><span class="wk">2026-W41</span><span class="wr">10/5~10/9 · 4회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W39" href="radio-2026-W39.html"><span class="wk">2026-W39</span><span class="wr">9/21~9/25 · 3회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W38" href="radio-2026-W38.html"><span class="wk">2026-W38</span><span class="wr">9/14~9/18 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W37" href="radio-2026-W37.html"><span class="wk">2026-W37</span><span class="wr">9/7~9/11 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W36" href="radio-2026-W36.html"><span class="wk">2026-W36</span><span class="wr">8/31~9/4 · 4회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W34" href="radio-2026-W34.html"><span class="wk">2026-W34</span><span class="wr">8/17~8/21 · 8회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W33" href="radio-2026-W33.html"><span class="wk">2026-W33</span><span class="wr">8/10~8/14 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W32" href="radio-2026-W32.html"><span class="wk">2026-W32</span><span class="wr">8/3~8/7 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W31" href="radio-2026-W31.html"><span class="wk">2026-W31</span><span class="wr">7/27~7/31 · 3회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W30" href="radio-2026-W30.html"><span class="wk">2026-W30</span><span class="wr">7/20~7/24 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W29" href="radio-2026-W29.html"><span class="wk">2026-W29</span><span class="wr">7/13~7/17 · 4회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W28" href="radio-2026-W28.html"><span class="wk">2026-W28</span><span class="wr">7/6~7/10 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W27" href="radio-2026-W27.html"><span class="wk">2026-W27</span><span class="wr">6/29~7/3 · 3회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W26" href="radio-2026-W26.html"><span class="wk">2026-W26</span><span class="wr">6/22~6/26 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W25" href="radio-2026-W25.html"><span class="wk">2026-W25</span><span class="wr">6/15~6/19 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W24" href="radio-2026-W24.html"><span class="wk">2026-W24</span><span class="wr">6/8~6/12 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W23" href="radio-2026-W23.html"><span class="wk">2026-W23</span><span class="wr">6/1~6/5 · 1회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W22" href="radio-2026-W22.html"><span class="wk">2026-W22</span><span class="wr">5/25~5/29 · 3회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W21" href="radio-2026-W21.html"><span class="wk">2026-W21</span><span class="wr">5/18~5/22 · 3회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W20" href="radio-2026-W20.html"><span class="wk">2026-W20</span><span class="wr">5/11~5/15 · 4회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W19" href="radio-2026-W19.html"><span class="wk">2026-W19</span><span class="wr">5/4~5/8 · 1회</span><span class="wk-audio"></span></a></div></div>
+
+  <div class="card"><h2>▶ 바로 듣기 <span class="muted" style="font-weight:400">· 브라우저 음성(즉시·폴백)</span></h2>
+    <div class="player">
+      <button class="pbtn" id="play">▶ 재생</button>
+      <button class="pbtn alt" id="pause">⏸ 일시정지</button>
+      <button class="pbtn alt" id="resume">▶ 이어듣기</button>
+      <button class="pbtn alt" id="stop">⏹ 처음부터</button>
+      <label class="speed">속도 <input type="range" id="rate" min="0.7" max="1.3" step="0.1" value="1"> <span id="rv">1.0x</span></label>
+    </div>
+    <div class="muted" id="ttswarn" style="margin-bottom:8px"></div>
+    <div class="muted" style="margin:2px 0 10px;font-size:11.5px;line-height:1.7">💡 재생 중에는 화면이 자동으로 꺼지지 않게 막아요(Wake&nbsp;Lock). 다만 직접 화면을 끄면 브라우저 음성은 멈출 수 있어요 — <b>화면을 끈 채 듣고 싶다면 맨 위 🎧 오디오 에피소드(MP3)</b>를 쓰세요. 잠금화면에서도 재생됩니다.</div>
+    <div class="stage" id="stage"></div>
+  </div>
+
+  <div class="card"><h2>💬 이 내용으로 AI와 이야기하기</h2>
+    <div class="muted" style="margin-bottom:10px">클릭하면 이 주차 요약 프롬프트가 복사되고 Gemini가 열립니다. 붙여넣고 대화하세요.</div>
+    <div class="modes">
+      <div class="mode" onclick="copyOpen('chat')"><span class="ico">💬</span>튜터 대화<span class="sub">약점 집중 연습</span></div>
+      <div class="mode" onclick="copyOpen('lecture')"><span class="ico">🎓</span>강의식 설명<span class="sub">규칙+예문+퀴즈</span></div>
+      <div class="mode" onclick="copyOpen('radio')"><span class="ico">🎙</span>라디오 인터뷰<span class="sub">게스트 롤플레이</span></div>
+    </div>
+  </div>
+
+  <div class="card"><h2>📓 NotebookLM 팟캐스트로 듣기 <span class="sub">고품질·무료</span></h2>
+    <div class="muted" style="margin-bottom:12px">이번 주 학습 다이제스트(교정·강사 피드백·어휘 전부)를 복사해 <b>NotebookLM</b>에 붙여넣고 <b>Audio Overview</b>를 만들면, 2인 진행 영어 팟캐스트가 무료로 생성됩니다(현재 TTS보다 자연스러움).</div>
+    <div class="modes">
+      <div class="mode" onclick="window.open('https://notebooklm.google.com/','_blank');copyDigest()"><span class="ico">📓</span>복사+NotebookLM 열기<span class="sub">원클릭 반자동</span></div>
+      <div class="mode" onclick="copyDigest()"><span class="ico">📋</span>다이제스트만 복사<span class="sub">붙여넣기용 텍스트</span></div>
+    </div>
+  </div>
+
+  <div class="foot">대본: scripts/build_radio.py · 다이제스트: scripts/build_digest.py · 음성: 브라우저 Web Speech(무료) · 주차별 누적 · 매주 금요일 Claude 갱신</div>
+</div>
+
+<pre id="radio-src" hidden>민지|en|You&#x27;re tuned in to Joey FM, ninety-nine point one. English that sticks!
+알렉스|en|This week your tutor caught one sentence you said on Monday, while talking about fair skin as a beauty ideal in Asia. Can you guess what it was? Stay tuned.
+민지|en|Hello, hello! I&#x27;m Minji, your host.
+알렉스|en|And I&#x27;m Alex, your English coach. Welcome to week 48. Great to be here.
+민지|en|So you had four classes this week. Monday, Tuesday, Wednesday, Thursday.
+알렉스|en|And the topics were really interesting. Fair skin as a beauty ideal, your English learning journey, neighbors and neighborhoods, and meeting styles at work.
+민지|en|All things you actually talk about in real life. I love that mix.
+알렉스|en|And today we go back to relive those moments. That&#x27;s what Tutor Rewind is for.
+민지|en|Let&#x27;s get started. This is the main event.
+민지|ko|자, 이번 주 수업 하이라이트를 되감아 봐요. 월요일부터 목요일까지, 진짜 대화에서 나온 순간들이에요.
+알렉스|en|But first, four classes in one week — that&#x27;s a lot of English. Four chances to pick up habits.
+민지|en|And habits are what we replay here. Good ones to copy, sneaky ones to fix.
+알렉스|en|Rewind to Monday. You were talking about fair skin as the beauty ideal in Asia.
+민지|en|And at one point you said: When we gets older, our melanin pigment is lower, so our hair becomes a change to while.
+알렉스|en|Can you hear what&#x27;s off? Think for three seconds. Three, two, one.
+민지|en|Your tutor&#x27;s fix: When we get older, our bodies make less melanin, so our hair turns white.
+알렉스|en|Let&#x27;s zoom in on one tiny spot. Gets versus get. When you say we, it&#x27;s already two or more people. So the verb stays plain. We get. We go. We run.
+민지|en|No extra sound at the end. We gets bumps the ear, even when the meaning is clear.
+알렉스|en|Say the fix with me. When we get older, our hair turns white. One more time. When we get older, our hair turns white.
+민지|ko|한 줄 정리: 월요일에 &#x27;we gets older&#x27;라고 했는데, &#x27;we get older&#x27;가 맞아요. we 뒤 동사엔 s가 없어요.
+민지|ko|기억 팁: I·we·you·they 뒤엔 s 없이 go, he·she·it 뒤엔 goes. 주어가 나·우리·너·그들이면 그냥 써요.
+알렉스|en|And this is a real priority because your AI coach flagged the same little-s habit during Wednesday&#x27;s class. When both your tutor and your AI catch it, that&#x27;s your number one target.
+민지|en|Keep that in mind. It comes up again later in the show.
+알렉스|en|That&#x27;s what I love about this format. We see the same habit across different days, different topics.
+민지|en|Okay, still on Monday. Same lesson, next moment.
+알렉스|en|You said: Many east-South Asia people want to fair skin.
+민지|en|Something&#x27;s off there. Can you fix it before Alex does? Three, two, one.
+알렉스|en|Your tutor&#x27;s fix: Many east-South Asian people want fair skin.
+민지|en|Two changes. The word order and that word to. Alex, what happened to to?
+알렉스|en|It snuck in where it doesn&#x27;t belong. The natural chunk is want fair skin. Fair skin is the thing you want, like wanting a coffee or wanting more time.
+민지|en|Right. Think of it as a picture. You reach for the thing. Many east-South Asian people want fair skin.
+알렉스|en|Let&#x27;s say it. want fair skin. want fair skin. Many east-South Asian people want fair skin.
+민지|ko|한 줄 정리: 월요일에 &#x27;want to fair skin&#x27;이라고 했는데, &#x27;want fair skin&#x27;이면 돼요. to는 필요 없어요.
+민지|ko|그림 연습: 원하는 것이 사물이면 그냥 want 뒤에 붙여요. &#x27;want coffee&#x27;, &#x27;want time&#x27;, &#x27;want fair skin&#x27;. to는 행동 앞에만 와요.
+알렉스|en|Now, here&#x27;s a fun one. Also from Monday.
+민지|en|You said: I think this article write long time ago.
+알렉스|en|What would you change? Three, two, one.
+민지|en|Your tutor&#x27;s fix: I think this article was written a long time ago.
+알렉스|en|The article didn&#x27;t write anything. Someone else wrote it, and the article received that action. So we flip it. Was written.
+민지|en|A good picture to hold: if the thing can&#x27;t pick up a pen and write itself, flip the sentence around. The article was written. The email was sent.
+알렉스|en|Repeat after me. was written. was written. This article was written a long time ago.
+민지|ko|한 줄 정리: 월요일에 &#x27;this article write&#x27;라고 했는데, &#x27;this article was written&#x27;이에요. 기사는 스스로 쓰지 않으니 뒤집어요.
+알렉스|en|One more Rewind and then we have a game. Same Monday lesson, different moment.
+민지|en|You said: They want to fair skin, it&#x27;s something value to their life.
+알렉스|en|There&#x27;s a little more to unpack here. Think for three, two, one.
+민지|en|Your tutor&#x27;s fix: They want to have fair skin, it&#x27;s something they value.
+알렉스|en|Two moves. Want to have fair skin. The have is the action word that was missing. And something they value, not something value.
+민지|en|Want to have is a really common chunk. I want to have more time. She wants to have a dog. They want to have fair skin.
+알렉스|en|And they value it, not it&#x27;s something value. Value needs a subject doing the action.
+민지|ko|한 줄 정리: 월요일에 &#x27;want to fair skin, something value&#x27;라고 했는데, &#x27;want to have fair skin, something they value&#x27;예요. have와 they가 각각 필요해요.
+민지|ko|덩어리 연습: &#x27;want to have&#x27;는 묶어서 소리로 익혀요. &#x27;I want to have more time. They want to have fair skin.&#x27;
+민지|en|Coming up after the game, we go deep into why that little-s habit keeps showing up. Stay with us.
+민지|en|But before the game — four Rewind corrections, all from one Monday lesson. That&#x27;s impressive.
+알렉스|en|Game time! This week we&#x27;re playing Spot the Mistake. I&#x27;ll read a sentence, you find what&#x27;s off. Ready?
+민지|en|Don&#x27;t overthink it. Just listen for what sounds bumpy.
+알렉스|en|Sentence one: So sometimes I moved another room and then get sleep.
+민지|en|Three, two, one. What did you catch?
+알렉스|en|This came up in Wednesday&#x27;s lesson. The fix: I moved to another room to get some sleep.
+민지|en|Two things. Moved to, not moved another room. And get some sleep, not just get sleep.
+알렉스|en|Sentence two. This one&#x27;s a bit trickier. Sometimes my ability of English is stable, not a good achievement.
+민지|en|Three, two, one.
+알렉스|en|Your AI coach&#x27;s fix: Sometimes I feel like I&#x27;ve hit a plateau.
+민지|en|Plateau means your forward movement has stopped for now. I&#x27;ve hit a plateau. Really useful phrase.
+알렉스|en|Sentence three. These days, it is more high, better than Korea.
+민지|en|Three, two, one.
+알렉스|en|Fix: It&#x27;s warmer there than in Korea these days.
+민지|en|You can&#x27;t stack more high and better together. Just pick one clean comparison. It&#x27;s warmer there.
+민지|ko|게임 정리: &#x27;moved to another room&#x27;, &#x27;hit a plateau&#x27;, &#x27;warmer than Korea&#x27;. 세 덩어리 모두 이번 주 수업에서 왔어요.
+민지|ko|게임 팁: &#x27;some sleep&#x27;처럼 작은 말 하나가 문장을 훨씬 자연스럽게 만들어요. 이런 작은 덩어리가 원어민 소리예요.
+알렉스|en|Now it&#x27;s time for Why It Happens. The number one pattern this week was the little-s habit.
+민지|en|So Alex, why does this come up so often for Korean speakers?
+알렉스|en|In Korean, the verb doesn&#x27;t change based on who&#x27;s doing the action. I go, you go, we go, they go — it&#x27;s the same form every time.
+민지|en|But in English, one tiny group gets that extra s sound at the end. He, she, it, and a single person&#x27;s name.
+알렉스|en|So the brain is used to not changing the verb, and sometimes applies s a little too freely.
+민지|en|Let&#x27;s do a quick drill. I go. You go. We go. They go. But she goes. He goes. It goes. The cat goes.
+알렉스|en|Feel the difference? The s belongs only to that small group. One single person or thing that isn&#x27;t you or the person you&#x27;re talking to.
+민지|en|A quick check: if you can say we too or me too naturally, no s. If only she or he fits, add s.
+알렉스|en|That little check catches it every time before the sentence leaves your mouth.
+민지|en|And the more you notice it, the faster it becomes automatic. That&#x27;s how habits flip.
+알렉스|en|Right. You&#x27;re not memorizing a rule. You&#x27;re building a feeling for when s belongs.
+민지|ko|왜 그럴까: 한국어는 주어가 달라져도 동사 모양이 안 바뀌어요. 그래서 he, she, it일 때만 s를 붙인다는 걸 잊기 쉬워요.
+민지|ko|연습: &#x27;I go. You go. We go. She goes.&#x27; 소리로 여러 번 반복하면 느낌이 먼저 와요. 규칙은 나중에 따라와요.
+알렉스|en|Alright, let&#x27;s collect what we&#x27;ve covered so far.
+민지|ko|중간 정리 첫째: 월요일 수업에서 &#x27;we gets older&#x27; 대신 &#x27;we get older&#x27;. we 뒤엔 s 없어요.
+민지|ko|중간 정리 둘째: 같은 날 &#x27;want to fair skin&#x27; 대신 &#x27;want fair skin&#x27; 또는 &#x27;want to have fair skin&#x27;. 그림으로 기억해요.
+민지|ko|중간 정리 셋째: &#x27;this article write&#x27; 대신 &#x27;this article was written&#x27;. 기사는 스스로 쓰지 않으니까요.
+민지|ko|중간 정리 보너스: 게임에서 본 &#x27;hit a plateau&#x27;도 오늘의 핵심 표현이에요. 정체기가 느껴질 때 바로 쓰세요.
+민지|en|Now let&#x27;s zoom through more corrections from this week. This is Correction Clinic.
+알렉스|en|Fast and clear. First: I think the language skill is possible to travel anywhere.
+민지|en|Fix: English makes it possible to travel anywhere.
+알렉스|en|Makes it possible is the natural chunk here. English makes it possible to travel. Technology makes it possible to work from anywhere.
+민지|en|Next: So my, I don&#x27;t have a stress learning English.
+알렉스|en|Fix: Learning English doesn&#x27;t stress me out.
+민지|en|Flip it. The activity becomes the subject. Learning English doesn&#x27;t stress me out.
+알렉스|en|Next: It is different to what kind of meeting and purpose and attending member.
+민지|en|Fix: It depends on the type of meeting, the purpose, and who&#x27;s attending.
+알렉스|en|It depends on is gold for business English. It depends on the type. It depends on the budget. It depends on who&#x27;s there.
+민지|ko|클리닉 메모: &#x27;makes it possible to&#x27;, &#x27;stress me out&#x27;, &#x27;it depends on&#x27; — 이 세 덩어리는 꼭 챙기세요.
+민지|ko|클리닉 팁: 덩어리째 소리로 익히는 게 하나씩 외우는 것보다 훨씬 오래 가요. 오늘 걸으면서 중얼거려 봐요.
+알렉스|en|One more from Thursday. I think their communication way is more directly better than our culture.
+민지|en|Fix: I think they communicate much more directly than we do.
+알렉스|en|Don&#x27;t pile directly and better on top of each other. Much more directly does the job cleanly.
+민지|en|And than we do at the end makes it complete. You&#x27;re comparing actions, not cultures.
+알렉스|en|Remember that sentence from Monday&#x27;s Tutor Rewind — when we get older? Same idea here. Clean comparison, no extra words stacked.
+민지|en|Stay with us. Culture Corner is next, and we have something fun about the word fair.
+알렉스|en|Did you know that fair skin in English didn&#x27;t always mean light skin?
+민지|en|Wait, really? What did it mean?
+알렉스|en|Old English fair meant beautiful, clean, in good condition. Fair weather. Fair play. A fair price. All from the same root idea.
+민지|en|So a fair maiden in an old poem means a beautiful maiden, not necessarily a pale one.
+알렉스|en|Over centuries, in many parts of the world, light skin became a marker of beauty, and the word fair shifted with it. Language changes with culture.
+민지|en|And once you know the root, you start seeing fair everywhere. Fair game. Fair trade. It all connects.
+알렉스|en|That&#x27;s the fun part of words. One root, so many branches.
+민지|ko|문화 한 줄: fair는 원래 &#x27;아름다운, 좋은&#x27;이란 뜻이었는데, 나중에 &#x27;밝은 피부색&#x27;이라는 뜻도 더해졌어요. 단어는 문화와 함께 변해요.
+민지|ko|문화 보충: 단어 하나를 그 뒤에 있는 문화와 함께 보면, 훨씬 더 오래 기억에 남아요.
+민지|en|Okay, Topic Talk. Five expressions from this week&#x27;s topics.
+알렉스|en|One: the beauty ideal. The ideal is the perfect standard everyone is chasing. Fair skin was the beauty ideal in many parts of Asia.
+민지|en|Two: I&#x27;ve hit a plateau. Use this when progress feels stuck. I&#x27;ve hit a plateau with my English recently. You could even say this to your tutor.
+알렉스|en|Three: in person. Face to face, not on a screen. It&#x27;s better to meet in person for important decisions.
+민지|en|Four: chair a meeting. Chair is a verb too. I&#x27;ll chair the meeting on Friday means you&#x27;ll run it, lead it.
+알렉스|en|Five: it depends on. Use it whenever the answer has conditions. It depends on how much time we have.
+민지|en|Practice all five today. Just say them in your head on your lunch walk in the park.
+민지|en|Alright, three things in Korean before we wrap up.
+민지|ko|자, 세 가지만 가져가세요. 간단하지만 이 세 가지가 다음 주 수업을 훨씬 편하게 해줄 거예요.
+민지|ko|오늘의 한국어 첫째: &#x27;we gets older&#x27; 말고 &#x27;we get older&#x27;. we, you, they 뒤엔 s 없어요. he, she, it일 때만이에요.
+민지|ko|오늘의 한국어 둘째: &#x27;want to fair skin&#x27; 말고 &#x27;want fair skin&#x27; 또는 &#x27;want to have fair skin&#x27;. 그림을 그리며 선택해요.
+민지|ko|오늘의 한국어 셋째: &#x27;it depends on&#x27;과 &#x27;in person&#x27;은 이번 주 주제에서 바로 쓸 수 있는 덩어리예요.
+민지|ko|이 세 가지가 다음 주 수업에서 자연스럽게 나오면, 이번 주 Joey FM이 제 역할을 한 거예요.
+민지|ko|다음 주 미션: we·they로 시작하는 문장에서 동사 끝 s를 한 번만 더 체크해요. 그 한 번이 습관을 바꿔요.
+알렉스|en|Your mission for next week: every time you say we or they, do a quick check. Is there a sneaky s hiding on the verb? Catch it before your tutor does.
+민지|en|Awareness first, perfection later. That is the Joey FM way.
+알렉스|en|Thanks for tuning in. Keep talking, keep noticing.
+민지|en|This has been Joey FM, ninety-nine point one. English that sticks. See you next Friday!</pre>
+<div class="toast" id="toast">✅ 복사됐어요! Gemini에 붙여넣으세요</div>
+<script>
+const PAGE_WEEK="2026-W48";
+const PROMPTS={chat:"아래는 이번 주 내 전화영어 학습 요약이야.\n\n[이번 주: 2026-W48 · 5회 수업]\n누적 약점 Top: Articles (a/an/the)(20회), Subject–Verb Agreement(19회), Verb Tense(17회)\nAI 교정(❌→✅):\n  - Oh, there is a cold. It is hard to get up early, yeah, because outside is cold and it's getting there, going down temperature, yeah. → It's so cold! It's hard to get up early because it's freezing outside, and the temperature keeps dropping.\n  - Just every lunch time I go for walk near park. So except that situation, maybe I work inside in my office. → I go for a walk in the park every lunchtime. Other than that, I'll be working in my office.\n  - Okay, when we get older, get it, get old orders, our melanin pigment is lower, so our hair become to change to white. → As we get older, our bodies make less melanin, so our hair turns white.\n  - I think this article is quite long time ago because these days the culture is a little changed in Asia. → I think this article is a bit outdated. The culture in Asia has changed a little these days.\n  - I think the language skill is possible to travel anywhere. → I think English makes it possible to travel anywhere.\n  - So, I need to more way, I need to find more way how to speak better or more remember and make a sentence. → I need to find better ways to speak more naturally and remember what I learn.\n강사 교정(❌→✅):\n  - DERE is a little big retriever → THERE is a MEDIUM-SIZED retriever.\n  - I take a PISH IN  a tank. → I HAD a FISH in an AQUARIUM..\n  - My family MANAGE a restaurant when I was young. → My family MANAGE-D a restaurant when I was young.\n  - A dog is easily RONERY. → A dog is easily LONELY (pronounced LOHN-LEE).\n  - This meeting is about develop mobile phone, app STRATEEJS  plan → This meeting is about DEVELOPING STRATEGIES (pronounced STRAH-TEH-JEES) for a mobile phone app.\n  - We have VARIET of meeting room, sometime PORMAL,  PURPOSE/BRAINSTORMING → We have  a VARIETY (pronounced VAH-RYE-IH-TEE) of meeting ROOMS,  sometimes FORMAL,  OTHERS FOR PURPOSES like BRAINSTORMING.\n핵심 어휘: epitome(전형, 완벽한 본보기 (발음은 '에피톰'이 아니라 '이피터미'예요. 끝에 '-미' 소리가 살아 있어요)), quintessential(가장 전형적인, 딱 ~다운), pigment(색을 내는 성분, 색소 (옷을 염색하는 물감, 피부색을 정하는 멜라닌 같은 것)), mainstream(주류의, 대세의), hefty((가격·금액이) 꽤 큰, 묵직한), plateau(정체기, 제자리걸음 (하다))\n\n위 약점·교정을 주제로 나와 영어로 대화하면서 복습시켜줘. 먼저 약점 1개와 관련된 상황을 영어로 질문하고, 내 대답이 자연스러운지 교정해줘. 한국어 설명은 필요할 때만 짧게.",lecture:"아래는 이번 주 내 전화영어 학습 요약이야.\n\n[이번 주: 2026-W48 · 5회 수업]\n누적 약점 Top: Articles (a/an/the)(20회), Subject–Verb Agreement(19회), Verb Tense(17회)\nAI 교정(❌→✅):\n  - Oh, there is a cold. It is hard to get up early, yeah, because outside is cold and it's getting there, going down temperature, yeah. → It's so cold! It's hard to get up early because it's freezing outside, and the temperature keeps dropping.\n  - Just every lunch time I go for walk near park. So except that situation, maybe I work inside in my office. → I go for a walk in the park every lunchtime. Other than that, I'll be working in my office.\n  - Okay, when we get older, get it, get old orders, our melanin pigment is lower, so our hair become to change to white. → As we get older, our bodies make less melanin, so our hair turns white.\n  - I think this article is quite long time ago because these days the culture is a little changed in Asia. → I think this article is a bit outdated. The culture in Asia has changed a little these days.\n  - I think the language skill is possible to travel anywhere. → I think English makes it possible to travel anywhere.\n  - So, I need to more way, I need to find more way how to speak better or more remember and make a sentence. → I need to find better ways to speak more naturally and remember what I learn.\n강사 교정(❌→✅):\n  - DERE is a little big retriever → THERE is a MEDIUM-SIZED retriever.\n  - I take a PISH IN  a tank. → I HAD a FISH in an AQUARIUM..\n  - My family MANAGE a restaurant when I was young. → My family MANAGE-D a restaurant when I was young.\n  - A dog is easily RONERY. → A dog is easily LONELY (pronounced LOHN-LEE).\n  - This meeting is about develop mobile phone, app STRATEEJS  plan → This meeting is about DEVELOPING STRATEGIES (pronounced STRAH-TEH-JEES) for a mobile phone app.\n  - We have VARIET of meeting room, sometime PORMAL,  PURPOSE/BRAINSTORMING → We have  a VARIETY (pronounced VAH-RYE-IH-TEE) of meeting ROOMS,  sometimes FORMAL,  OTHERS FOR PURPOSES like BRAINSTORMING.\n핵심 어휘: epitome(전형, 완벽한 본보기 (발음은 '에피톰'이 아니라 '이피터미'예요. 끝에 '-미' 소리가 살아 있어요)), quintessential(가장 전형적인, 딱 ~다운), pigment(색을 내는 성분, 색소 (옷을 염색하는 물감, 피부색을 정하는 멜라닌 같은 것)), mainstream(주류의, 대세의), hefty((가격·금액이) 꽤 큰, 묵직한), plateau(정체기, 제자리걸음 (하다))\n\n위 내용을 강의식으로 차근차근 설명해줘. 각 약점이 왜 틀렸는지 규칙을 짚고, 쉬운 예문 2~3개씩 더 들어주고, 마지막에 1분 요약과 연습문제 3개를 줘.",radio:"아래는 이번 주 내 전화영어 학습 요약이야.\n\n[이번 주: 2026-W48 · 5회 수업]\n누적 약점 Top: Articles (a/an/the)(20회), Subject–Verb Agreement(19회), Verb Tense(17회)\nAI 교정(❌→✅):\n  - Oh, there is a cold. It is hard to get up early, yeah, because outside is cold and it's getting there, going down temperature, yeah. → It's so cold! It's hard to get up early because it's freezing outside, and the temperature keeps dropping.\n  - Just every lunch time I go for walk near park. So except that situation, maybe I work inside in my office. → I go for a walk in the park every lunchtime. Other than that, I'll be working in my office.\n  - Okay, when we get older, get it, get old orders, our melanin pigment is lower, so our hair become to change to white. → As we get older, our bodies make less melanin, so our hair turns white.\n  - I think this article is quite long time ago because these days the culture is a little changed in Asia. → I think this article is a bit outdated. The culture in Asia has changed a little these days.\n  - I think the language skill is possible to travel anywhere. → I think English makes it possible to travel anywhere.\n  - So, I need to more way, I need to find more way how to speak better or more remember and make a sentence. → I need to find better ways to speak more naturally and remember what I learn.\n강사 교정(❌→✅):\n  - DERE is a little big retriever → THERE is a MEDIUM-SIZED retriever.\n  - I take a PISH IN  a tank. → I HAD a FISH in an AQUARIUM..\n  - My family MANAGE a restaurant when I was young. → My family MANAGE-D a restaurant when I was young.\n  - A dog is easily RONERY. → A dog is easily LONELY (pronounced LOHN-LEE).\n  - This meeting is about develop mobile phone, app STRATEEJS  plan → This meeting is about DEVELOPING STRATEGIES (pronounced STRAH-TEH-JEES) for a mobile phone app.\n  - We have VARIET of meeting room, sometime PORMAL,  PURPOSE/BRAINSTORMING → We have  a VARIETY (pronounced VAH-RYE-IH-TEE) of meeting ROOMS,  sometimes FORMAL,  OTHERS FOR PURPOSES like BRAINSTORMING.\n핵심 어휘: epitome(전형, 완벽한 본보기 (발음은 '에피톰'이 아니라 '이피터미'예요. 끝에 '-미' 소리가 살아 있어요)), quintessential(가장 전형적인, 딱 ~다운), pigment(색을 내는 성분, 색소 (옷을 염색하는 물감, 피부색을 정하는 멜라닌 같은 것)), mainstream(주류의, 대세의), hefty((가격·금액이) 꽤 큰, 묵직한), plateau(정체기, 제자리걸음 (하다))\n\n너는 라디오 진행자, 나는 오늘의 게스트야. 내 이번 주 영어 학습 여정을 주제로 인터뷰하듯 대화해줘. 가볍고 격려하는 톤으로, 중간중간 위 교정 표현을 자연스럽게 연습시켜줘. 영어 위주, 한국어는 가끔."};
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function copyOpen(mode){const txt=PROMPTS[mode]||'';const go=()=>{showToast('✅ 복사됐어요! Gemini에 붙여넣으세요');setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600);};navigator.clipboard.writeText(txt).then(go).catch(()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();go();});}
+function clip(txt,msg){const go=()=>showToast(msg);navigator.clipboard.writeText(txt).then(go).catch(()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();go();});}
+function copyDigest(){fetch('digest-latest.txt',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>clip(t,'📓 다이제스트 복사됨! NotebookLM에 붙여넣으세요')).catch(()=>showToast('⚠️ 다이제스트가 아직 없어요 (금요일 생성)'));}
+
+// ── 라디오 플레이어 (Web Speech API) ──
+const RAW=document.getElementById('radio-src').textContent.trim();
+const LINES=RAW.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i1=l.indexOf('|'),i2=l.indexOf('|',i1+1);return{sp:l.slice(0,i1),lang:l.slice(i1+1,i2),text:l.slice(i2+1)};});
+const stage=document.getElementById('stage');
+LINES.forEach((ln,i)=>{const d=document.createElement('div');d.className='bubble '+(ln.sp==='민지'?'mc':'coach');d.dataset.idx=i;d.innerHTML='<span class="who">'+ln.sp+'</span>'+ln.text;stage.appendChild(d);});
+const synth=window.speechSynthesis;
+let voices=[],koV=null,enV=null;
+function pickVoices(){voices=synth?synth.getVoices():[];koV=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ko'))||null;enV=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en'))||null;}
+if(synth){pickVoices();synth.onvoiceschanged=pickVoices;}
+let idx=0,playing=false,rate=1,wakeLock=null;
+async function acquireWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null;});}}catch(e){}}
+function releaseWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}}
+function highlight(i){document.querySelectorAll('.bubble').forEach(b=>b.classList.toggle('on',(+b.dataset.idx)===i));const el=document.querySelector('.bubble.on');if(el)el.scrollIntoView({block:'center',behavior:'smooth'});}
+function speakAt(i){if(!synth||i>=LINES.length){playing=false;releaseWake();highlight(-1);idx=0;return;}idx=i;highlight(i);const ln=LINES[i];const u=new SpeechSynthesisUtterance(ln.text);u.lang=ln.lang==='ko'?'ko-KR':'en-US';const v=ln.lang==='ko'?koV:enV;if(v)u.voice=v;u.rate=rate;u.pitch=ln.sp==='민지'?1.15:0.85;u.onend=()=>{if(playing)speakAt(i+1);};u.onerror=()=>{if(playing)setTimeout(()=>speakAt(i+1),250);};synth.speak(u);}
+document.getElementById('play').onclick=()=>{if(!synth){document.getElementById('ttswarn').textContent='이 브라우저는 음성 재생을 지원하지 않아요. 대본을 읽어주세요.';return;}if(playing)return;playing=true;acquireWake();synth.cancel();speakAt(idx>=LINES.length?0:idx);};
+document.getElementById('pause').onclick=()=>{if(synth&&synth.speaking)synth.pause();};
+document.getElementById('resume').onclick=()=>{if(synth){synth.resume();if(playing)acquireWake();}};
+document.getElementById('stop').onclick=()=>{playing=false;releaseWake();if(synth)synth.cancel();idx=0;highlight(-1);};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&playing){if(synth)synth.resume();acquireWake();}});
+const rE=document.getElementById('rate');rE.oninput=()=>{rate=parseFloat(rE.value);document.getElementById('rv').textContent=rate.toFixed(1)+'x';};
+if(!synth)document.getElementById('ttswarn').textContent='⚠️ 이 브라우저는 음성 합성을 지원하지 않아 대본만 표시됩니다.';
+
+// ── 오디오 에피소드: 이 페이지의 주차(PAGE_WEEK) MP3 표시 + 목록에 🎧 뱃지 ──
+fetch('radio/episodes.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(eps=>{
+  if(!Array.isArray(eps))eps=[];
+  eps.forEach(e=>{const row=document.querySelector('.weekrow[data-wk="'+e.week+'"] .wk-audio');if(row)row.textContent='🎧';});
+  const L=document.getElementById('audio-latest');
+  const mine=eps.find(e=>e.week===PAGE_WEEK);
+  if(mine){
+    L.innerHTML='<div class="epweek">'+mine.week+' · '+(mine.date||'')+'</div><audio id="ep-audio" controls preload="none" src="radio/'+mine.file+'"></audio>';
+    const au=document.getElementById('ep-audio');
+    // 잠금화면/화면 꺼짐에서도 재생 + 컨트롤 노출(MediaSession). 진짜 음성 파일이라 백그라운드 OK.
+    if(au&&'mediaSession' in navigator){
+      try{navigator.mediaSession.metadata=new MediaMetadata({title:'영어 주간 라디오 '+mine.week,artist:'민지 & 알렉스 · 당근영어',album:'Weekly English Radio'});}catch(e){}
+      try{navigator.mediaSession.setActionHandler('play',()=>au.play());navigator.mediaSession.setActionHandler('pause',()=>au.pause());}catch(e){}
+    }
+  }
+  else{L.textContent='이 주차 오디오(MP3)는 아직 없어요. 아래 ▶ 바로 듣기(브라우저 음성)로 들어보세요.';}
+}).catch(()=>{document.getElementById('audio-latest').textContent='오디오 목록을 불러오지 못했어요. 아래 ▶ 바로 듣기로 들어보세요.';});
+</script>
+</body></html>
