@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+    <title>전화영어 복습 - 2026년 12월 07일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans KR',sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.75;min-height:100vh}
+        .header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-bottom:1px solid rgba(255,255,255,.06);padding:48px 24px 40px;text-align:center}
+        .header-date{font-size:13px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .header h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:16px}
+        .header-meta{display:flex;justify-content:center;gap:24px;font-size:14px;color:#64748b}
+        .header-meta span{display:flex;align-items:center;gap:6px}
+        .cta-section{text-align:center;padding:40px 24px}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:16px;font-weight:600;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:50px;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.35)}
+        .cta-btn svg{width:20px;height:20px}
+        .cta-sub{margin-top:12px;font-size:13px;color:#64748b}
+        .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#38bdf8;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid rgba(56,189,248,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:1000}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .container{max-width:720px;margin:0 auto;padding:0 24px 80px}
+        .tabs{display:flex;gap:4px;background:#1a1a24;padding:4px;border-radius:12px;margin-bottom:32px}
+        .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:500;color:#64748b;background:0 0;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+        .tab.active{background:#262636;color:#f1f5f9}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .feedback h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .feedback h2:first-child{margin-top:0}
+        .feedback p{margin:8px 0;color:#cbd5e1}
+        .feedback .item{padding:6px 0 6px 16px;border-left:2px solid #334155;margin:6px 0;color:#cbd5e1}
+        .feedback .numbered{padding:8px 0 8px 16px;color:#cbd5e1}
+        .feedback .numbered strong{color:#38bdf8}
+        .feedback strong{color:#f1f5f9}
+        .feedback code{background:#1e293b;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#38bdf8}
+        .feedback table{width:100%;border-collapse:collapse;margin:12px 0}
+        .feedback th,.feedback td{padding:10px 14px;text-align:left;border-bottom:1px solid #262636}
+        .feedback th{color:#94a3b8;font-weight:500;font-size:13px}
+        .feedback td{color:#cbd5e1}
+        .arrow{color:#38bdf8;font-weight:700}
+        .transcript{background:#1a1a24;border-radius:12px;padding:28px;font-size:14px;line-height:2;color:#94a3b8;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Noto Sans KR',monospace}
+        .transcript .tutor{color:#38bdf8}
+        .transcript .student{color:#a78bfa}
+        @media(max-width:640px){.header{padding:32px 16px}.header h1{font-size:22px}.cta-btn{padding:14px 28px;font-size:15px}.container{padding:0 16px 60px}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-date">2026년 12월 07일</div>
+        <h1>📚 전화영어 복습</h1>
+        <div class="header-meta">
+            <span>⏱ 19분 54초</span>
+            <span>🎙 전화영어_025180304_20261207080010.m4a</span>
+        </div>
+    </div>
+    <div class="cta-section">
+        <button class="cta-btn" onclick="startReview()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Gemini에서 복습 대화 시작하기
+        </button>
+        <div class="cta-sub">클릭하면 프롬프트가 복사되고 Gemini가 열립니다</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">📋 AI 피드백</button>
+            <button class="tab" onclick="switchTab('transcript')">🎙 수업 전사</button>
+        </div>
+        <div id="tab-feedback" class="tab-content active">
+            <div class="feedback"><p><strong>0. 📌 Topic</strong></p>
+<br>
+<p>Topic: Describing My Dream Home and the Housing Market in Korea</p>
+<br>
+<br>
+<p><strong>1. 📊 오늘의 대화 요약 (Summary)</strong></p>
+<br>
+<div class="item">수업 시작에는 주말에 장모님 댁에서 <strong>김장(kimchi-making)</strong>을 도운 이야기를 했어요. 냉장고가 없던 시절에는 왜 겨울에 김치를 담가 1년 내내 먹었는지, <strong>발효 음식 문화</strong>도 설명했습니다.</div>
+<div class="item">본 수업에서는 <strong>"My Dream Home"</strong> 사진을 묘사했어요. 꿈의 집에 들어가면 가장 먼저 할 일(가족사진 찍기, 자물쇠 바꾸기, 새 가구 들이기, 식물 놓기)과 꿈의 집 조건(방 5~6개, 서재, 수영장, 영화관, 도시 근교)을 이야기했어요. 바다 전망이 있는 집, 뉴욕·밴쿠버·하와이 같은 도시에서 한두 달 살아보고 싶다는 이야기도 나눴습니다.</div>
+<div class="item">마지막으로 <strong>서울 집값과 대출 규제</strong>, 한국의 고층 아파트 문화, 30~40년 뒤 노후 아파트 문제에 대해 의견을 나눴습니다.</div>
+<br>
+<br>
+<p><strong>2. 💬 유창성 업그레이드 (Fluency & Natural Flow)</strong></p>
+<br>
+<p><strong>① 감정이 섞여 있다고 말할 때</strong></p>
+<div class="item">❌ <strong>As Said</strong>: "So both emotions have them."</div>
+<div class="item">✅ <strong>Natural</strong>: "So they probably have mixed feelings."</div>
+<div class="item">💎 <strong>Professional</strong>: "They're likely experiencing a mix of excitement and anxiety."</div>
+<div class="item">💡 <strong>코칭 포인트</strong>: "Mixed feelings" is a ready-made chunk native speakers use all the time for "happy and worried at the same time." Put the person first: *they have*, not *emotions have them*.</div>
+<p><span class="arrow">→</span> "mixed feelings"는 '좋으면서도 걱정되는' 마음을 말할 때 원어민이 통째로 쓰는 덩어리예요. 그리고 감정을 느끼는 '사람'을 문장 맨 앞에 두세요: *They have mixed feelings.*</p>
+<br>
+<p><strong>② 집 사는 데 돈이 많이 든다고 말할 때</strong></p>
+<div class="item">❌ <strong>As Said</strong>: "Usually the buying house is a big part of the budget."</div>
+<div class="item">✅ <strong>Natural</strong>: "Buying a house usually takes up a big chunk of your budget."</div>
+<div class="item">💎 <strong>Professional</strong>: "Purchasing a home typically accounts for a significant portion of a household's budget."</div>
+<div class="item">💡 <strong>코칭 포인트</strong>: Start the sentence with "Buying a house" as one block. No "the" in front. "Takes up a big chunk of" sounds much more natural than "is a big part of."</div>
+<p><span class="arrow">→</span> "Buying a house"를 한 덩어리로 문장 맨 앞에 두세요. 앞에 the는 붙이지 않아요. "takes up a big chunk of ~"는 '~의 큰 몫을 차지하다'라는 뜻이에요. 원어민 입에 훨씬 자연스럽게 붙는 표현입니다.</p>
+<br>
+<p><strong>③ 아파트가 효율적이라고 설명할 때</strong></p>
+<div class="item">❌ <strong>As Said</strong>: "That kind of house has efficiency, like the small, use a small land, they lived many area."</div>
+<div class="item">✅ <strong>Natural</strong>: "Apartments are really efficient. A lot of people can live on a small piece of land."</div>
+<div class="item">💎 <strong>Professional</strong>: "High-rise apartments make efficient use of limited land, allowing a large population to live in a compact area."</div>
+<div class="item">💡 <strong>코칭 포인트</strong>: Instead of "has efficiency," just say "is efficient." Then break the idea into two short sentences. Short and clear beats long and tangled.</div>
+<p><span class="arrow">→</span> "has efficiency" 대신 "is efficient"라고 바로 말하세요. 생각이 길어지면 두 문장으로 툭 끊어 말하는 게 훨씬 잘 전달돼요. 짧고 명확하게 말하는 쪽이 이깁니다.</p>
+<br>
+<p><strong>④ 새집에 들어가기 전에 할 일을 말할 때</strong></p>
+<div class="item">❌ <strong>As Said</strong>: "So before to enter my house, I'm take a picture in front of home house"</div>
+<div class="item">✅ <strong>Natural</strong>: "Before we move in, I'll take a picture in front of the house."</div>
+<div class="item">💎 <strong>Professional</strong>: "Before moving in, I'd like to take a family photo in front of our new home."</div>
+<div class="item">💡 <strong>코칭 포인트</strong>: Use "before we move in" or "before moving in." Don't say "before to ~." For future plans, use "I'll + verb," not "I'm + verb."</div>
+<p><span class="arrow">→</span> '~하기 전에'는 "before to ~"가 아니에요. <strong>before we move in</strong>(우리가 이사 들어가기 전에) 또는 <strong>before moving in</strong>처럼 말해요. 새집에 '들어가다'는 enter보다 <strong>move in</strong>이 훨씬 자연스러워요. 앞으로 할 일은 "I'm take"가 아니라 <strong>I'll take</strong>("I will"의 줄임)로 말하세요.</p>
+<br>
+<br>
+<p><strong>3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)</strong></p>
+<br>
+<p>Category: subject-verb agreement</p>
+<p>🎯 오늘의 패턴: 주인공이 '그 집 하나·정부·식물 하나'처럼 <strong>'그것 하나'</strong>일 때 동사 끝에 s를 빠뜨리는 습관</p>
+<br>
+<table>
+<tr><th>❌ Joey가 실제로 한 말</th><th>✅ 교정</th></tr>
+<tr><td>"that house <strong>have</strong> the many windows and bright"</td><td>"That house <strong>has</strong> a lot of windows, and it's bright."</td></tr>
+<tr><td>"I think my dream house <strong>have</strong> a room, five or six room…"</td><td>"I think my dream house <strong>has</strong> five or six rooms."</td></tr>
+<tr><td>"And the plant <strong>give</strong> the fresh air in my house."</td><td>"And the plant <strong>gives</strong> fresh air to my house."</td></tr>
+<tr><td>"because government <strong>want</strong> to keep the house price."</td><td>"because the government <strong>wants</strong> to keep house prices stable."</td></tr>
+<tr><td>"the government <strong>forbid</strong> the loan for buying house"</td><td>"the government <strong>restricts</strong> loans for buying a house."</td></tr>
+<tr><td>"it <strong>don't</strong> dance the long time" (김치가 오래 간다는 뜻)</td><td>"It <strong>doesn't</strong> go bad for a long time."</td></tr>
+</table>
+<br>
+<p>📌 <strong>핵심 규칙</strong>: 주인공이 나(I)·너(you)·여럿(they)이 아니라 <strong>'그것 하나'</strong>(house, plant, government, kimchi, it)면 동사 끝에 <strong>s</strong>를 붙여요. have는 <strong>has</strong>로, don't는 <strong>doesn't</strong>로 바뀝니다. s가 없으면 원어민 귀에는 말이 툭 끊긴 듯 어색하게 들려요.</p>
+<p><span class="arrow">→</span> *The house has / The plant gives / The government wants / It doesn't*</p>
+<br>
+<p>🔁 <strong>따라 읽기</strong></p>
+<div class="item">🗣️ "My apartment <strong>has</strong> a small balcony."</div>
+<div class="item">🗣️ "Kimchi <strong>lasts</strong> for months, and it <strong>doesn't</strong> need a fridge."</div>
+<div class="item">🗣️ "Busan <strong>has</strong> a lot of beach houses with an ocean view."</div>
+<br>
+<br>
+<p><strong>4. 📗 어휘 확장 (Vocabulary Vault)</strong></p>
+<br>
+<p><strong>1. fermented</strong> /fərˈmentɪd/ (adjective)</p>
+<div class="item">뜻: 발효된</div>
+<div class="item">실전 예문: *Kimchi is a fermented food, so it lasts for months.*</div>
+<br>
+<p><strong>2. suburbs</strong> /ˈsʌbɜːrbz/ (noun)</p>
+<div class="item">뜻: 교외, 도시 근교</div>
+<div class="item">실전 예문: *I'd like to live in the suburbs, close enough to commute to the office.*</div>
+<br>
+<p><strong>3. renovate</strong> /ˈrenəveɪt/ (verb)</p>
+<div class="item">뜻: (집·건물을) 고치다, 리모델링하다</div>
+<div class="item">실전 예문: *We renovated our apartment and put up new wallpaper.*</div>
+<br>
+<p><strong>4. mortgage</strong> /ˈmɔːrɡɪdʒ/ (noun)</p>
+<div class="item">뜻: 주택담보대출 (집을 사려고 받는 대출)</div>
+<div class="item">실전 예문: *It's getting harder to get a mortgage in Seoul these days.*</div>
+<br>
+<p><strong>5. affordable</strong> /əˈfɔːrdəbl/ (adjective)</p>
+<div class="item">뜻: (가격이) 감당할 수 있는, 적당한</div>
+<div class="item">실전 예문: *Housing in Busan is more affordable than in Seoul.*</div>
+<br>
+<br>
+<p><strong>5. 📝 실전 복습 챌린지 (Practice)</strong></p>
+<br>
+<p><strong>Q1. (쉬움)</strong> 동료에게 회사 소개를 하는 상황이에요. "우리 회사는 호주에서 LNG를 수입해요."라고 말해 보세요.</p>
+<div class="item">✅ 모범 답안: *Our company <strong>imports</strong> LNG from Australia.*</div>
+<br>
+<p><strong>Q2. (보통)</strong> 친구와 돈 이야기를 하는 중이에요. "차를 사는 건 보통 월급의 큰 몫을 차지해요."라고 말해 보세요.</p>
+<div class="item">✅ 모범 답안: *Buying a car usually <strong>takes up a big chunk of</strong> your salary.*</div>
+<br>
+<p><strong>Q3. (어려움)</strong> 외국인 동료에게 한국 집값을 설명하는 상황이에요. "서울은 정부가 주택담보대출을 제한해서 젊은 사람들이 집을 사기가 어려워요. 그래서 많은 사람들이 복잡한 기분이에요."라고 말해 보세요.</p>
+<div class="item">✅ 모범 답안: *In Seoul, the government <strong>restricts</strong> mortgages, so it's hard for young people to buy a home. That's why a lot of people have <strong>mixed feelings</strong>.*</div>
+<br>
+<br>
+<p><strong>6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)</strong></p>
+<br>
+<p>✨ <strong>Good Job</strong></p>
+<p>> "Or they worry about buying a house because usually if we buy a house, we spend a lot of money."</p>
+<br>
+<p>정말 잘했어요, Joey! 이 문장에는 좋은 점이 세 가지 있어요.</p>
+<div class="item"><strong>worry about + -ing</strong>(worry about buying) 덩어리를 정확하게 썼어요.</div>
+<div class="item"><strong>"if we buy ~, we spend ~"</strong> 모양으로 '~하면 ~한다'를 자연스럽게 연결했어요.</div>
+<div class="item">"because"로 이유까지 붙여서 생각을 논리적으로 풀어냈어요.</div>
+<br>
+<p>원어민이 들어도 한 번에 이해되는 깔끔한 문장입니다. 👏</p>
+<br>
+<p>🚀 <strong>내일의 한 문장</strong></p>
+<p>> 🗣️ "Hi Bell! My mother-in-law's kimchi finally <strong>tastes</strong> perfect. Fermented food really <strong>lasts</strong> all year!"</p>
+<br>
+<p>(tastes, lasts처럼 '그것 하나' 뒤에 s를 붙이는 연습까지 한 번에 할 수 있어요!)</p>
+<br>
+<br>
+<p><strong>[성과 지표]</strong></p>
+<br>
+<p>📈 <strong>유창성 점수: 6 / 10</strong></p>
+<br>
+<p><strong>근거</strong></p>
+<div class="item">👍 <strong>강점</strong>: 김장 문화, 꿈의 집, 서울 집값과 대출 규제처럼 복잡한 주제도 멈추지 않고 길게 이어서 말했어요. "How about you?", "Or not?"처럼 튜터에게 질문을 되돌려 대화를 주도한 점도 아주 좋았어요. "is your right expression?"처럼 모르는 단어(library, study)를 바로 물어본 태도도 훌륭해요.</div>
+<div class="item">🔧 <strong>보완점</strong>: 생각이 길어지면 문장이 엉키는 경우가 있었어요 ("like the small, use a small land, they lived many area"). '그것 하나'가 주인공일 때 동사 끝 s를 자주 빠뜨렸어요 (have/give/want/don't). 또 '~하기 전에'를 "before to enter"로 말하는 습관이 두 번 나왔어요. '살다(live)'를 '떠나다(leave)'처럼 길게 발음한 부분도 있었어요 ("I want to leave that city" <span class="arrow">→</span> *live*). live는 짧게 "리v", leave는 길게 "리~v"로 구분해 보세요.</div>
+<br>
+<p>🎯 <strong>다음 수업 원포인트 액션 플랜</strong></p>
+<p>> <strong>"house, government, it 뒤에는 has / wants / doesn't!"</strong></p>
+<p>> 다음 수업에서 '그것 하나'로 시작하는 문장을 말할 때, 동사 직전에 0.5초 멈추고 <strong>s를 붙였는지 체크</strong>하세요. 특히 <strong>have <span class="arrow">→</span> has</strong> 하나만이라도 오늘부터 완벽하게 잡아 봅시다!</p></div>
+        </div>
+        <div id="tab-transcript" class="tab-content">
+            <div class="transcript"><span class="student">[Student]</span> Hello, Bell. Hello, Sybille. Good morning. [?]
+
+<span class="tutor">[Tutor]</span> Yeah, morning. How are you doing today?
+
+<span class="student">[Student]</span> Yeah, it&#x27;s so cold and darkness outside in the morning. Yeah, because these days, it&#x27;s only a little late rise. Yeah, in the wintertime. [?]
+
+<span class="tutor">[Tutor]</span> Oh, yeah, shorter days.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right. And little chilly [?chili], how about you? Maybe Sunday, right?
+
+<span class="tutor">[Tutor]</span> Yeah, it&#x27;s Sunday. It&#x27;s probably about 7 degrees, 8 degrees.
+
+<span class="student">[Student]</span> 7 degrees, 8 degrees. Yeah, it&#x27;s similar in Korea. Or it is warmer.
+
+<span class="tutor">[Tutor]</span> Yeah, similar.
+
+<span class="student">[Student]</span> Okay. How are you today?
+
+<span class="tutor">[Tutor]</span> Pretty good. I was going to ask, did you have a nice weekend?
+
+<span class="student">[Student]</span> Oh, yes, of course. It is normal but special and maybe... Yeah, ah yes, I helped my mother-in-law. We visited the mother-in-law, my wife, and we helped her make food, kimchi. Because kimchi is a big part of our food culture. So, yeah, this day in wintertime, many families, they made kimchi during the wintertime. Because, yeah, usually the traditional way, the wintertime, we made the kimchi. And one year, during the one year, we eat that kimchi. So yeah, we have to that mother-in-law [?mothering know] kimchi made.
+
+<span class="tutor">[Tutor]</span> Okay, yeah, you can eat it the rest of the year, and it lasts all year.
+
+<span class="student">[Student]</span> Yes, you&#x27;re right. We prepare during wintertime [?intertime] because long time ago we have done, we don&#x27;t have the refri... refrigerator [?referee refrigerator]. So it is impossible to keep the vegetable, so we give, we add the salt and go to the paper and then some made a kimchi use there. [?]
+Yeah, and it don&#x27;t dance the long [?wrong] time because it is possible without the refrigerator. [?] So yeah, that is good part of food culture, the kimchi.
+
+<span class="tutor">[Tutor]</span> Hmm, you kind of... that fermented, fermented food lasts a long time.
+
+<span class="student">[Student]</span> Yeah, that is fermented food, the long [?wrong] time.
+
+<span class="tutor">[Tutor]</span> Well, today, did you want to look at today&#x27;s topic?
+
+<span class="student">[Student]</span> Oh, yes, no problem.
+
+<span class="tutor">[Tutor]</span> And today&#x27;s topic is my dream house, my dream home. So what is happening in this picture?
+
+<span class="student">[Student]</span> I can see a family standing in front of a home. And they have their hands like the hawk. [?] And if you look at the detail, you can see the children. So it is a family and they see there a big house. That house is yellow and the door is arch and both doors, both open doors, and that house have the many windows and bright. Yeah, and also with the gardens, yeah, palm tree gardens. So yeah, I love that picture. And that is the, that house is the modern and big, so I love that.
+
+<span class="tutor">[Tutor]</span> Yeah, it&#x27;s a pretty big house. They have a yard. It looks like a front yard.
+
+<span class="student">[Student]</span> Yeah, big yard and garden, have a gardens and yellow. Maybe I guess that is the southeast area because usually the southeast area has a yellow house, like the Spain or some area.
+
+<span class="tutor">[Tutor]</span> Yeah, maybe a hotter area, dry area.
+
+<span class="student">[Student]</span> Yeah, hotter and drier. You&#x27;re right.
+
+<span class="tutor">[Tutor]</span> Also the bush too. Yeah, less leaves and more palm trees.
+
+<span class="student">[Student]</span> Yeah, you right. That is also have a palm tree and yellow. I not sure why many hot area and dry area have a yellow house.
+
+<span class="tutor">[Tutor]</span> I think also because of maybe the material, but also the heat.
+
+<span class="student">[Student]</span> Material, heat. Yes, it&#x27;s possible.
+
+<span class="tutor">[Tutor]</span> Okay. How do you think the people in the picture might feel?
+
+<span class="student">[Student]</span> I think, I guess that is the start of a new day. Yeah, living [?leaving] that house or people to buy house. So they are excited. Yeah, yeah. Start a new life in this house. Or they worry about buying a house because usually if we buy a house, we spend a lot of money. So both emotions have them.
+
+<span class="tutor">[Tutor]</span> They have both emotions, like excitement and worries. [?]
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> Yeah, I guess. Because it&#x27;s a lot of money, but also maybe it&#x27;s nice for their own home.
+
+<span class="student">[Student]</span> Yeah, that is a big part of the budget. Usually the buying house is a big part of the budget.
+
+<span class="tutor">[Tutor]</span> That is a big event. [?]
+
+<span class="tutor">[Tutor]</span> And if you bought your dream home, what is the first thing you would do?
+
+<span class="student">[Student]</span> That is not normal house, my dream house, right? So yeah, my dream house. So before to enter that house, I take a picture. I will take a picture with my family because that is so memorable day, start a new life in my dream house. So before to enter my house, I&#x27;m take a picture in front of home house, and I will change my rocker in my house [?] because if I don&#x27;t made that house, that house buying from another guy, so for safe I changed my rocker, every locker [?], and moved my furniture or buy new furniture and interior our house before the entrance.
+
+<span class="tutor">[Tutor]</span> Okay, you definitely change the locks, buy new furniture.
+
+<span class="student">[Student]</span> Yeah, buy new furniture and interior and fix that something. Yeah, and I add the plant because I love the plant. And the plant give the fresh air in my house. So I add the, yeah, plant, some plant in the house.
+
+<span class="tutor">[Tutor]</span> Oh yeah, definitely get those little decorations. Yeah, some green, some plants.
+
+<span class="student">[Student]</span> Yeah, that is good interior. It&#x27;s packed. Yeah, add [?at] the plant. [?]
+
+<span class="tutor">[Tutor]</span> And so what would your dream home look like? So like, what kind of size, where would you like to live?
+
+<span class="student">[Student]</span> I think my dream house have a room, five or six room, five rooms and big living rooms, and have other... is your right expression? Book rooms, like the library?
+
+<span class="tutor">[Tutor]</span> A library, yeah.
+
+<span class="student">[Student]</span> Yeah, yeah, and study.
+
+<span class="tutor">[Tutor]</span> Yeah, study. [?]
+
+<span class="student">[Student]</span> That room, and and have a swimming pool and movie theater in a house. Yeah, and yeah, yeah, it&#x27;s all. Yeah, and the roof is in the suburban or city [?] because if I live there far away from city, it is really difficult to move their house, visit the house or visit the work or school. So suburban world or near the city. [?] Yeah, yeah, that my dream house. And it is important to have a swimming pool because I love to swim. And it is possible to day swim, night swim. Yeah, so it is good consideration. How about you? What is your dream house?
+
+<span class="tutor">[Tutor]</span> Oh, this is so nice. Yeah, good location, maybe near the ocean. Good view.
+
+<span class="student">[Student]</span> Yeah, near ocean is so good. Yeah.
+
+<span class="tutor">[Tutor]</span> Great option. I like that. Someplace with a nice view that you can look at.
+
+<span class="student">[Student]</span> Yeah. And in my case, I lived in Busan, so usually expensive house is there located in the near, near the beach. So yeah, I agree with that. I agree with you.
+
+<span class="tutor">[Tutor]</span> Oh yeah, yeah, beach house would be nice, or maybe ocean view.
+
+<span class="student">[Student]</span> Yeah, have ocean view and coastal beach, yeah, etc.
+
+<span class="tutor">[Tutor]</span> And would you rather live in Busan or a different city?
+
+<span class="student">[Student]</span> If I have enough... possibly, if I have moved to a city, I live in another city just one month, the rent house, one month or two months, like New York or Vancouver or some Dubai, yeah, the big city, Singapore, etc.
+
+<span class="tutor">[Tutor]</span> Or Hawaii. [?]
+
+<span class="student">[Student]</span> Yeah, I visited Hawaii 10 years ago. So at that time, if I have a chance, I leave that city because everything is perfect. The weather is windy and wet. [?]
+
+<span class="tutor">[Tutor]</span> Water weight?
+
+<span class="student">[Student]</span> Anyway, yes. And environment is perfect. So if I have a chance, I want to leave that city one or two months.
+
+<span class="tutor">[Tutor]</span> Yeah. Yeah, the water temperature is really nice.
+
+<span class="student">[Student]</span> Yeah, the air temperature. [?]
+
+<span class="tutor">[Tutor]</span> Yeah, water temperature, air temperature.
+
+<span class="student">[Student]</span> And clean [?Korean] and fresh air, have a fresh air. But I heard that the inn is a little big and the hotel is a little old. [?] But everything is good. Except the jet, everything is good. [?]
+
+<span class="tutor">[Tutor]</span> So maybe a nice little couple months in Hawaii, maybe?
+
+<span class="student">[Student]</span> Yeah, a couple months. But that is a really expensive city. So yeah, I will pay a lot of money, live there one or two months.
+
+<span class="tutor">[Tutor]</span> Is it easy or difficult to purchase a house in Korea? Or depends? Does it depend where?
+
+<span class="student">[Student]</span> When people live in Seoul, that is a little difficult to purchase a new house because Seoul is focused on everything, the school, company, job, everything. So that is so expensive. So usually the first newbie to 20 years or 25 years, it is impossible to buy new house. [?] That is so expensive. And this day, the government forbid the loan for buying house because government want to keep the house price. So yeah, it is a little difficult to use the loan or buying house in the Seoul. But other area, the Busan or big city not a Seoul, it is more easy to buying them. So yeah, that depends on the location.
+
+<span class="tutor">[Tutor]</span> Okay, yeah, definitely. So yeah, the big city, hard to get a loan.
+
+<span class="student">[Student]</span> Yeah, hard to get in. [?]
+
+<span class="tutor">[Tutor]</span> But other places, yeah, like the countryside.
+
+<span class="student">[Student]</span> Yeah, small town. Yeah, it a situation in Vancouver, right? [?] Because Vancouver is a big city and gathering many people. How about that?
+
+<span class="tutor">[Tutor]</span> Yeah, it can be expensive.
+
+<span class="student">[Student]</span> Expensive.
+
+<span class="tutor">[Tutor]</span> Yeah, rent can be expensive. Yeah, I think.
+
+<span class="student">[Student]</span> Yeah, that is common reason in Korea.
+
+<span class="tutor">[Tutor]</span> Okay.
+
+<span class="student">[Student]</span> But your city, your country is so big. So I think Vancouver also big, so it is different situation in Korea, right? Or not?
+
+<span class="tutor">[Tutor]</span> Well, I mean, if people want to live in the city... but if you&#x27;re too far away, you&#x27;re in a different city. Yeah, it&#x27;s not the same.
+
+<span class="student">[Student]</span> Yeah, yeah, understand.
+
+<span class="tutor">[Tutor]</span> Good. Okay, what kind of housing is common in your neighborhood?
+
+<span class="student">[Student]</span> My neighbor lived in an apartment, the high-floor apartment. Because before we said Korea is so small, so many people live in their apartment. That kind of house has efficiency, like the small, use a small land, they lived many area. Yeah, for example, every each floor lived their house, or top floor or basement or some floor. We used the common place like the gym, swimming pool, or library, or in gardens, etc. So that is adapt to Koreans culture and size.
+
+<span class="tutor">[Tutor]</span> So your area has a lot of apartment blocks, apartment housing. [?]
+
+<span class="student">[Student]</span> Yes. Yes, and if that gives the luxury some option, that is good. But I think we have some problem. That apartment used a lot of years, and meantime that house is more older, that facility is older and get worse. So maybe 20 years later or 30 years later, that become to problem in the city in Korea.
+
+<span class="tutor">[Tutor]</span> Oh, so is there older buildings, or?
+
+<span class="student">[Student]</span> Yeah. Yeah, long time ago, our old building is reconstruction and then we remade that apartment. We made more higher buildings, more higher buildings, but it has a limit. So I think these days, the higher buildings pass 30 years, 40 years later, in the future, that is the big problem in Korea. We make the big problem in Korea. Just my guess. I&#x27;m not sure.
+
+<span class="tutor">[Tutor]</span> Are there any ways that you would improve your home or that you would like to change your home?
+
+<span class="student">[Student]</span> That depends on what kind of house, apartment or just a house. I remade some interior or some change my wallpaper or change their furniture and change the interior, but et cetera. Yeah.
+
+<span class="tutor">[Tutor]</span> So one thing you want to do to your home is maybe change the wallpaper or buy some new furniture.
+
+<span class="student">[Student]</span> Yeah, new furniture. Or yeah, it&#x27;s all.
+
+<span class="tutor">[Tutor]</span> This here last bit, I will send you corrections here in a moment. Did you have any questions about the topic?
+
+<span class="student">[Student]</span> Oh, no, I don&#x27;t have a question. Thank you for your Monday class and Sunday night class.
+
+<span class="tutor">[Tutor]</span> Oh, yeah, you&#x27;re welcome. Enjoy your Monday, Monday morning.
+
+<span class="student">[Student]</span> Okay, have a nice weekend night. Bye-bye, teacher.
+
+<span class="tutor">[Tutor]</span> You too. Goodbye.</div>
+        </div>
+    </div>
+    <div class="toast" id="toast">✅ 프롬프트가 복사되었습니다!</div>
+    <script>
+        const REVIEW_PROMPT="너는 나의 영어 회화 복습 파트너야. 오늘 내 전화영어 수업 내용을 기반으로 대화하면서 복습을 도와줘.\n\n[오늘 수업 전사 내용]\n[Student] Hello, Bell. Hello, Sybille. Good morning. [?]\n\n[Tutor] Yeah, morning. How are you doing today?\n\n[Student] Yeah, it's so cold and darkness outside in the morning. Yeah, because these days, it's only a little late rise. Yeah, in the wintertime. [?]\n\n[Tutor] Oh, yeah, shorter days.\n\n[Student] Yeah, you're right. And little chilly [?chili], how about you? Maybe Sunday, right?\n\n[Tutor] Yeah, it's Sunday. It's probably about 7 degrees, 8 degrees.\n\n[Student] 7 degrees, 8 degrees. Yeah, it's similar in Korea. Or it is warmer.\n\n[Tutor] Yeah, similar.\n\n[Student] Okay. How are you today?\n\n[Tutor] Pretty good. I was going to ask, did you have a nice weekend?\n\n[Student] Oh, yes, of course. It is normal but special and maybe... Yeah, ah yes, I helped my mother-in-law. We visited the mother-in-law, my wife, and we helped her make food, kimchi. Because kimchi is a big part of our food culture. So, yeah, this day in wintertime, many families, they made kimchi during the wintertime. Because, yeah, usually the traditional way, the wintertime, we made the kimchi. And one year, during the one year, we eat that kimchi. So yeah, we have to that mother-in-law [?mothering know] kimchi made.\n\n[Tutor] Okay, yeah, you can eat it the rest of the year, and it lasts all year.\n\n[Student] Yes, you're right. We prepare during wintertime [?intertime] because long time ago we have done, we don't have the refri... refrigerator [?referee refrigerator]. So it is impossible to keep the vegetable, so we give, we add the salt and go to the paper and then some made a kimchi use there. [?]\nYeah, and it don't dance the long [?wrong] time because it is possible without the refrigerator. [?] So yeah, that is good part of food culture, the kimchi.\n\n[Tutor] Hmm, you kind of... that fermented, fermented food lasts a long time.\n\n[Student] Yeah, that is fermented food, the long [?wrong] time.\n\n[Tutor] Well, today, did you want to look at today's topic?\n\n[Student] Oh, yes, no problem.\n\n[Tutor] And today's topic is my dream house, my dream home. So what is happening in this picture?\n\n[Student] I can see a family standing in front of a home. And they have their hands like the hawk. [?] And if you look at the detail, you can see the children. So it is a family and they see there a big house. That house is yellow and the door is arch and both doors, both open doors, and that house have the many windows and bright. Yeah, and also with the gardens, yeah, palm tree gardens. So yeah, I love that picture. And that is the, that house is the modern and big, so I love that.\n\n[Tutor] Yeah, it's a pretty big house. They have a yard. It looks like a front yard.\n\n[Student] Yeah, big yard and garden, have a gardens and yellow. Maybe I guess that is the southeast area because usually the southeast area has a yellow house, like the Spain or some area.\n\n[Tutor] Yeah, maybe a hotter area, dry area.\n\n[Student] Yeah, hotter and drier. You're right.\n\n[Tutor] Also the bush too. Yeah, less leaves and more palm trees.\n\n[Student] Yeah, you right. That is also have a palm tree and yellow. I not sure why many hot area and dry area have a yellow house.\n\n[Tutor] I think also because of maybe the material, but also the heat.\n\n[Student] Material, heat. Yes, it's possible.\n\n[Tutor] Okay. How do you think the people in the picture might feel?\n\n[Student] I think, I guess that is the start of a new day. Yeah, living [?leaving] that house or people to buy house. So they are excited. Yeah, yeah. Start a new life in this house. Or they worry about buying a house because usually if we buy a house, we spend a lot of money. So both emotions have them.\n\n[Tutor] They have both emotions, like excitement and worries. [?]\n\n[Student] Yeah.\n\n[Tutor] Yeah, I guess. Because it's a lot of money, but also maybe it's nice for their own home.\n\n[Student] Yeah, that is a big part of the budget. Usually the buying house is a big part of the budget.\n\n[Tutor] That is a big event. [?]\n\n[Tutor] And if you bought your dream home, what is the first thing you would do?\n\n[Student] That is not normal house, my dream house, right? So yeah, my dream house. So before to enter that house, I take a picture. I will take a picture with my family because that is so memorable day, start a new life in my dream house. So before to enter my house, I'm take a picture in front of home house, and I will change my rocker in my house [?] because if I don't made that house, that house buying from another guy, so for safe I changed my rocker, every locker [?], and moved my furniture or buy new furniture and interior our house before the entrance.\n\n[Tutor] Okay, you definitely change the locks, buy new furniture.\n\n[Student] Yeah, buy new furniture and interior and fix that something. Yeah, and I add the plant because I love the plant. And the plant give the fresh air in my house. So I add the, yeah, plant, some plant in the house.\n\n[Tutor] Oh yeah, definitely get those little decorations. Yeah, some green, some plants.\n\n[Student] Yeah, that is good interior. It's packed. Yeah, add [?at] the plant. [?]\n\n[Tutor] And so what would your dream home look like? So like, what kind of size, where would you like to live?\n\n[Student] I think my dream house have a room, five or six room, five rooms and big living rooms, and have other... is your right expression? Book rooms, like the library?\n\n[Tutor] A library, yeah.\n\n[Student] Yeah, yeah, and study.\n\n[Tutor] Yeah, study. [?]\n\n[Student] That room, and and have a swimming pool and movie theater in a house. Yeah, and yeah, yeah, it's all. Yeah, and the roof is in the suburban or city [?] because if I live there far away from city, it is really difficult to move their house, visit the house or visit the work or school. So suburban world or near the city. [?] Yeah, yeah, that my dream house. And it is important to have a swimming pool because I love to swim. And it is possible to day swim, night swim. Yeah, so it is good consideration. How about you? What is your dream house?\n\n[Tutor] Oh, this is so nice. Yeah, good location, maybe near the ocean. Good view.\n\n[Student] Yeah, near ocean is so good. Yeah.\n\n[Tutor] Great option. I like that. Someplace with a nice view that you can look at.\n\n[Student] Yeah. And in my case, I lived in Busan, so usually expensive house is there located in the near, near the beach. So yeah, I agree with that. I agree with you.\n\n[Tutor] Oh yeah, yeah, beach house would be nice, or maybe ocean view.\n\n[Student] Yeah, have ocean view and coastal beach, yeah, etc.\n\n[Tutor] And would you rather live in Busan or a different city?\n\n[Student] If I have enough... possibly, if I have moved to a city, I live in another city just one month, the rent house, one month or two months, like New York or Vancouver or some Dubai, yeah, the big city, Singapore, etc.\n\n[Tutor] Or Hawaii. [?]\n\n[Student] Yeah, I visited Hawaii 10 years ago. So at that time, if I have a chance, I leave that city because everything is perfect. The weather is windy and wet. [?]\n\n[Tutor] Water weight?\n\n[Student] Anyway, yes. And environment is perfect. So if I have a chance, I want to leave that city one or two months.\n\n[Tutor] Yeah. Yeah, the water temperature is really nice.\n\n[Student] Yeah, the air temperature. [?]\n\n[Tutor] Yeah, water temperature, air temperature.\n\n[Student] And clean [?Korean] and fresh air, have a fresh air. But I heard that the inn is a little big and the hotel is a little old. [?] But everything is good. Except the jet, everything is good. [?]\n\n[Tutor] So maybe a nice little couple months in Hawaii, maybe?\n\n[Student] Yeah, a couple months. But that is a really expensive city. So yeah, I will pay a lot of money, live there one or two months.\n\n[Tutor] Is it easy or difficult to purchase a house in Korea? Or depends? Does it depend where?\n\n[Student] When people live in Seoul, that is a little difficult to purchase a new house because Seoul is focused on everything, the school, company, job, everything. So that is so expensive. So usually the first newbie to 20 years or 25 years, it is impossible to buy new house. [?] That is so expensive. And this day, the government forbid the loan for buying house because government want to keep the house price. So yeah, it is a little difficult to use the loan or buying house in the Seoul. But other area, the Busan or big city not a Seoul, it is more easy to buying them. So yeah, that depends on the location.\n\n[Tutor] Okay, yeah, definitely. So yeah, the big city, hard to get a loan.\n\n[Student] Yeah, hard to get in. [?]\n\n[Tutor] But other places, yeah, like the countryside.\n\n[Student] Yeah, small town. Yeah, it a situation in Vancouver, right? [?] Because Vancouver is a big city and gathering many people. How about that?\n\n[Tutor] Yeah, it can be expensive.\n\n[Student] Expensive.\n\n[Tutor] Yeah, rent can be expensive. Yeah, I think.\n\n[Student] Yeah, that is common reason in Korea.\n\n[Tutor] Okay.\n\n[Student] But your city, your country is so big. So I think Vancouver also big, so it is different situation in Korea, right? Or not?\n\n[Tutor] Well, I mean, if people want to live in the city... but if you're too far away, you're in a different city. Yeah, it's not the same.\n\n[Student] Yeah, yeah, understand.\n\n[Tutor] Good. Okay, what kind of housing is common in your neighborhood?\n\n[Student] My neighbor lived in an apartment, the high-floor apartment. Because before we said Korea is so small, so many people live in their apartment. That kind of house has efficiency, like the small, use a small land, they lived many area. Yeah, for example, every each floor lived their house, or top floor or basement or some floor. We used the common place like the gym, swimming pool, or library, or in gardens, etc. So that is adapt to Koreans culture and size.\n\n[Tutor] So your area has a lot of apartment blocks, apartment housing. [?]\n\n[Student] Yes. Yes, and if that gives the luxury some option, that is good. But I think we have some problem. That apartment used a lot of years, and meantime that house is more older, that facility is older and get worse. So maybe 20 years later or 30 years later, that become to problem in the city in Korea.\n\n[Tutor] Oh, so is there older buildings, or?\n\n[Student] Yeah. Yeah, long time ago, our old building is reconstruction and then we remade that apartment. We made more higher buildings, more higher buildings, but it has a limit. So I think these days, the higher buildings pass 30 years, 40 years later, in the future, that is the big problem in Korea. We make the big problem in Korea. Just my guess. I'm not sure.\n\n[Tutor] Are there any ways that you would improve your home or that you would like to change your home?\n\n[Student] That depends on what kind of house, apartment or just a house. I remade some interior or some change my wallpaper or change their furniture and change the interior, but et cetera. Yeah.\n\n[Tutor] So one thing you want to do to your home is maybe change the wallpaper or buy some new furniture.\n\n[Student] Yeah, new furniture. Or yeah, it's all.\n\n[Tutor] This here last bit, I will send you corrections here in a moment. Did you have any questions about the topic?\n\n[Student] Oh, no, I don't have a question. Thank you for your Monday class and Sunday night class.\n\n[Tutor] Oh, yeah, you're welcome. Enjoy your Monday, Monday morning.\n\n[Student] Okay, have a nice weekend night. Bye-bye, teacher.\n\n[Tutor] You too. Goodbye.\n\n[AI 피드백]\n**0. 📌 Topic**\n\nTopic: Describing My Dream Home and the Housing Market in Korea\n\n---\n\n**1. 📊 오늘의 대화 요약 (Summary)**\n\n- 수업 시작에는 주말에 장모님 댁에서 **김장(kimchi-making)**을 도운 이야기를 했어요. 냉장고가 없던 시절에는 왜 겨울에 김치를 담가 1년 내내 먹었는지, **발효 음식 문화**도 설명했습니다.\n- 본 수업에서는 **\"My Dream Home\"** 사진을 묘사했어요. 꿈의 집에 들어가면 가장 먼저 할 일(가족사진 찍기, 자물쇠 바꾸기, 새 가구 들이기, 식물 놓기)과 꿈의 집 조건(방 5~6개, 서재, 수영장, 영화관, 도시 근교)을 이야기했어요. 바다 전망이 있는 집, 뉴욕·밴쿠버·하와이 같은 도시에서 한두 달 살아보고 싶다는 이야기도 나눴습니다.\n- 마지막으로 **서울 집값과 대출 규제**, 한국의 고층 아파트 문화, 30~40년 뒤 노후 아파트 문제에 대해 의견을 나눴습니다.\n\n---\n\n**2. 💬 유창성 업그레이드 (Fluency & Natural Flow)**\n\n**① 감정이 섞여 있다고 말할 때**\n- ❌ **As Said**: \"So both emotions have them.\"\n- ✅ **Natural**: \"So they probably have mixed feelings.\"\n- 💎 **Professional**: \"They're likely experiencing a mix of excitement and anxiety.\"\n- 💡 **코칭 포인트**: \"Mixed feelings\" is a ready-made chunk native speakers use all the time for \"happy and worried at the same time.\" Put the person first: *they have*, not *emotions have them*.\n→ \"mixed feelings\"는 '좋으면서도 걱정되는' 마음을 말할 때 원어민이 통째로 쓰는 덩어리예요. 그리고 감정을 느끼는 '사람'을 문장 맨 앞에 두세요: *They have mixed feelings.*\n\n**② 집 사는 데 돈이 많이 든다고 말할 때**\n- ❌ **As Said**: \"Usually the buying house is a big part of the budget.\"\n- ✅ **Natural**: \"Buying a house usually takes up a big chunk of your budget.\"\n- 💎 **Professional**: \"Purchasing a home typically accounts for a significant portion of a household's budget.\"\n- 💡 **코칭 포인트**: Start the sentence with \"Buying a house\" as one block. No \"the\" in front. \"Takes up a big chunk of\" sounds much more natural than \"is a big part of.\"\n→ \"Buying a house\"를 한 덩어리로 문장 맨 앞에 두세요. 앞에 the는 붙이지 않아요. \"takes up a big chunk of ~\"는 '~의 큰 몫을 차지하다'라는 뜻이에요. 원어민 입에 훨씬 자연스럽게 붙는 표현입니다.\n\n**③ 아파트가 효율적이라고 설명할 때**\n- ❌ **As Said**: \"That kind of house has efficiency, like the small, use a small land, they lived many area.\"\n- ✅ **Natural**: \"Apartments are really efficient. A lot of people can live on a small piece of land.\"\n- 💎 **Professional**: \"High-rise apartments make efficient use of limited land, allowing a large population to live in a compact area.\"\n- 💡 **코칭 포인트**: Instead of \"has efficiency,\" just say \"is efficient.\" Then break the idea into two short sentences. Short and clear beats long and tangled.\n→ \"has efficiency\" 대신 \"is efficient\"라고 바로 말하세요. 생각이 길어지면 두 문장으로 툭 끊어 말하는 게 훨씬 잘 전달돼요. 짧고 명확하게 말하는 쪽이 이깁니다.\n\n**④ 새집에 들어가기 전에 할 일을 말할 때**\n- ❌ **As Said**: \"So before to enter my house, I'm take a picture in front of home house\"\n- ✅ **Natural**: \"Before we move in, I'll take a picture in front of the house.\"\n- 💎 **Professional**: \"Before moving in, I'd like to take a family photo in front of our new home.\"\n- 💡 **코칭 포인트**: Use \"before we move in\" or \"before moving in.\" Don't say \"before to ~.\" For future plans, use \"I'll + verb,\" not \"I'm + verb.\"\n→ '~하기 전에'는 \"before to ~\"가 아니에요. **before we move in**(우리가 이사 들어가기 전에) 또는 **before moving in**처럼 말해요. 새집에 '들어가다'는 enter보다 **move in**이 훨씬 자연스러워요. 앞으로 할 일은 \"I'm take\"가 아니라 **I'll take**(\"I will\"의 줄임)로 말하세요.\n\n---\n\n**3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)**\n\nCategory: subject-verb agreement\n🎯 오늘의 패턴: 주인공이 '그 집 하나·정부·식물 하나'처럼 **'그것 하나'**일 때 동사 끝에 s를 빠뜨리는 습관\n\n| ❌ Joey가 실제로 한 말 | ✅ 교정 |\n|---|---|\n| \"that house **have** the many windows and bright\" | \"That house **has** a lot of windows, and it's bright.\" |\n| \"I think my dream house **have** a room, five or six room…\" | \"I think my dream house **has** five or six rooms.\" |\n| \"And the plant **give** the fresh air in my house.\" | \"And the plant **gives** fresh air to my house.\" |\n| \"because government **want** to keep the house price.\" | \"because the government **wants** to keep house prices stable.\" |\n| \"the government **forbid** the loan for buying house\" | \"the government **restricts** loans for buying a house.\" |\n| \"it **don't** dance the long time\" (김치가 오래 간다는 뜻) | \"It **doesn't** go bad for a long time.\" |\n\n📌 **핵심 규칙**: 주인공이 나(I)·너(you)·여럿(they)이 아니라 **'그것 하나'**(house, plant, government, kimchi, it)면 동사 끝에 **s**를 붙여요. have는 **has**로, don't는 **doesn't**로 바뀝니다. s가 없으면 원어민 귀에는 말이 툭 끊긴 듯 어색하게 들려요.\n→ *The house has / The plant gives / The government wants / It doesn't*\n\n🔁 **따라 읽기**\n- 🗣️ \"My apartment **has** a small balcony.\"\n- 🗣️ \"Kimchi **lasts** for months, and it **doesn't** need a fridge.\"\n- 🗣️ \"Busan **has** a lot of beach houses with an ocean view.\"\n\n---\n\n**4. 📗 어휘 확장 (Vocabulary Vault)**\n\n**1. fermented** /fərˈmentɪd/ (adjective)\n- 뜻: 발효된\n- 실전 예문: *Kimchi is a fermented food, so it lasts for months.*\n\n**2. suburbs** /ˈsʌbɜːrbz/ (noun)\n- 뜻: 교외, 도시 근교\n- 실전 예문: *I'd like to live in the suburbs, close enough to commute to the office.*\n\n**3. renovate** /ˈrenəveɪt/ (verb)\n- 뜻: (집·건물을) 고치다, 리모델링하다\n- 실전 예문: *We renovated our apartment and put up new wallpaper.*\n\n**4. mortgage** /ˈmɔːrɡɪdʒ/ (noun)\n- 뜻: 주택담보대출 (집을 사려고 받는 대출)\n- 실전 예문: *It's getting harder to get a mortgage in Seoul these days.*\n\n**5. affordable** /əˈfɔːrdəbl/ (adjective)\n- 뜻: (가격이) 감당할 수 있는, 적당한\n- 실전 예문: *Housing in Busan is more affordable than in Seoul.*\n\n---\n\n**5. 📝 실전 복습 챌린지 (Practice)**\n\n**Q1. (쉬움)** 동료에게 회사 소개를 하는 상황이에요. \"우리 회사는 호주에서 LNG를 수입해요.\"라고 말해 보세요.\n- ✅ 모범 답안: *Our company **imports** LNG from Australia.*\n\n**Q2. (보통)** 친구와 돈 이야기를 하는 중이에요. \"차를 사는 건 보통 월급의 큰 몫을 차지해요.\"라고 말해 보세요.\n- ✅ 모범 답안: *Buying a car usually **takes up a big chunk of** your salary.*\n\n**Q3. (어려움)** 외국인 동료에게 한국 집값을 설명하는 상황이에요. \"서울은 정부가 주택담보대출을 제한해서 젊은 사람들이 집을 사기가 어려워요. 그래서 많은 사람들이 복잡한 기분이에요.\"라고 말해 보세요.\n- ✅ 모범 답안: *In Seoul, the government **restricts** mortgages, so it's hard for young people to buy a home. That's why a lot of people have **mixed feelings**.*\n\n---\n\n**6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)**\n\n✨ **Good Job**\n> \"Or they worry about buying a house because usually if we buy a house, we spend a lot of money.\"\n\n정말 잘했어요, Joey! 이 문장에는 좋은 점이 세 가지 있어요.\n- **worry about + -ing**(worry about buying) 덩어리를 정확하게 썼어요.\n- **\"if we buy ~, we spend ~\"** 모양으로 '~하면 ~한다'를 자연스럽게 연결했어요.\n- \"because\"로 이유까지 붙여서 생각을 논리적으로 풀어냈어요.\n\n원어민이 들어도 한 번에 이해되는 깔끔한 문장입니다. 👏\n\n🚀 **내일의 한 문장**\n> 🗣️ \"Hi Bell! My mother-in-law's kimchi finally **tastes** perfect. Fermented food really **lasts** all year!\"\n\n(tastes, lasts처럼 '그것 하나' 뒤에 s를 붙이는 연습까지 한 번에 할 수 있어요!)\n\n---\n\n**[성과 지표]**\n\n📈 **유창성 점수: 6 / 10**\n\n**근거**\n- 👍 **강점**: 김장 문화, 꿈의 집, 서울 집값과 대출 규제처럼 복잡한 주제도 멈추지 않고 길게 이어서 말했어요. \"How about you?\", \"Or not?\"처럼 튜터에게 질문을 되돌려 대화를 주도한 점도 아주 좋았어요. \"is your right expression?\"처럼 모르는 단어(library, study)를 바로 물어본 태도도 훌륭해요.\n- 🔧 **보완점**: 생각이 길어지면 문장이 엉키는 경우가 있었어요 (\"like the small, use a small land, they lived many area\"). '그것 하나'가 주인공일 때 동사 끝 s를 자주 빠뜨렸어요 (have/give/want/don't). 또 '~하기 전에'를 \"before to enter\"로 말하는 습관이 두 번 나왔어요. '살다(live)'를 '떠나다(leave)'처럼 길게 발음한 부분도 있었어요 (\"I want to leave that city\" → *live*). live는 짧게 \"리v\", leave는 길게 \"리~v\"로 구분해 보세요.\n\n🎯 **다음 수업 원포인트 액션 플랜**\n> **\"house, government, it 뒤에는 has / wants / doesn't!\"**\n> 다음 수업에서 '그것 하나'로 시작하는 문장을 말할 때, 동사 직전에 0.5초 멈추고 **s를 붙였는지 체크**하세요. 특히 **have → has** 하나만이라도 오늘부터 완벽하게 잡아 봅시다!\n\n위 내용을 바탕으로:\n1. 먼저 오늘 수업에서 내가 틀렸거나 어색했던 표현을 하나 골라서, 관련된 상황을 영어로 질문해줘.\n2. 내가 영어로 대답하면, 자연스러운지 확인하고 더 나은 표현이 있으면 알려줘.\n3. 특히 \"반복 실수 패턴\"에서 지적된 부분을 집중적으로 연습시켜줘.\n4. 이런 식으로 오늘 배운 표현들을 하나씩 복습하자.\n5. 한국어 설명은 필요할 때만 간단히, 대화는 최대한 영어로 진행해줘.\n\n그럼 시작하자!";
+        function startReview(){navigator.clipboard.writeText(REVIEW_PROMPT).then(()=>{showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)}).catch(()=>{const t=document.createElement('textarea');t.value=REVIEW_PROMPT;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)})}
+        function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+        function switchTab(n){document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',n==='feedback'?i===0:i===1));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active')}
+    </script>
+</body>
+</html>
