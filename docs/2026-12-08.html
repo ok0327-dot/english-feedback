@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+    <title>전화영어 복습 - 2026년 12월 08일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans KR',sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.75;min-height:100vh}
+        .header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-bottom:1px solid rgba(255,255,255,.06);padding:48px 24px 40px;text-align:center}
+        .header-date{font-size:13px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .header h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:16px}
+        .header-meta{display:flex;justify-content:center;gap:24px;font-size:14px;color:#64748b}
+        .header-meta span{display:flex;align-items:center;gap:6px}
+        .cta-section{text-align:center;padding:40px 24px}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:16px;font-weight:600;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:50px;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.35)}
+        .cta-btn svg{width:20px;height:20px}
+        .cta-sub{margin-top:12px;font-size:13px;color:#64748b}
+        .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#38bdf8;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid rgba(56,189,248,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:1000}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .container{max-width:720px;margin:0 auto;padding:0 24px 80px}
+        .tabs{display:flex;gap:4px;background:#1a1a24;padding:4px;border-radius:12px;margin-bottom:32px}
+        .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:500;color:#64748b;background:0 0;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+        .tab.active{background:#262636;color:#f1f5f9}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .feedback h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .feedback h2:first-child{margin-top:0}
+        .feedback p{margin:8px 0;color:#cbd5e1}
+        .feedback .item{padding:6px 0 6px 16px;border-left:2px solid #334155;margin:6px 0;color:#cbd5e1}
+        .feedback .numbered{padding:8px 0 8px 16px;color:#cbd5e1}
+        .feedback .numbered strong{color:#38bdf8}
+        .feedback strong{color:#f1f5f9}
+        .feedback code{background:#1e293b;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#38bdf8}
+        .feedback table{width:100%;border-collapse:collapse;margin:12px 0}
+        .feedback th,.feedback td{padding:10px 14px;text-align:left;border-bottom:1px solid #262636}
+        .feedback th{color:#94a3b8;font-weight:500;font-size:13px}
+        .feedback td{color:#cbd5e1}
+        .arrow{color:#38bdf8;font-weight:700}
+        .transcript{background:#1a1a24;border-radius:12px;padding:28px;font-size:14px;line-height:2;color:#94a3b8;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Noto Sans KR',monospace}
+        .transcript .tutor{color:#38bdf8}
+        .transcript .student{color:#a78bfa}
+        @media(max-width:640px){.header{padding:32px 16px}.header h1{font-size:22px}.cta-btn{padding:14px 28px;font-size:15px}.container{padding:0 16px 60px}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-date">2026년 12월 08일</div>
+        <h1>📚 전화영어 복습</h1>
+        <div class="header-meta">
+            <span>⏱ 19분 11초</span>
+            <span>🎙 전화영어_025180304_20261208080016.m4a</span>
+        </div>
+    </div>
+    <div class="cta-section">
+        <button class="cta-btn" onclick="startReview()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Gemini에서 복습 대화 시작하기
+        </button>
+        <div class="cta-sub">클릭하면 프롬프트가 복사되고 Gemini가 열립니다</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">📋 AI 피드백</button>
+            <button class="tab" onclick="switchTab('transcript')">🎙 수업 전사</button>
+        </div>
+        <div id="tab-feedback" class="tab-content active">
+            <div class="feedback"><p><strong>0. 📌 Topic</strong></p>
+<br>
+<p>Topic: Working Abroad as an Expatriate Employee: Benefits and Personal Choices</p>
+<br>
+<br>
+<p><strong>1. 📊 오늘의 대화 요약 (Summary)</strong></p>
+<br>
+<p>Daily Topic 'Expatriate Employees(해외 파견 직원)'로 수업했어요. Joey는 회사의 싱가포르·뉴욕 지사가 어떻게 운영되는지 설명했어요. 본사에서 파견된 한국인과 현지에서 뽑은 직원이 함께 일하는 구조예요. 이어서 LNG/LPG 트레이딩에서 현지 직원이 주는 이점과 주재원 혜택(무료 주택·자녀 학비)도 이야기했어요. 작년 싱가포르 감사 출장 뒤 해외 근무를 고민했지만, 가족 때문에 한국에 남기로 한 경험도 나눴어요. Karin 선생님과 함께 <strong>expatriate</strong>, <strong>adjustment</strong> 발음을 집중 교정했고, 마지막에는 <strong>free</strong>의 F 소리와 <strong>language</strong>의 L 소리도 다시 연습했어요.</p>
+<br>
+<br>
+<p><strong>2. 💬 유창성 업그레이드 (Fluency & Natural Flow)</strong></p>
+<br>
+<p><strong>① 수업 방식 제안하기</strong></p>
+<div class="item">❌ As Said: "I suggest to you just we select the daily topic. How about this? It's better."</div>
+<div class="item">✅ Natural: "How about we do the daily topic today?"</div>
+<div class="item">💎 Professional: "If it's okay with you, I'd like to go with the daily topic today."</div>
+<div class="item">💡 코칭 포인트: "How about we ~?" is a soft, friendly way to suggest something. You don't need "to you" after "suggest." Adding "It's better" can sound a bit pushy, so "If it's okay with you" keeps it polite.</div>
+<p><span class="arrow">→</span> "How about we ~?"는 부드럽고 친근하게 제안하는 덩어리예요. "suggest" 뒤에 "to you"는 붙이지 않아요. 끝에 "It's better"를 붙이면 조금 밀어붙이는 느낌이 들 수 있어요. "If it's okay with you(괜찮으시면)"로 시작하면 정중하게 들려요.</p>
+<br>
+<p><strong>② 고민 끝에 포기한 이야기</strong></p>
+<div class="item">❌ As Said: "So I consider just one day or two days, and I forgive, because it is a problem to move everything."</div>
+<div class="item">✅ Natural: "I thought about it for a day or two, but I gave up because moving everything would be a big hassle."</div>
+<div class="item">💎 Professional: "I gave it serious thought, but in the end, relocating my whole family didn't seem realistic."</div>
+<div class="item">💡 코칭 포인트: "Forgive" means to stop being angry at someone. To stop trying something, say "give up" or "let it go." "In the end" makes your final decision sound clear.</div>
+<p><span class="arrow">→</span> "forgive"는 '용서하다'라는 뜻이라 원어민 귀엔 "누군가를 용서했다"로 들려요. '포기하다'는 "give up" 또는 "let it go"예요. "In the end(결국)"를 붙이면 최종 결정이 분명하게 들려요.</p>
+<br>
+<p><strong>③ "내가 미혼이라면 갔을 거예요" 상상해서 말하기</strong></p>
+<div class="item">❌ As Said: "But if I, if I single, not married at this time, I'm just go there because that has so many experience for me..."</div>
+<div class="item">✅ Natural: "But if I were single, I'd just go there. It would be a great experience for me."</div>
+<div class="item">💎 Professional: "If I were single, I'd take the opportunity without hesitation. It would be an invaluable experience."</div>
+<div class="item">💡 코칭 포인트: When you imagine something that isn't true now, use the chunk "If I were ~, I'd ~." "I'm just go" sounds like you're really going, so "I'd go" shows it's only imagination.</div>
+<p><span class="arrow">→</span> 지금 사실이 아닌 걸 상상할 때는 "If I were ~, I'd ~(내가 ~라면, ~할 텐데)"를 한 덩어리로 말해요. "I'm just go"라고 하면 정말 간다는 말처럼 들려요. "I'd go"라고 해야 '상상 속 이야기'로 들려요. "If I were you, I'd ~"도 같은 모양이니 함께 입에 붙여 두세요.</p>
+<br>
+<p><strong>④ 한국에 전문가가 부족하다는 말</strong></p>
+<div class="item">❌ As Said: "Because, for example, some AI expert or some software expert, some engineer has a skill, but nobody in Korea."</div>
+<div class="item">✅ Natural: "For example, there aren't enough AI or software experts in Korea."</div>
+<div class="item">💎 Professional: "For example, there's a shortage of AI and software talent in Korea."</div>
+<div class="item">💡 코칭 포인트: Start with "There aren't enough ~" to make the point right away, instead of listing people first. "A shortage of talent" is a common business phrase.</div>
+<p><span class="arrow">→</span> 사람을 먼저 나열하지 말고 "There aren't enough ~(~가 충분하지 않다)"로 시작하면 요점이 바로 전달돼요. "a shortage of talent(인재 부족)"는 비즈니스에서 자주 쓰는 덩어리예요.</p>
+<br>
+<br>
+<p><strong>3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)</strong></p>
+<br>
+<p>Category: prepositions</p>
+<br>
+<p>🎯 오늘의 패턴: 단어마다 짝꿍 단어(to / with / from / at)가 따로 있어요. 빠뜨리거나 엉뚱한 짝을 붙이지 않기</p>
+<br>
+<p>Joey의 문장에서 짝꿍 단어가 빠지거나 바뀐 경우가 5번 나왔어요.</p>
+<br>
+<table>
+<tr><th>❌ 원문 (As Said)</th><th>✅ 교정 (Corrected)</th><th>포인트</th></tr>
+<tr><td>"that hands are different, belonging different people"</td><td>those hands are different, <strong>belonging to</strong> different people</td><td>belong은 항상 <strong>to</strong>와 짝</td></tr>
+<tr><td>"for example they contact to the other people in their country it is easy"</td><td>it's easy for them to <strong>contact</strong> people in their country</td><td>contact 바로 뒤에 사람이 와요. to를 넣지 않아요</td></tr>
+<tr><td>"because they have a relationship that country and that people"</td><td>because they have <strong>a relationship with</strong> that country and those people</td><td>relationship은 <strong>with</strong>와 짝</td></tr>
+<tr><td>"So usually we recruit to abroad."</td><td>So usually we <strong>recruit from abroad</strong>.</td><td>해외'에서' 데려오니까 <strong>from</strong></td></tr>
+<tr><td>"And some headquarters is working, move to Singapore and working that place."</td><td>Some people from headquarters moved to Singapore and are <strong>working there / working at that office</strong>.</td><td>장소 앞엔 at, 아니면 there 한 단어로</td></tr>
+</table>
+<br>
+<p>📌 핵심 규칙: 단어 하나만 외우지 말고 짝꿍까지 한 덩어리로 외우세요. <strong>belong to / a relationship with / recruit from abroad / work at + 장소</strong>는 붙여서 말하고, <strong>contact + 사람</strong>은 사이에 아무것도 넣지 않고 바로 붙여요!</p>
+<br>
+<p>🔁 따라 읽기</p>
+<div class="item">🗣️ "These hands belong to people from different countries."</div>
+<div class="item">🗣️ "Local staff have a good relationship with clients in their country."</div>
+<div class="item">🗣️ "Sometimes we need to recruit from abroad to find the right people."</div>
+<br>
+<br>
+<p><strong>4. 📗 어휘 확장 (Vocabulary Vault)</strong></p>
+<br>
+<p><strong>1) expatriate</strong> /eksˈpeɪtriət/ (n./adj.)</p>
+<div class="item">뜻: 해외 파견 직원, 주재원 (줄여서 expat)</div>
+<div class="item">발음: 네 박자 '엑스-<strong>페이</strong>-트리-잇'으로 말해요. 끝을 '에잇'이 아니라 '잇'으로 짧게 끝내요. 수업 중 "expert(전문가)", "expirate"처럼 바뀌어 나온 적이 있으니 가운데 <strong>pay-tree</strong>를 꼭 살려 주세요.</div>
+<div class="item">실전 예문: "Our expatriate staff in Singapore handle LNG trading with local clients."</div>
+<br>
+<p><strong>2) adjustment</strong> /əˈdʒʌstmənt/ (n.)</p>
+<div class="item">뜻: 적응, 조정</div>
+<div class="item">발음: 'justment'가 아니라 '어-<strong>저</strong>스트먼트'예요. 앞의 '어'를 꼭 살려 주세요.</div>
+<div class="item">실전 예문: "Moving to a new country is a big adjustment for the whole family."</div>
+<br>
+<p><strong>3) relocate</strong> /ˌriːloʊˈkeɪt/ (v.)</p>
+<div class="item">뜻: (근무지·거주지를) 이전하다, 옮기다</div>
+<div class="item">실전 예문: "The company asked me to relocate to the Singapore branch for two years."</div>
+<br>
+<p><strong>4) headquarters</strong> /ˈhedkwɔːrtərz/ (n.)</p>
+<div class="item">뜻: 본사. 끝의 s까지 한 덩어리로 말해요 ("at the headquarter" ❌ <span class="arrow">→</span> "at headquarters" ✅)</div>
+<div class="item">실전 예문: "The audit team at headquarters reviews every branch office once a year."</div>
+<br>
+<p><strong>5) allowance</strong> /əˈlaʊəns/ (n.)</p>
+<div class="item">뜻: 수당, 지원금</div>
+<div class="item">실전 예문: "Expats usually get a housing allowance and an education allowance for their kids."</div>
+<br>
+<br>
+<p><strong>5. 📝 실전 복습 챌린지 (Practice)</strong></p>
+<br>
+<p><strong>Q1. (쉬움)</strong> 동료에게 "이 노트북은 재무팀 거예요"라고 말해 보세요. (belong to 활용)</p>
+<div class="item">✅ 모범 답안: "This laptop belongs to the finance team."</div>
+<br>
+<p><strong>Q2. (보통)</strong> 회의에서 "싱가포르 지사 직원들은 현지 가스 공급업체들과 좋은 관계를 맺고 있어요"라고 말해 보세요. (relationship with 활용)</p>
+<div class="item">✅ 모범 답안: "Our staff at the Singapore branch have a good relationship with local gas suppliers."</div>
+<br>
+<p><strong>Q3. (어려움)</strong> 튜터에게 "제가 미혼이라면 해외에서 일했을 거예요. 하지만 가족 전체가 이사하는 건 큰 적응이 필요해요"라고 말해 보세요. (If I were ~, I'd ~ / adjustment 활용)</p>
+<div class="item">✅ 모범 답안: "If I were single, I'd work abroad. But moving my whole family would be a big adjustment."</div>
+<br>
+<br>
+<p><strong>6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)</strong></p>
+<br>
+<p>✨ <strong>Good Job</strong></p>
+<p>> "Last year I visited Singapore because I had to audit at that company."</p>
+<br>
+<p>언제(Last year), 무엇을(visited Singapore), 왜(because I had to audit)가 한 문장 안에 깔끔하게 들어갔어요. 지난 일을 visited, had to처럼 지난 모양으로 정확히 말했고, 본인 업무(감사)와 자연스럽게 연결해서 듣는 사람이 바로 상황을 그릴 수 있었어요. 여기에 "do an audit at that branch"라고 하면 더 자연스러워요. 이렇게 짧고 분명한 문장이 Joey의 가장 큰 무기예요! 👏</p>
+<br>
+<p>🚀 <strong>내일의 한 문장</strong></p>
+<p>> "Karin, I've been thinking about yesterday's topic. Working abroad would be a big adjustment for my family, but it could be a great chance for my son to learn English."</p>
+<br>
+<p>(adjustment 발음과 "a big adjustment for ~" 덩어리를 함께 연습할 수 있는 문장이에요!)</p>
+<br>
+<br>
+<p><strong>[성과 지표]</strong></p>
+<br>
+<p><strong>🎯 유창성 점수: 5.5 / 10</strong></p>
+<br>
+<p><strong>근거:</strong></p>
+<div class="item">👍 회사 구조, 트레이딩 업무, 주재원 혜택, 개인 결정까지 실제 경험을 바탕으로 길게 말하려는 적극성이 아주 좋았어요. 말이 끊기지 않고 끝까지 이어졌어요.</div>
+<div class="item">👍 처음엔 "recruit to abroad"라고 했지만, 같은 답변 끝에서 "we need to recruit from abroad"로 맞게 고쳐 말해서 금방 바로잡는 힘을 보여줬어요.</div>
+<div class="item">🔧 문장이 길어지면 "the… some… yeah"가 반복되면서 누가 무엇을 하는지가 흐려지고, 짝꿍 단어(to/with/from)가 빠지는 경우가 많았어요.</div>
+<div class="item">🔧 expatriate, adjustment처럼 긴 단어의 발음이 흔들렸어요. free(F), language(L)처럼 첫소리가 약해지는 단어도 의식해서 연습해 주세요.</div>
+<br>
+<p><strong>🔥 다음 수업 원포인트 액션 플랜:</strong></p>
+<p><strong>"한 문장 = 한 가지 생각, 짧게 끊고 짝꿍 단어까지 붙이기"</strong></p>
+<p>대답할 때 "some… the…"로 길게 이어 가지 말고, "Our company has branches in Singapore. Local staff have a relationship with clients."처럼 짧은 문장 2~3개로 나눠 말해 보세요. 특히 <strong>belong to / relationship with / recruit from</strong> 세 덩어리를 수업에서 한 번씩 의식적으로 써 보는 게 목표예요! 💪</p></div>
+        </div>
+        <div id="tab-transcript" class="tab-content">
+            <div class="transcript"><span class="student">[Student]</span> Hello, hello, Karin. Good morning.
+
+<span class="tutor">[Tutor]</span> Hi again, Joey.
+
+<span class="student">[Student]</span> Yeah, hi again. How are you, teacher? I hope you had a good...
+
+<span class="tutor">[Tutor]</span> Oh, I&#x27;m doing pretty good. I hope Monday was kind to you, and you&#x27;re having a good start to your week.
+
+<span class="student">[Student]</span> I see.
+
+<span class="tutor">[Tutor]</span> You have time for your class today, I presume?
+
+<span class="student">[Student]</span> Oh yes, it&#x27;s possible and these days the Korea [?career] is warmer, much warmer.
+
+<span class="tutor">[Tutor]</span> Oh, it&#x27;s gotten warmer where you are. That&#x27;s good. That&#x27;s nice.
+
+<span class="student">[Student]</span> So I heard some news that post-sea is warming in some area. Yeah, warming in some area. So the weather is a little weird. [?]
+
+<span class="tutor">[Tutor]</span> Weird. Yeah, sure. It&#x27;s like, yeah, I know, here in my part of Canada, the temperature is not dropping as it usually does. Usually by this time of year, it&#x27;s minus 10 or minus 15. Right now, it&#x27;s minus 2. So I&#x27;m able to go outside with just a light jacket. It&#x27;s really nice. I&#x27;m grateful for it because I know come January, the bad cold weather will indeed arrive.
+
+<span class="student">[Student]</span> Yeah, I think the global is much warmer.
+
+<span class="tutor">[Tutor]</span> Yeah, it is. All right, my friend. Which textbook would you like to work with today?
+
+<span class="student">[Student]</span> Yes, today. And teacher, I suggest to you just we select the daily topic. How about this? It&#x27;s better.
+
+<span class="tutor">[Tutor]</span> That&#x27;s fine. If you like that, that&#x27;s great. All right. So today we have a unique topic. Expatriate employees. Okay?
+
+<span class="student">[Student]</span> Yes.
+
+<span class="tutor">[Tutor]</span> All right. So, usually they ask you to talk about the picture. In this case, the question reads, what do you think the picture is describing?
+
+<span class="student">[Student]</span> I see, I understand. I think the picture is describing global and many hands holding up the globe and that hands are different, belonging different people, and the background is the sky, so that means the globe helps us to the global people, the other people, and our world holding up the global.
+
+<span class="tutor">[Tutor]</span> Sure. Yeah.
+
+<span class="student">[Student]</span> And I think if people are different countries working together.
+
+<span class="tutor">[Tutor]</span> It could be, yes. People from around the world are working together.
+
+<span class="student">[Student]</span> Yes. Yeah, I agree.
+
+<span class="tutor">[Tutor]</span> Yeah, and also it could mean that even if a company is in one country, it might have employees in other countries, other parts of the world.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> Yes.
+
+<span class="student">[Student]</span> Some people work in other countries. [?]
+
+<span class="tutor">[Tutor]</span> Yes. I have a couple of companies that have branch offices all over the world, like Peru, South Africa.
+
+<span class="student">[Student]</span> It&#x27;s amazing. Oh, my God.
+
+<span class="tutor">[Tutor]</span> Yeah, it&#x27;s fun talking to them because they&#x27;re trying to learn English while living in a country that English may not be the first language.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> All right. All right. Let&#x27;s continue on. I&#x27;m going to ask you to read questions for number two, please.
+
+<span class="student">[Student]</span> Okay. Does your company have many expirate employees? If so, which department do you, do they work in? In my company most of our employees are Koreans but the branch office like Singapore or New York or some area they work in the other country and usually we, our corporation trade their gas so some trader is their foreigner like the Americans or some the Singapore or some area they work there, yeah.
+
+<span class="tutor">[Tutor]</span> Great. So I know, I think what I&#x27;m hearing you say is that you do have Korean employees that go to these branch offices in different countries, but you also employ people from those countries, like you said, New York or Singapore. You try to have a mix of Korean employees and local people, yes?
+
+<span class="student">[Student]</span> Ah yeah it&#x27;s similar, yeah. The main office is only work the Korean but yes of course it&#x27;s in Korea, yeah. But some branch office Singapore or America they work abroad [?the board], some staff [?step] is the Korean and some staff [?step] is the branch officer the foreigner. So usually the Korean worker is the moved from from the main office at the headquarter [?the quarter] and other, other workers the foreign worker is there, yeah, they recruit [?record] in their local area.
+
+<span class="tutor">[Tutor]</span> Sure, uh-huh. I worked for a language company that had, well, I worked for a language company in Mexico where I was the only Canadian expatriate, and then there was a man there from Britain who was working, and then we had a woman from South Africa. So this company had its main staff being the Mexican people that work there, but many of the teachers and executives from other countries. Yeah, okay, okay. All right, let&#x27;s get you to read and respond to question number three.
+
+<span class="student">[Student]</span> Okay. What are some benefits of working with expert employees? Be specific. Hmm, yeah, I think there are so many benefits, there are so many benefits of working with expert employee because they have, they have a variety of skills and ability and also they are speaking English in a globally so yeah they have the ability and sometimes they used their local skill, for example they contact to the other people in their country it is easy, yeah. If we trading to some something the LPG or LNG, we meet the people in their country, the Singapore or USA or Saudi Arabia. At that time, the expatriate employee is more easy to meet that country because they have a relationship that country and that people. [?]
+
+<span class="tutor">[Tutor]</span> Yes. Yes. Yes. They&#x27;re the connection. They are the connector between the home company and the branch offices and the clients in those other countries.
+
+<span class="student">[Student]</span> Yeah. Yeah.
+
+<span class="tutor">[Tutor]</span> Makes perfect sense. Okay. One word I&#x27;d like to help you with. I can tell you&#x27;re trying to get it right, but it&#x27;s a bit of a tongue twister. The word you&#x27;re pronouncing it is &quot;ex-per-ate.&quot; I&#x27;m going to get you to try and repeat after me, okay?
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Ex-pay-tree-ate.
+
+<span class="student">[Student]</span> Ex-pay-tree-ate. Oh, my preacher. Sorry, I mean... [?]
+
+<span class="tutor">[Tutor]</span> Yeah, it&#x27;s okay, you&#x27;re doing great. Alright, so four syllables. Ex-pay-tree-ate.
+
+<span class="student">[Student]</span> Ex-pay-tree-ate.
+
+<span class="tutor">[Tutor]</span> Okay, you&#x27;re saying &quot;ate&quot;?
+
+<span class="student">[Student]</span> Ex-pay-tree-ate. Yes.
+
+<span class="tutor">[Tutor]</span> Okay, you&#x27;re saying &quot;ate.&quot; Let&#x27;s try &quot;it.&quot; It. Ex-pay-tree-it.
+
+<span class="student">[Student]</span> It. Ex-pay-tree-it.
+
+<span class="tutor">[Tutor]</span> Yes.
+
+<span class="student">[Student]</span> Ex-pay-tree-it.
+
+<span class="tutor">[Tutor]</span> You did it.
+
+<span class="student">[Student]</span> Ex-pay-tree-it.
+
+<span class="tutor">[Tutor]</span> You did it.
+
+<span class="student">[Student]</span> Ex-pay-tree-it.
+
+<span class="tutor">[Tutor]</span> Yes. Second layer, I forgot, I will put it in a sentence with soundbite. [?] Yes. Now the thing here, and we talked about it in the past, is that when a word that has A-T-E at the end is pronounced with the &quot;eight&quot; sound, then it is a verb. Expatriate.
+
+<span class="student">[Student]</span> Okay. [?]
+
+<span class="tutor">[Tutor]</span> Expatriate. But when we say &quot;expatriate,&quot; that is an adjective.
+
+<span class="student">[Student]</span> Adjective. Oh, my God. That&#x27;s difficult.
+
+<span class="tutor">[Tutor]</span> I know. I&#x27;ll get it typed up for you so you can understand it better, okay? I know that A-T-E is a stumper for some people.
+
+<span class="student">[Student]</span> Okay. I see.
+
+<span class="tutor">[Tutor]</span> Okay. Okay. Let&#x27;s go on to part two. You get to practice that word. Read question number one to me.
+
+<span class="student">[Student]</span> Okay. Do expat employees in your country receive many benefits? Why or why not?
+
+<span class="tutor">[Tutor]</span> Okay. Let&#x27;s try that word one more time. Ex-pay-tree-it.
+
+<span class="student">[Student]</span> Ex-pay-train-it. [?]
+
+<span class="tutor">[Tutor]</span> Ex-pay-tree-it.
+
+<span class="student">[Student]</span> Ex-pay-train-it. [?]
+
+<span class="tutor">[Tutor]</span> You&#x27;re getting better.
+
+<span class="student">[Student]</span> Okay. I see. Yes, we receive many benefits. For example, we have some company in Singapore because that company proposes the trading, the LPG. And some headquarters is working, move to Singapore and working that place. And the people is the expert in Singapore company, and they have a benefit of their housing. They receive their free housing and also their children&#x27;s school pay is free because the company gives everything to their children&#x27;s education paid. And also they can learn the language of English and learn the history of Singapore. So that is the opportunity to receive a benefit and working there. [?]
+
+<span class="tutor">[Tutor]</span> Yep, that makes sense. I&#x27;ve heard that is very common. I know I had one company that had many employees in Europe, so in Poland and in Germany, and it&#x27;s the same idea. They paid for the apartment, they paid for the children to go to school if there were any school fees, they covered health insurance.
+
+<span class="student">[Student]</span> Uh-huh.
+
+<span class="tutor">[Tutor]</span> Yeah, because they were expecting their employees to stay in those countries and work. So yeah, and that&#x27;s what makes going to another country sometimes attractive. But I had employees that had to travel to Europe to work and they left their families in Korea.
+
+<span class="student">[Student]</span> Yeah, I see.
+
+<span class="tutor">[Tutor]</span> Yeah, that&#x27;s kind of lonely. That can be kind of lonely.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> Okay, yeah, let us continue with question two. Can you read it to me?
+
+<span class="student">[Student]</span> Okay, no problem. Would you ever consider working in another country? Why or why not? Last year I visited Singapore because I had to audit at that company. So, so I consider working here or not after auditor. Because, yeah, it&#x27;s possible to learn English. And my son is now 10 years old. He&#x27;s an elementary school student. So that is an opportunity to learn English. Because the Koreans usually speak Korean only, so it is difficult to learn English. So I consider just one day or two days, and I forgive, because it is a problem to move everything. [?]
+
+<span class="tutor">[Tutor]</span> It&#x27;s a big adjustment.
+
+<span class="student">[Student]</span> Yeah, it is a big justment [?adjustment], because I can see my mother and my friends, and everything is disconnected. So yeah, just I, yeah, my department, my decision is to just stay here, yeah, it better, yeah. But if I, if I single, not married at this time, I&#x27;m just go there because that has so many experience for me and that give us so many experience for me and learn [?runs] more. So yeah, but nowadays I have a family so it is impossible to go there. [?]
+
+<span class="tutor">[Tutor]</span> I understand. I was very fortunate. When I told my husband I wanted to try teaching in another country, he was incredibly supportive.
+
+<span class="student">[Student]</span> Uh-huh.
+
+<span class="tutor">[Tutor]</span> And he let me go three times to try and get settled in a different country. And then, unfortunately, COVID got in the way. But I also had to deal with the idea of being away from my family for an extended period of time. And for me, it was always the idea that I would go home at Christmas or I would go home in the summer, that sort of thing. Yeah, being away from family can be very hard.
+
+<span class="student">[Student]</span> Yeah, I agree.
+
+<span class="tutor">[Tutor]</span> Yes. All right, my friend, you&#x27;re doing great. Let&#x27;s get you to read question number three and respond.
+
+<span class="student">[Student]</span> Okay, that&#x27;s the last question. Do you feel that it is necessary to recruit from abroad to find employees with a certain skill? Explain [?It&#x27;s plain]. Yeah, I think some field is dependent on some field we necessary to recruit from abroad. Because, for example, some AI expert or some software expert, some engineer has a skill, but nobody in Korea. So usually we recruit to abroad. Yeah. And our country is so small. So sometimes we need some connection to the market skill or market relationship, etc. So if we find the new skill or some connection of the market, we need to recruit from abroad to find employees. Yeah, that&#x27;s my opinion.
+
+<span class="tutor">[Tutor]</span> And that&#x27;s why Carrot English recruits English teachers from around the world.
+
+<span class="student">[Student]</span> Yeah. You&#x27;re right.
+
+<span class="tutor">[Tutor]</span> Because they want native speakers.
+
+<span class="student">[Student]</span> Yes.
+
+<span class="tutor">[Tutor]</span> And I know that with Carrot, they have quite a few people who choose to move to Korea to teach English. But then they also have ones like me who choose to teach remotely. So either way, they&#x27;re getting teachers that help them out. All right, my friend. And you have finished daily topic. Let&#x27;s just review what we talked about. So today we worked on the word &quot;expatriate.&quot;
+
+<span class="student">[Student]</span> Expatriate.
+
+<span class="tutor">[Tutor]</span> Okay. Expatriate.
+
+<span class="student">[Student]</span> Yeah. Expatriate.
+
+<span class="tutor">[Tutor]</span> Okay.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Yeah. And again, I&#x27;ll get that typed up for you. You mentioned that employees living abroad get free housing. Let&#x27;s try F. Free.
+
+<span class="student">[Student]</span> Get free. [?]
+
+<span class="tutor">[Tutor]</span> Okay, yeah. Then you said they can learn the language. Let&#x27;s try an L. Language.
+
+<span class="student">[Student]</span> Language.
+
+<span class="tutor">[Tutor]</span> Language.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Yes. And then one little adjustment. You said moving is a big &quot;justment.&quot; Let&#x27;s try saying it this way. Ad. Adjustment.
+
+<span class="student">[Student]</span> Adjustment.
+
+<span class="tutor">[Tutor]</span> Adjustment.
+
+<span class="student">[Student]</span> Adjustment.
+
+<span class="tutor">[Tutor]</span> You got it.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> All right. You are done. Any questions or concerns?
+
+<span class="student">[Student]</span> Oh, no. Thank you for your class [?craft] every day and every day.
+
+<span class="tutor">[Tutor]</span> Always a pleasure. Have a great day. I&#x27;ll talk to you tomorrow.
+
+<span class="student">[Student]</span> Yeah. Talk to you tomorrow. Bye-bye.</div>
+        </div>
+    </div>
+    <div class="toast" id="toast">✅ 프롬프트가 복사되었습니다!</div>
+    <script>
+        const REVIEW_PROMPT="너는 나의 영어 회화 복습 파트너야. 오늘 내 전화영어 수업 내용을 기반으로 대화하면서 복습을 도와줘.\n\n[오늘 수업 전사 내용]\n[Student] Hello, hello, Karin. Good morning.\n\n[Tutor] Hi again, Joey.\n\n[Student] Yeah, hi again. How are you, teacher? I hope you had a good...\n\n[Tutor] Oh, I'm doing pretty good. I hope Monday was kind to you, and you're having a good start to your week.\n\n[Student] I see.\n\n[Tutor] You have time for your class today, I presume?\n\n[Student] Oh yes, it's possible and these days the Korea [?career] is warmer, much warmer.\n\n[Tutor] Oh, it's gotten warmer where you are. That's good. That's nice.\n\n[Student] So I heard some news that post-sea is warming in some area. Yeah, warming in some area. So the weather is a little weird. [?]\n\n[Tutor] Weird. Yeah, sure. It's like, yeah, I know, here in my part of Canada, the temperature is not dropping as it usually does. Usually by this time of year, it's minus 10 or minus 15. Right now, it's minus 2. So I'm able to go outside with just a light jacket. It's really nice. I'm grateful for it because I know come January, the bad cold weather will indeed arrive.\n\n[Student] Yeah, I think the global is much warmer.\n\n[Tutor] Yeah, it is. All right, my friend. Which textbook would you like to work with today?\n\n[Student] Yes, today. And teacher, I suggest to you just we select the daily topic. How about this? It's better.\n\n[Tutor] That's fine. If you like that, that's great. All right. So today we have a unique topic. Expatriate employees. Okay?\n\n[Student] Yes.\n\n[Tutor] All right. So, usually they ask you to talk about the picture. In this case, the question reads, what do you think the picture is describing?\n\n[Student] I see, I understand. I think the picture is describing global and many hands holding up the globe and that hands are different, belonging different people, and the background is the sky, so that means the globe helps us to the global people, the other people, and our world holding up the global.\n\n[Tutor] Sure. Yeah.\n\n[Student] And I think if people are different countries working together.\n\n[Tutor] It could be, yes. People from around the world are working together.\n\n[Student] Yes. Yeah, I agree.\n\n[Tutor] Yeah, and also it could mean that even if a company is in one country, it might have employees in other countries, other parts of the world.\n\n[Student] Yeah, you're right.\n\n[Tutor] Yes.\n\n[Student] Some people work in other countries. [?]\n\n[Tutor] Yes. I have a couple of companies that have branch offices all over the world, like Peru, South Africa.\n\n[Student] It's amazing. Oh, my God.\n\n[Tutor] Yeah, it's fun talking to them because they're trying to learn English while living in a country that English may not be the first language.\n\n[Student] Yeah.\n\n[Tutor] All right. All right. Let's continue on. I'm going to ask you to read questions for number two, please.\n\n[Student] Okay. Does your company have many expirate employees? If so, which department do you, do they work in? In my company most of our employees are Koreans but the branch office like Singapore or New York or some area they work in the other country and usually we, our corporation trade their gas so some trader is their foreigner like the Americans or some the Singapore or some area they work there, yeah.\n\n[Tutor] Great. So I know, I think what I'm hearing you say is that you do have Korean employees that go to these branch offices in different countries, but you also employ people from those countries, like you said, New York or Singapore. You try to have a mix of Korean employees and local people, yes?\n\n[Student] Ah yeah it's similar, yeah. The main office is only work the Korean but yes of course it's in Korea, yeah. But some branch office Singapore or America they work abroad [?the board], some staff [?step] is the Korean and some staff [?step] is the branch officer the foreigner. So usually the Korean worker is the moved from from the main office at the headquarter [?the quarter] and other, other workers the foreign worker is there, yeah, they recruit [?record] in their local area.\n\n[Tutor] Sure, uh-huh. I worked for a language company that had, well, I worked for a language company in Mexico where I was the only Canadian expatriate, and then there was a man there from Britain who was working, and then we had a woman from South Africa. So this company had its main staff being the Mexican people that work there, but many of the teachers and executives from other countries. Yeah, okay, okay. All right, let's get you to read and respond to question number three.\n\n[Student] Okay. What are some benefits of working with expert employees? Be specific. Hmm, yeah, I think there are so many benefits, there are so many benefits of working with expert employee because they have, they have a variety of skills and ability and also they are speaking English in a globally so yeah they have the ability and sometimes they used their local skill, for example they contact to the other people in their country it is easy, yeah. If we trading to some something the LPG or LNG, we meet the people in their country, the Singapore or USA or Saudi Arabia. At that time, the expatriate employee is more easy to meet that country because they have a relationship that country and that people. [?]\n\n[Tutor] Yes. Yes. Yes. They're the connection. They are the connector between the home company and the branch offices and the clients in those other countries.\n\n[Student] Yeah. Yeah.\n\n[Tutor] Makes perfect sense. Okay. One word I'd like to help you with. I can tell you're trying to get it right, but it's a bit of a tongue twister. The word you're pronouncing it is \"ex-per-ate.\" I'm going to get you to try and repeat after me, okay?\n\n[Student] Okay.\n\n[Tutor] Ex-pay-tree-ate.\n\n[Student] Ex-pay-tree-ate. Oh, my preacher. Sorry, I mean... [?]\n\n[Tutor] Yeah, it's okay, you're doing great. Alright, so four syllables. Ex-pay-tree-ate.\n\n[Student] Ex-pay-tree-ate.\n\n[Tutor] Okay, you're saying \"ate\"?\n\n[Student] Ex-pay-tree-ate. Yes.\n\n[Tutor] Okay, you're saying \"ate.\" Let's try \"it.\" It. Ex-pay-tree-it.\n\n[Student] It. Ex-pay-tree-it.\n\n[Tutor] Yes.\n\n[Student] Ex-pay-tree-it.\n\n[Tutor] You did it.\n\n[Student] Ex-pay-tree-it.\n\n[Tutor] You did it.\n\n[Student] Ex-pay-tree-it.\n\n[Tutor] Yes. Second layer, I forgot, I will put it in a sentence with soundbite. [?] Yes. Now the thing here, and we talked about it in the past, is that when a word that has A-T-E at the end is pronounced with the \"eight\" sound, then it is a verb. Expatriate.\n\n[Student] Okay. [?]\n\n[Tutor] Expatriate. But when we say \"expatriate,\" that is an adjective.\n\n[Student] Adjective. Oh, my God. That's difficult.\n\n[Tutor] I know. I'll get it typed up for you so you can understand it better, okay? I know that A-T-E is a stumper for some people.\n\n[Student] Okay. I see.\n\n[Tutor] Okay. Okay. Let's go on to part two. You get to practice that word. Read question number one to me.\n\n[Student] Okay. Do expat employees in your country receive many benefits? Why or why not?\n\n[Tutor] Okay. Let's try that word one more time. Ex-pay-tree-it.\n\n[Student] Ex-pay-train-it. [?]\n\n[Tutor] Ex-pay-tree-it.\n\n[Student] Ex-pay-train-it. [?]\n\n[Tutor] You're getting better.\n\n[Student] Okay. I see. Yes, we receive many benefits. For example, we have some company in Singapore because that company proposes the trading, the LPG. And some headquarters is working, move to Singapore and working that place. And the people is the expert in Singapore company, and they have a benefit of their housing. They receive their free housing and also their children's school pay is free because the company gives everything to their children's education paid. And also they can learn the language of English and learn the history of Singapore. So that is the opportunity to receive a benefit and working there. [?]\n\n[Tutor] Yep, that makes sense. I've heard that is very common. I know I had one company that had many employees in Europe, so in Poland and in Germany, and it's the same idea. They paid for the apartment, they paid for the children to go to school if there were any school fees, they covered health insurance.\n\n[Student] Uh-huh.\n\n[Tutor] Yeah, because they were expecting their employees to stay in those countries and work. So yeah, and that's what makes going to another country sometimes attractive. But I had employees that had to travel to Europe to work and they left their families in Korea.\n\n[Student] Yeah, I see.\n\n[Tutor] Yeah, that's kind of lonely. That can be kind of lonely.\n\n[Student] Yeah.\n\n[Tutor] Okay, yeah, let us continue with question two. Can you read it to me?\n\n[Student] Okay, no problem. Would you ever consider working in another country? Why or why not? Last year I visited Singapore because I had to audit at that company. So, so I consider working here or not after auditor. Because, yeah, it's possible to learn English. And my son is now 10 years old. He's an elementary school student. So that is an opportunity to learn English. Because the Koreans usually speak Korean only, so it is difficult to learn English. So I consider just one day or two days, and I forgive, because it is a problem to move everything. [?]\n\n[Tutor] It's a big adjustment.\n\n[Student] Yeah, it is a big justment [?adjustment], because I can see my mother and my friends, and everything is disconnected. So yeah, just I, yeah, my department, my decision is to just stay here, yeah, it better, yeah. But if I, if I single, not married at this time, I'm just go there because that has so many experience for me and that give us so many experience for me and learn [?runs] more. So yeah, but nowadays I have a family so it is impossible to go there. [?]\n\n[Tutor] I understand. I was very fortunate. When I told my husband I wanted to try teaching in another country, he was incredibly supportive.\n\n[Student] Uh-huh.\n\n[Tutor] And he let me go three times to try and get settled in a different country. And then, unfortunately, COVID got in the way. But I also had to deal with the idea of being away from my family for an extended period of time. And for me, it was always the idea that I would go home at Christmas or I would go home in the summer, that sort of thing. Yeah, being away from family can be very hard.\n\n[Student] Yeah, I agree.\n\n[Tutor] Yes. All right, my friend, you're doing great. Let's get you to read question number three and respond.\n\n[Student] Okay, that's the last question. Do you feel that it is necessary to recruit from abroad to find employees with a certain skill? Explain [?It's plain]. Yeah, I think some field is dependent on some field we necessary to recruit from abroad. Because, for example, some AI expert or some software expert, some engineer has a skill, but nobody in Korea. So usually we recruit to abroad. Yeah. And our country is so small. So sometimes we need some connection to the market skill or market relationship, etc. So if we find the new skill or some connection of the market, we need to recruit from abroad to find employees. Yeah, that's my opinion.\n\n[Tutor] And that's why Carrot English recruits English teachers from around the world.\n\n[Student] Yeah. You're right.\n\n[Tutor] Because they want native speakers.\n\n[Student] Yes.\n\n[Tutor] And I know that with Carrot, they have quite a few people who choose to move to Korea to teach English. But then they also have ones like me who choose to teach remotely. So either way, they're getting teachers that help them out. All right, my friend. And you have finished daily topic. Let's just review what we talked about. So today we worked on the word \"expatriate.\"\n\n[Student] Expatriate.\n\n[Tutor] Okay. Expatriate.\n\n[Student] Yeah. Expatriate.\n\n[Tutor] Okay.\n\n[Student] Okay.\n\n[Tutor] Yeah. And again, I'll get that typed up for you. You mentioned that employees living abroad get free housing. Let's try F. Free.\n\n[Student] Get free. [?]\n\n[Tutor] Okay, yeah. Then you said they can learn the language. Let's try an L. Language.\n\n[Student] Language.\n\n[Tutor] Language.\n\n[Student] Okay.\n\n[Tutor] Yes. And then one little adjustment. You said moving is a big \"justment.\" Let's try saying it this way. Ad. Adjustment.\n\n[Student] Adjustment.\n\n[Tutor] Adjustment.\n\n[Student] Adjustment.\n\n[Tutor] You got it.\n\n[Student] Okay.\n\n[Tutor] All right. You are done. Any questions or concerns?\n\n[Student] Oh, no. Thank you for your class [?craft] every day and every day.\n\n[Tutor] Always a pleasure. Have a great day. I'll talk to you tomorrow.\n\n[Student] Yeah. Talk to you tomorrow. Bye-bye.\n\n[AI 피드백]\n**0. 📌 Topic**\n\nTopic: Working Abroad as an Expatriate Employee: Benefits and Personal Choices\n\n---\n\n**1. 📊 오늘의 대화 요약 (Summary)**\n\nDaily Topic 'Expatriate Employees(해외 파견 직원)'로 수업했어요. Joey는 회사의 싱가포르·뉴욕 지사가 어떻게 운영되는지 설명했어요. 본사에서 파견된 한국인과 현지에서 뽑은 직원이 함께 일하는 구조예요. 이어서 LNG/LPG 트레이딩에서 현지 직원이 주는 이점과 주재원 혜택(무료 주택·자녀 학비)도 이야기했어요. 작년 싱가포르 감사 출장 뒤 해외 근무를 고민했지만, 가족 때문에 한국에 남기로 한 경험도 나눴어요. Karin 선생님과 함께 **expatriate**, **adjustment** 발음을 집중 교정했고, 마지막에는 **free**의 F 소리와 **language**의 L 소리도 다시 연습했어요.\n\n---\n\n**2. 💬 유창성 업그레이드 (Fluency & Natural Flow)**\n\n**① 수업 방식 제안하기**\n- ❌ As Said: \"I suggest to you just we select the daily topic. How about this? It's better.\"\n- ✅ Natural: \"How about we do the daily topic today?\"\n- 💎 Professional: \"If it's okay with you, I'd like to go with the daily topic today.\"\n- 💡 코칭 포인트: \"How about we ~?\" is a soft, friendly way to suggest something. You don't need \"to you\" after \"suggest.\" Adding \"It's better\" can sound a bit pushy, so \"If it's okay with you\" keeps it polite.\n  → \"How about we ~?\"는 부드럽고 친근하게 제안하는 덩어리예요. \"suggest\" 뒤에 \"to you\"는 붙이지 않아요. 끝에 \"It's better\"를 붙이면 조금 밀어붙이는 느낌이 들 수 있어요. \"If it's okay with you(괜찮으시면)\"로 시작하면 정중하게 들려요.\n\n**② 고민 끝에 포기한 이야기**\n- ❌ As Said: \"So I consider just one day or two days, and I forgive, because it is a problem to move everything.\"\n- ✅ Natural: \"I thought about it for a day or two, but I gave up because moving everything would be a big hassle.\"\n- 💎 Professional: \"I gave it serious thought, but in the end, relocating my whole family didn't seem realistic.\"\n- 💡 코칭 포인트: \"Forgive\" means to stop being angry at someone. To stop trying something, say \"give up\" or \"let it go.\" \"In the end\" makes your final decision sound clear.\n  → \"forgive\"는 '용서하다'라는 뜻이라 원어민 귀엔 \"누군가를 용서했다\"로 들려요. '포기하다'는 \"give up\" 또는 \"let it go\"예요. \"In the end(결국)\"를 붙이면 최종 결정이 분명하게 들려요.\n\n**③ \"내가 미혼이라면 갔을 거예요\" 상상해서 말하기**\n- ❌ As Said: \"But if I, if I single, not married at this time, I'm just go there because that has so many experience for me...\"\n- ✅ Natural: \"But if I were single, I'd just go there. It would be a great experience for me.\"\n- 💎 Professional: \"If I were single, I'd take the opportunity without hesitation. It would be an invaluable experience.\"\n- 💡 코칭 포인트: When you imagine something that isn't true now, use the chunk \"If I were ~, I'd ~.\" \"I'm just go\" sounds like you're really going, so \"I'd go\" shows it's only imagination.\n  → 지금 사실이 아닌 걸 상상할 때는 \"If I were ~, I'd ~(내가 ~라면, ~할 텐데)\"를 한 덩어리로 말해요. \"I'm just go\"라고 하면 정말 간다는 말처럼 들려요. \"I'd go\"라고 해야 '상상 속 이야기'로 들려요. \"If I were you, I'd ~\"도 같은 모양이니 함께 입에 붙여 두세요.\n\n**④ 한국에 전문가가 부족하다는 말**\n- ❌ As Said: \"Because, for example, some AI expert or some software expert, some engineer has a skill, but nobody in Korea.\"\n- ✅ Natural: \"For example, there aren't enough AI or software experts in Korea.\"\n- 💎 Professional: \"For example, there's a shortage of AI and software talent in Korea.\"\n- 💡 코칭 포인트: Start with \"There aren't enough ~\" to make the point right away, instead of listing people first. \"A shortage of talent\" is a common business phrase.\n  → 사람을 먼저 나열하지 말고 \"There aren't enough ~(~가 충분하지 않다)\"로 시작하면 요점이 바로 전달돼요. \"a shortage of talent(인재 부족)\"는 비즈니스에서 자주 쓰는 덩어리예요.\n\n---\n\n**3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)**\n\nCategory: prepositions\n\n🎯 오늘의 패턴: 단어마다 짝꿍 단어(to / with / from / at)가 따로 있어요. 빠뜨리거나 엉뚱한 짝을 붙이지 않기\n\nJoey의 문장에서 짝꿍 단어가 빠지거나 바뀐 경우가 5번 나왔어요.\n\n| ❌ 원문 (As Said) | ✅ 교정 (Corrected) | 포인트 |\n|---|---|---|\n| \"that hands are different, belonging different people\" | those hands are different, **belonging to** different people | belong은 항상 **to**와 짝 |\n| \"for example they contact to the other people in their country it is easy\" | it's easy for them to **contact** people in their country | contact 바로 뒤에 사람이 와요. to를 넣지 않아요 |\n| \"because they have a relationship that country and that people\" | because they have **a relationship with** that country and those people | relationship은 **with**와 짝 |\n| \"So usually we recruit to abroad.\" | So usually we **recruit from abroad**. | 해외'에서' 데려오니까 **from** |\n| \"And some headquarters is working, move to Singapore and working that place.\" | Some people from headquarters moved to Singapore and are **working there / working at that office**. | 장소 앞엔 at, 아니면 there 한 단어로 |\n\n📌 핵심 규칙: 단어 하나만 외우지 말고 짝꿍까지 한 덩어리로 외우세요. **belong to / a relationship with / recruit from abroad / work at + 장소**는 붙여서 말하고, **contact + 사람**은 사이에 아무것도 넣지 않고 바로 붙여요!\n\n🔁 따라 읽기\n- 🗣️ \"These hands belong to people from different countries.\"\n- 🗣️ \"Local staff have a good relationship with clients in their country.\"\n- 🗣️ \"Sometimes we need to recruit from abroad to find the right people.\"\n\n---\n\n**4. 📗 어휘 확장 (Vocabulary Vault)**\n\n**1) expatriate** /eksˈpeɪtriət/ (n./adj.)\n- 뜻: 해외 파견 직원, 주재원 (줄여서 expat)\n- 발음: 네 박자 '엑스-**페이**-트리-잇'으로 말해요. 끝을 '에잇'이 아니라 '잇'으로 짧게 끝내요. 수업 중 \"expert(전문가)\", \"expirate\"처럼 바뀌어 나온 적이 있으니 가운데 **pay-tree**를 꼭 살려 주세요.\n- 실전 예문: \"Our expatriate staff in Singapore handle LNG trading with local clients.\"\n\n**2) adjustment** /əˈdʒʌstmənt/ (n.)\n- 뜻: 적응, 조정\n- 발음: 'justment'가 아니라 '어-**저**스트먼트'예요. 앞의 '어'를 꼭 살려 주세요.\n- 실전 예문: \"Moving to a new country is a big adjustment for the whole family.\"\n\n**3) relocate** /ˌriːloʊˈkeɪt/ (v.)\n- 뜻: (근무지·거주지를) 이전하다, 옮기다\n- 실전 예문: \"The company asked me to relocate to the Singapore branch for two years.\"\n\n**4) headquarters** /ˈhedkwɔːrtərz/ (n.)\n- 뜻: 본사. 끝의 s까지 한 덩어리로 말해요 (\"at the headquarter\" ❌ → \"at headquarters\" ✅)\n- 실전 예문: \"The audit team at headquarters reviews every branch office once a year.\"\n\n**5) allowance** /əˈlaʊəns/ (n.)\n- 뜻: 수당, 지원금\n- 실전 예문: \"Expats usually get a housing allowance and an education allowance for their kids.\"\n\n---\n\n**5. 📝 실전 복습 챌린지 (Practice)**\n\n**Q1. (쉬움)** 동료에게 \"이 노트북은 재무팀 거예요\"라고 말해 보세요. (belong to 활용)\n- ✅ 모범 답안: \"This laptop belongs to the finance team.\"\n\n**Q2. (보통)** 회의에서 \"싱가포르 지사 직원들은 현지 가스 공급업체들과 좋은 관계를 맺고 있어요\"라고 말해 보세요. (relationship with 활용)\n- ✅ 모범 답안: \"Our staff at the Singapore branch have a good relationship with local gas suppliers.\"\n\n**Q3. (어려움)** 튜터에게 \"제가 미혼이라면 해외에서 일했을 거예요. 하지만 가족 전체가 이사하는 건 큰 적응이 필요해요\"라고 말해 보세요. (If I were ~, I'd ~ / adjustment 활용)\n- ✅ 모범 답안: \"If I were single, I'd work abroad. But moving my whole family would be a big adjustment.\"\n\n---\n\n**6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)**\n\n✨ **Good Job**\n> \"Last year I visited Singapore because I had to audit at that company.\"\n\n언제(Last year), 무엇을(visited Singapore), 왜(because I had to audit)가 한 문장 안에 깔끔하게 들어갔어요. 지난 일을 visited, had to처럼 지난 모양으로 정확히 말했고, 본인 업무(감사)와 자연스럽게 연결해서 듣는 사람이 바로 상황을 그릴 수 있었어요. 여기에 \"do an audit at that branch\"라고 하면 더 자연스러워요. 이렇게 짧고 분명한 문장이 Joey의 가장 큰 무기예요! 👏\n\n🚀 **내일의 한 문장**\n> \"Karin, I've been thinking about yesterday's topic. Working abroad would be a big adjustment for my family, but it could be a great chance for my son to learn English.\"\n\n(adjustment 발음과 \"a big adjustment for ~\" 덩어리를 함께 연습할 수 있는 문장이에요!)\n\n---\n\n**[성과 지표]**\n\n**🎯 유창성 점수: 5.5 / 10**\n\n**근거:**\n- 👍 회사 구조, 트레이딩 업무, 주재원 혜택, 개인 결정까지 실제 경험을 바탕으로 길게 말하려는 적극성이 아주 좋았어요. 말이 끊기지 않고 끝까지 이어졌어요.\n- 👍 처음엔 \"recruit to abroad\"라고 했지만, 같은 답변 끝에서 \"we need to recruit from abroad\"로 맞게 고쳐 말해서 금방 바로잡는 힘을 보여줬어요.\n- 🔧 문장이 길어지면 \"the… some… yeah\"가 반복되면서 누가 무엇을 하는지가 흐려지고, 짝꿍 단어(to/with/from)가 빠지는 경우가 많았어요.\n- 🔧 expatriate, adjustment처럼 긴 단어의 발음이 흔들렸어요. free(F), language(L)처럼 첫소리가 약해지는 단어도 의식해서 연습해 주세요.\n\n**🔥 다음 수업 원포인트 액션 플랜:**\n**\"한 문장 = 한 가지 생각, 짧게 끊고 짝꿍 단어까지 붙이기\"**\n대답할 때 \"some… the…\"로 길게 이어 가지 말고, \"Our company has branches in Singapore. Local staff have a relationship with clients.\"처럼 짧은 문장 2~3개로 나눠 말해 보세요. 특히 **belong to / relationship with / recruit from** 세 덩어리를 수업에서 한 번씩 의식적으로 써 보는 게 목표예요! 💪\n\n위 내용을 바탕으로:\n1. 먼저 오늘 수업에서 내가 틀렸거나 어색했던 표현을 하나 골라서, 관련된 상황을 영어로 질문해줘.\n2. 내가 영어로 대답하면, 자연스러운지 확인하고 더 나은 표현이 있으면 알려줘.\n3. 특히 \"반복 실수 패턴\"에서 지적된 부분을 집중적으로 연습시켜줘.\n4. 이런 식으로 오늘 배운 표현들을 하나씩 복습하자.\n5. 한국어 설명은 필요할 때만 간단히, 대화는 최대한 영어로 진행해줘.\n\n그럼 시작하자!";
+        function startReview(){navigator.clipboard.writeText(REVIEW_PROMPT).then(()=>{showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)}).catch(()=>{const t=document.createElement('textarea');t.value=REVIEW_PROMPT;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)})}
+        function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+        function switchTab(n){document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',n==='feedback'?i===0:i===1));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active')}
+    </script>
+</body>
+</html>
