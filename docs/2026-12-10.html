@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+    <title>전화영어 복습 - 2026년 12월 10일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans KR',sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.75;min-height:100vh}
+        .header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-bottom:1px solid rgba(255,255,255,.06);padding:48px 24px 40px;text-align:center}
+        .header-date{font-size:13px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .header h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:16px}
+        .header-meta{display:flex;justify-content:center;gap:24px;font-size:14px;color:#64748b}
+        .header-meta span{display:flex;align-items:center;gap:6px}
+        .cta-section{text-align:center;padding:40px 24px}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:16px;font-weight:600;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:50px;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.35)}
+        .cta-btn svg{width:20px;height:20px}
+        .cta-sub{margin-top:12px;font-size:13px;color:#64748b}
+        .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#38bdf8;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid rgba(56,189,248,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:1000}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .container{max-width:720px;margin:0 auto;padding:0 24px 80px}
+        .tabs{display:flex;gap:4px;background:#1a1a24;padding:4px;border-radius:12px;margin-bottom:32px}
+        .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:500;color:#64748b;background:0 0;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+        .tab.active{background:#262636;color:#f1f5f9}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .feedback h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .feedback h2:first-child{margin-top:0}
+        .feedback p{margin:8px 0;color:#cbd5e1}
+        .feedback .item{padding:6px 0 6px 16px;border-left:2px solid #334155;margin:6px 0;color:#cbd5e1}
+        .feedback .numbered{padding:8px 0 8px 16px;color:#cbd5e1}
+        .feedback .numbered strong{color:#38bdf8}
+        .feedback strong{color:#f1f5f9}
+        .feedback code{background:#1e293b;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#38bdf8}
+        .feedback table{width:100%;border-collapse:collapse;margin:12px 0}
+        .feedback th,.feedback td{padding:10px 14px;text-align:left;border-bottom:1px solid #262636}
+        .feedback th{color:#94a3b8;font-weight:500;font-size:13px}
+        .feedback td{color:#cbd5e1}
+        .arrow{color:#38bdf8;font-weight:700}
+        .transcript{background:#1a1a24;border-radius:12px;padding:28px;font-size:14px;line-height:2;color:#94a3b8;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Noto Sans KR',monospace}
+        .transcript .tutor{color:#38bdf8}
+        .transcript .student{color:#a78bfa}
+        @media(max-width:640px){.header{padding:32px 16px}.header h1{font-size:22px}.cta-btn{padding:14px 28px;font-size:15px}.container{padding:0 16px 60px}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-date">2026년 12월 10일</div>
+        <h1>📚 전화영어 복습</h1>
+        <div class="header-meta">
+            <span>⏱ 19분 50초</span>
+            <span>🎙 전화영어_025180304_20261210080052.m4a</span>
+        </div>
+    </div>
+    <div class="cta-section">
+        <button class="cta-btn" onclick="startReview()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Gemini에서 복습 대화 시작하기
+        </button>
+        <div class="cta-sub">클릭하면 프롬프트가 복사되고 Gemini가 열립니다</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">📋 AI 피드백</button>
+            <button class="tab" onclick="switchTab('transcript')">🎙 수업 전사</button>
+        </div>
+        <div id="tab-feedback" class="tab-content active">
+            <div class="feedback"><p><strong>0. 📌 Topic</strong></p>
+<br>
+<p>Topic: Wi-Fi at Work — Convenience, Privacy, and Our Dependence on the Internet</p>
+<br>
+<br>
+<p><strong>1. 📊 오늘의 대화 요약 (Summary)</strong></p>
+<br>
+<p>Daily Topic English 교재로 'Wi-Fi 사용'을 다뤘습니다. 사무실·도서관 사진을 묘사한 뒤, Joey 회사의 Wi-Fi 환경(엘리베이터에서는 신호가 약함)과 무제한 데이터 요금제를 쓰는 이유(회사 Wi-Fi를 개인 용도로 쓰면 회사가 내용을 볼 수 있다는 위험)를 이야기했습니다. 점심 후 산책하며 갖는 '디지털 디톡스' 시간도 소개했어요.</p>
+<p>이어서 사무실 Wi-Fi의 장단점, 인터넷·AI에 너무 기대는 문제(AI 안경, 몸에 칩 심기)를 토론했고, 손글씨 메모와 휴대폰 메모(Notion) 습관을 비교했습니다. 튜터는 다음 주 수술로 한 주간 수업을 쉰다고 알렸습니다.</p>
+<br>
+<br>
+<p><strong>2. 💬 유창성 업그레이드 (Fluency & Natural Flow)</strong></p>
+<br>
+<p><strong>① 장점이 단점보다 크다고 말할 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "But overall I think the pros is over rate than cons."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): <strong>Overall, I think the pros outweigh the cons.</strong></div>
+<div class="item">💎 비즈니스 표현 (Professional): <strong>On balance, the benefits clearly outweigh the drawbacks.</strong></div>
+<div class="item">💡 코칭 포인트: "Outweigh" is the go-to word when one side is heavier than the other. Native speakers say "the pros outweigh the cons" almost as one fixed phrase.</div>
+<p><span class="arrow">→</span> 'outweigh'는 '저울에서 한쪽이 더 무겁다'는 느낌의 단어예요. "the pros outweigh the cons"는 원어민이 거의 통째로 쓰는 덩어리예요. 그대로 입에 붙여 두세요.</p>
+<br>
+<p><strong>② 위험하다고 강조할 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "It is so big risk to use the Wi-Fi."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): <strong>Using the company Wi-Fi is way too risky.</strong></div>
+<div class="item">💎 비즈니스 표현 (Professional): <strong>Using the corporate network for personal matters poses a significant risk.</strong></div>
+<div class="item">💡 코칭 포인트: Starting with the action ("Using the company Wi-Fi…") puts the main idea up front and sounds more direct. "Way too risky" is casual and strong. "Poses a significant risk" fits audit reports and meetings.</div>
+<p><span class="arrow">→</span> "It is ~ to …"로 시작하지 말고 '하는 일'(Using the company Wi-Fi)을 맨 앞에 두세요. 핵심이 바로 들리고 말이 시원해져요. 일상 대화에서는 "way too risky", 감사 보고서나 회의에서는 "poses a significant risk"가 딱 맞습니다.</p>
+<br>
+<p><strong>③ 이동하면서도 끊김 없이 일할 수 있다고 할 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "So when I move to another place, it is possible to work connectedly."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): <strong>I can keep working wherever I go. I never lose my connection.</strong></div>
+<div class="item">💎 비즈니스 표현 (Professional): <strong>It allows us to work seamlessly across different locations.</strong></div>
+<div class="item">💡 코칭 포인트: "It is possible to…" sounds stiff and indirect. "I can keep working" is shorter and more natural. "Connectedly" isn't a word people actually use, so "seamlessly" is the natural choice in business.</div>
+<p><span class="arrow">→</span> "It is possible to…"는 딱딱하고 돌려 말하는 느낌이에요. "I can keep working"이 짧고 훨씬 자연스럽습니다. 'connectedly'는 원어민이 실제로 쓰지 않는 말이에요. 비즈니스 자리에서는 'seamlessly(끊김 없이)'를 쓰세요.</p>
+<br>
+<p><strong>④ 건물 층수와 Wi-Fi 범위를 설명할 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "My office building is the ninth floor and have a basement. And that every area have Wi-Fi."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): <strong>My office building has nine floors and a basement, and every area has Wi-Fi.</strong></div>
+<div class="item">💎 비즈니스 표현 (Professional): <strong>Our building has nine floors plus a basement, and Wi-Fi covers every area.</strong></div>
+<div class="item">💡 코칭 포인트: To describe the size of a building, say "It has nine floors." To say where your office is, say "My office is <strong>on</strong> the ninth floor." Your tutor pointed this out too. Also, "every area" means each area one by one, so it goes with "has."</div>
+<p><span class="arrow">→</span> 건물이 몇 층짜리인지 말할 때는 "has nine floors"(9층짜리 건물)라고 해요. 내 사무실이 몇 층에 있는지 말할 때는 "is <strong>on</strong> the ninth floor"(9층에 있다)라고 하고, 이때 on은 꼭 넣어야 해요. 그리고 every area는 '구역 하나하나'를 가리키니까 have가 아니라 <strong>has</strong>와 짝이에요. every room has / every area has 를 한 덩어리로 기억하세요.</p>
+<br>
+<br>
+<p><strong>3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)</strong></p>
+<br>
+<p>Category: articles (unnecessary "the")</p>
+<p>🎯 오늘의 패턴: 필요 없는 곳에 습관처럼 'the'를 붙이는 버릇</p>
+<br>
+<table>
+<tr><th>❌ 원문 (As Said)</th><th>✅ 교정 (Corrected)</th></tr>
+<tr><td>"we depend on the something."</td><td>We depend on <strong>something</strong>.</td></tr>
+<tr><td>"we just depend on the AI and IT device."</td><td>We just depend on <strong>AI and IT devices</strong>.</td></tr>
+<tr><td>"so many people feel the comfortable, convenient for work"</td><td>So many people <strong>feel comfortable</strong>. It's convenient for work.</td></tr>
+<tr><td>"And that note app is the Notion or something"</td><td>That note app is <strong>Notion</strong> or something like that.</td></tr>
+</table>
+<br>
+<p>📌 핵심 규칙: <strong>the는 "그거 있잖아, 우리 둘 다 아는 바로 그것"을 손가락으로 가리킬 때만 붙여요.</strong> 그냥 AI, 그냥 something, 기분을 나타내는 말(comfortable), 앱·회사 이름(Notion) 앞에는 아무것도 붙이지 마세요. 그래야 원어민 귀에 깔끔하게 들립니다.</p>
+<p><span class="arrow">→</span> "depend on AI", "feel comfortable", "use Notion"을 한 덩어리로 외워 두세요.</p>
+<br>
+<p>🔁 따라 읽기:</p>
+<p>🗣️ "These days, we just depend on AI and IT devices."</p>
+<p>🗣️ "Many people feel comfortable working online."</p>
+<p>🗣️ "I take notes on Notion, and it connects to AI."</p>
+<br>
+<br>
+<p><strong>4. 📗 어휘 확장 (Vocabulary Vault)</strong></p>
+<br>
+<div class="numbered"><strong>1.</strong> <strong>dead spot</strong> /ˈded spɑːt/ (noun)</div>
+<div class="item">뜻: 전파가 안 잡히는 곳, 신호 사각지대</div>
+<div class="item">실전 예문: The elevator in our building is a dead spot, so calls always drop there.</div>
+<br>
+<div class="numbered"><strong>2.</strong> <strong>double-edged sword</strong> /ˌdʌbl ˈedʒd sɔːrd/ (noun)</div>
+<div class="item">뜻: 양날의 검 (좋은 점과 나쁜 점이 함께 있는 것)</div>
+<div class="item">실전 예문: AI in auditing is a double-edged sword. It saves time, but we still need to double-check everything.</div>
+<br>
+<div class="numbered"><strong>3.</strong> <strong>outweigh</strong> /ˌaʊtˈweɪ/ (verb)</div>
+<div class="item">뜻: ~보다 더 크다, ~을 능가하다</div>
+<div class="item">실전 예문: The benefits of this LNG contract outweigh the risks.</div>
+<br>
+<div class="numbered"><strong>4.</strong> <strong>dependent</strong> /dɪˈpendənt/ (adjective)</div>
+<div class="item">뜻: 의존하는, 기대는 (dependent on ~ 덩어리로 사용)</div>
+<div class="item">발음 팁: de-pen-<strong>dent</strong> 세 박자로 끝까지 말하세요. 수업 중 질문을 읽을 때 "depend"로 끝을 잘라 읽었어요.</div>
+<div class="item">실전 예문: Korea is heavily dependent on energy imports.</div>
+<br>
+<div class="numbered"><strong>5.</strong> <strong>collaboration</strong> /kəˌlæbəˈreɪʃn/ (noun)</div>
+<div class="item">뜻: 협업, 공동 작업</div>
+<div class="item">실전 예문: Cloud tools make collaboration with the audit team much easier.</div>
+<br>
+<br>
+<p><strong>5. 📝 실전 복습 챌린지 (Practice)</strong></p>
+<br>
+<p><strong>Q1. (쉬움)</strong> 동료에게 "요즘 우리는 AI에 너무 의존하는 것 같아"라고 말해 보세요. (the를 넣지 않기!)</p>
+<p><span class="arrow">→</span> 모범 답안: <strong>I think we depend on AI too much these days.</strong></p>
+<br>
+<p><strong>Q2. (중간)</strong> 회의에서 원격근무 제도에 대해 "전반적으로 장점이 단점보다 크다고 생각합니다"라고 말해 보세요.</p>
+<p><span class="arrow">→</span> 모범 답안: <strong>Overall, I think the pros of remote work outweigh the cons.</strong></p>
+<br>
+<p><strong>Q3. (어려움)</strong> 감사 미팅에서 "회사 네트워크를 개인 용도로 쓰는 것은 큰 위험이 될 수 있어서, 저는 개인 데이터 요금제를 씁니다. 인터넷은 양날의 검이니까요"라고 말해 보세요.</p>
+<p><span class="arrow">→</span> 모범 답안: <strong>Using the company network for personal matters can pose a big risk, so I use my own data plan. The Internet is a double-edged sword.</strong></p>
+<br>
+<br>
+<p><strong>6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)</strong></p>
+<br>
+<p>✨ <strong>Good Job</strong></p>
+<p>> "And in the background, a woman reaching for something on a shelf."</p>
+<br>
+<p>사진 묘사에서 <strong>in the foreground / in the background</strong>로 앞과 뒤를 나눠 설명한 점이 아주 좋았어요! 원어민이 사진을 설명하는 순서 그대로예요. 특히 "reaching for something on a shelf"는 동작을 생생하게 보여 주는 덩어리이고, '선반 위에'를 on a shelf로 정확하게 말했어요. (작은 팁: 중간에 is를 넣어 "a woman <strong>is</strong> reaching for…"라고 하면 완벽해요.)</p>
+<br>
+<p>🚀 <strong>내일의 한 문장</strong> (튜터가 수술 후 돌아왔을 때)</p>
+<p>🗣️ <strong>"Welcome back, Karin! I hope your surgery went well. While you were away, I kept practicing, and I still took my little digital detox walk after lunch every day!"</strong></p>
+<br>
+<br>
+<p><strong>[성과 지표]</strong></p>
+<br>
+<p>📈 <strong>유창성 점수: 6 / 10</strong></p>
+<br>
+<p><strong>근거:</strong></p>
+<div class="item">👍 질문마다 끊기지 않고 길게 답했어요. 장점과 단점, 개인 경험(무제한 요금제, 점심 산책 디톡스), 미래 전망(AI 안경, 칩)까지 내용을 풍부하게 넓혔습니다. 말하려는 의지와 생각의 깊이가 아주 좋아요.</div>
+<div class="item">🔧 "It is possible to…", "it is so…" 같은 틀에 자주 기대다 보니 문장이 길어지고 핵심이 흐려졌습니다. 불필요한 the, 그리고 "every area have", "the pros is"처럼 앞말과 뒷말의 짝(has/have, is/are)이 어긋나는 실수도 반복됐어요. "it is connect to", "I'm connect to internet"처럼 is/am 뒤에 connect를 그대로 붙이는 실수도 보였는데, '연결돼 있다'는 <strong>is connected</strong> 한 덩어리로 말하면 됩니다.</div>
+<div class="item">🔊 library를 p 소리로, office를 p 소리로 발음한 부분과 dependent의 마지막 -dent를 빠뜨린 부분처럼 작은 발음 실수가 있었습니다. 튜터와 함께 바로 고쳐 따라 한 점은 아주 좋았어요.</div>
+<br>
+<p>🎯 <strong>다음 수업 원포인트 액션 플랜:</strong></p>
+<p><strong>"It is possible to ~" 대신 "I can ~"으로 말하기!</strong></p>
+<p>말을 시작하기 전에 머릿속으로 "누가 뭘 할 수 있지?"를 먼저 떠올리고, I can / We can으로 시작해 보세요.</p>
+<p>예: "it is possible to work using Wi-Fi" <span class="arrow">→</span> <strong>"We can work anywhere with Wi-Fi."</strong></p>
+<p>문장이 짧아지고 자신감 있게 들립니다. 💪</p></div>
+        </div>
+        <div id="tab-transcript" class="tab-content">
+            <div class="transcript"><span class="student">[Student]</span> Hello, Karin. [?]
+
+<span class="tutor">[Tutor]</span> Hi. Hi there. How are you?
+
+<span class="student">[Student]</span> I&#x27;m good. Yeah, everything&#x27;s good. How are you today?
+
+<span class="tutor">[Tutor]</span> Wonderful. I&#x27;m not doing too bad. I&#x27;ve been keeping busy.
+
+<span class="student">[Student]</span> Keeping busy? Okay.
+
+<span class="tutor">[Tutor]</span> Do you have time for your class this morning?
+
+<span class="student">[Student]</span> Oh, yes. Of course.
+
+<span class="tutor">[Tutor]</span> Okay. All right. Did you want to continue with Daily Topic English today?
+
+<span class="student">[Student]</span> Yeah. Yes.
+
+<span class="tutor">[Tutor]</span> Okay, I&#x27;m ready to go. How about you?
+
+<span class="student">[Student]</span> Yeah, I&#x27;m ready too. Yeah, today&#x27;s topic is using Wi-Fi, right?
+
+<span class="tutor">[Tutor]</span> Yes, yes. Now, Joey, I don&#x27;t need to know your age, but do you remember what it was like before we had Wi-Fi and Internet?
+
+<span class="student">[Student]</span> Wi-Fi and Internet?
+
+<span class="tutor">[Tutor]</span> Yeah.
+
+<span class="student">[Student]</span> What does it mean? Ah, maybe disconnect, right? Some problem, right?
+
+<span class="tutor">[Tutor]</span> Oh, well, let&#x27;s just say I&#x27;m, I&#x27;m old enough that I worked in offices where we didn&#x27;t have the Internet or Wi-Fi, and I&#x27;m just wondering if that&#x27;s something that you have done in your life, or are you much, much younger than I am. Let us take a look at today&#x27;s picture, and as usual, I need you to tell me what&#x27;s happening. Take your time. Try to give me as much information as possible. What is happening in this picture?
+
+<span class="student">[Student]</span> Right. I can see a picture, and this picture describing a library or office. And in the foreground, some group of people work on their desk, and they use their laptop computer, and they focus on their work. And in the background, a woman reaching for something on a shelf. And the background has a window, and that is so big, and many, it is so bright and comfortable, right? So I think they focus on their work, and maybe that&#x27;s the library or office. Yeah, it&#x27;s all.
+
+<span class="tutor">[Tutor]</span> Yes. I would agree with you. When I see all the pens and the Post-it notes and everything, I&#x27;m thinking that it&#x27;s definitely a common area like a library, or it is an office. I think you&#x27;re right on that. Very good. Very good, sir. Okay. All right. Let&#x27;s get you to read the questions for number two and respond.
+
+<span class="student">[Student]</span> Okay. Does your office have Wi-Fi? Is it available in all areas? Yeah, of course. My office building is the ninth floor and have a basement. And that every area have Wi-Fi. But sometimes that signal is weak in the elevator. But without elevator, every area have a Wi-Fi and it is possible to work using Wi-Fi. Yeah.
+
+<span class="tutor">[Tutor]</span> Yeah, I think all buildings have dead spots, as we call them, where the Internet is not that strong. Yeah, I had to go to a medical building today, and in the lobby, I had great, I had great reception, but when I got into the deep part of the building, nope, no reception, and that was okay. So, yeah, every building seems to have that.
+
+<span class="student">[Student]</span> Okay, fair enough.
+
+<span class="tutor">[Tutor]</span> Okay. All right. I&#x27;ll get you to read number three, please.
+
+<span class="student">[Student]</span> Okay. How often do you go on the Internet? Where do you use it most often? Okay. I&#x27;m on a unlimited data plan to the telecom company. So I usually, I rarely look for Wi-Fi, but I find Wi-Fi. I start to use the internet every time when I wake up and then start to Wi-Fi or by [?buy] data and find my English textbook because it is connect to the textbook on the online. So and when I go back to sleep I usually watching YouTube or some search internet or make something use the AI, so start to end every time I used to Wi and data, use the data, so every time I&#x27;m connect to internet. But without the, just, just one time after lunch I go for a walk in your park [?], and at the time I&#x27;m just detox, my detox time to data or some internet.
+
+<span class="tutor">[Tutor]</span> So you give yourself a cell phone break.
+
+<span class="student">[Student]</span> Yeah, I break things everything, every kind of their online device, and just to work and thinking them. It is only time to disconnect to the outside. [?]
+
+<span class="tutor">[Tutor]</span> Yeah, we get to the point where we use it from the time we wake up till the time we go to sleep, so it is important to take those breaks. Good for you. Very good. Yes. Right, um, let&#x27;s go on to number two, part two. And the first question reads: What do you think are the pros and cons of having Wi-Fi in an office building in your company? Yeah, what are some good and bad things about access to Wi-Fi at work?
+
+<span class="student">[Student]</span> Okay, I see. I think the best advantage is the moving work. For example, if I work a report, if I make some report and go to the meeting room, it is not disconnected. So when I move to another place, it is possible to work connectedly. And sometimes we meet the people and we meet our boss or customer, it is not disconnect to data, so it is pros. But sometimes the cons, we depend on the something. Yeah, everything is connected. So when I was young, 10 or 20 years years [?]. And meantime, I have a time to thinking, just think myself and writing something and make a plan, use the paper and pen. But these days, there is no time to thinking or just drawing or writing in a paper, just use the IT device. So I think the cons is [?concept] to only use the AI or some internet, and we depend on the, we just depend on the AI and IT device. It is problem. But overall I think the pros is over rate than cons. [?]
+
+<span class="tutor">[Tutor]</span> Well, that&#x27;s what they say. I worked in an office back in the 90s before we had internet. So if we wanted to share information, we had to put it on a floppy disk and walk it over to the person&#x27;s office.
+
+<span class="student">[Student]</span> Wow, great.
+
+<span class="tutor">[Tutor]</span> But you&#x27;re right. Now you can have your material and your reports on the Internet cloud, and you can access it from anywhere. So that is convenient, and it is much easier to share information now. And I guess it makes collaboration easier. One of the cons that I&#x27;ve discussed with other students is the fact that the Wi-Fi is not just used in some companies for work activities. Many people choose to use the Wi-Fi at work to send text messages, emails, or to do some scrolling on the Internet. And sometimes it violates your privacy because the company can see everything you&#x27;re doing, and the company can tell you if your productivity is suffering.
+
+<span class="student">[Student]</span> You right, I also, after— [?]
+
+<span class="tutor">[Tutor]</span> Yes, go on.
+
+<span class="student">[Student]</span> Teacher, sorry.
+
+<span class="tutor">[Tutor]</span> No, no, it&#x27;s okay. I know you do auditing. So I imagine your productivity and your use of time is very important.
+
+<span class="student">[Student]</span> Yeah. So that&#x27;s why I own the unlimited data plan. Because if I work my personal work in my company, use the public Wi-Fi, my company knows about my work and what content. So usually I don&#x27;t use the Wi-Fi, my personal thing, because it is so, it causes big problem. So when I, I usually take my laptop computer, my personal laptop computer, but it is connected to my unlimited data plan, my personal thing. It is so big risk to use the Wi-Fi.
+
+<span class="tutor">[Tutor]</span> Yeah, because having access to all these websites and all this information is what we call a double-edged sword. You get to learn a lot of new things with the Internet, but the Internet can learn a lot of things about you too.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> All right, you&#x27;re doing a great job. Let&#x27;s get you to read part two, question two.
+
+<span class="student">[Student]</span> Okay. Do you think the non-stop availability of the Internet has made people to depend on it? Why or why not? I see. Before I said, yeah, many people to depend on the Wi-Fi and IT device because it is the, I think the Wi-Fi and internet is the part of our life and it is necessary things, so many people feel the comfortable, convenient for work, so it is difficult to disconnect to the IT device. So if I live alone in the island or if I live in another country without the data or IT device, we don&#x27;t have the ability of something skill or something. Just everything is possible to IT device. So if I belong, we don&#x27;t have a skill. [?] So we can make a building or we can make a house, we can catch the fish. [?] So it is so difficult because everything is to use the internet or AI or IT device. So I think we should have a skill, independent skill, independent thinking.
+
+<span class="tutor">[Tutor]</span> I think that older people have the ability to bridge their skills between what they did before the Internet and what they do now with the Internet. My daughter sometimes gives me a hard time because instead of using a to-do list on my phone, I will actually use a pencil and a pad of paper. When I&#x27;m cooking, when my daughter cooks, she looks at a recipe on her phone. For me, I&#x27;m much more comfortable printing the recipe out as a hard copy or using a cookbook.
+
+<span class="student">[Student]</span> Yeah, it&#x27;s nice.
+
+<span class="tutor">[Tutor]</span> And these are things that a lot of young, young people aren&#x27;t aware of or think about. Another thing that I think is really sad is most young people, they learn to type, don&#x27;t learn how to write letters or handwrite, cursive writing.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> So I know that when I was teaching in English schools, the children could print or type. But nobody taught them how to have nice handwriting. And in English, that&#x27;s a big thing. So when my daughter looks at my notes and she still sees that I handwrite things, she goes, &quot;Well, why don&#x27;t you use your computer?&quot; I said, &quot;Well, a pencil and paper is faster.&quot;
+
+<span class="student">[Student]</span> You&#x27;re right. And I think if the AI glasses is the release in the world and every people wear the AI glasses, nobody learns something. Just, yeah, we depend on the AI glasses. And some days our body inserts some chip and that chip gives us some knowledge or something. So, I&#x27;m a little afraid [?proud] of that situation.
+
+<span class="tutor">[Tutor]</span> Yeah. Yeah, they&#x27;re talking about it. They&#x27;re talking about AI being merged into the human body. That&#x27;s going to be very interesting, if not downright scary.
+
+<span class="student">[Student]</span> Okay, scary.
+
+<span class="tutor">[Tutor]</span> Okay. So as I mentioned before, I know that you&#x27;re a younger person than me. But are there any things that you still do from when you were a student that you&#x27;ve carried into your adult life? Like, do you take notes or do you type things? Do you record notes on your phone or do you write them down? Do you do anything like that still?
+
+<span class="student">[Student]</span> I used to use my mobile phone, but it is more convenient. But sometimes I&#x27;m drawing the paper because it&#x27;s possible more convenient and easy. So, but for example, when I start your class, I&#x27;m just drawing something, just some word or some, yeah, mind map. Yeah, it is more easy to drawing something. But usually I use my notebook, notepad in my mobile phone, in the train or in my office or the moving place. Yeah, I use them.
+
+<span class="tutor">[Tutor]</span> Yes. [?]
+
+<span class="student">[Student]</span> Yeah. Yeah. [?]
+
+<span class="tutor">[Tutor]</span> And that&#x27;s because that&#x27;s something you&#x27;re used to. I totally agree. I think that it&#x27;s just going to be the way it is for people nowadays.
+
+<span class="student">[Student]</span> And that note app [?road to app] is the Notion or something, and it is possible to connect the AI. So sometimes I&#x27;m writing them and AI writing them. We just discuss them place, that place. So it is so convenient for me.
+
+<span class="tutor">[Tutor]</span> Yes, I would agree with you. All right, my friend. The last question talks about what do you do if you can&#x27;t get Wi-Fi in the office, and we&#x27;ve already discussed that you use your own personal plan, you use data, and that sort of thing I think is pretty common. So let&#x27;s just wrap up for today. So just a couple slips of the tongue. I heard you say library with a P. Let&#x27;s try with a B. Library.
+
+<span class="student">[Student]</span> Library.
+
+<span class="tutor">[Tutor]</span> Okay. Library. Yes. All right. I heard you say office with a P. Let&#x27;s try with an F. Office.
+
+<span class="student">[Student]</span> Office.
+
+<span class="tutor">[Tutor]</span> Very good.
+
+<span class="student">[Student]</span> Office. Library.
+
+<span class="tutor">[Tutor]</span> Office. You&#x27;re doing great. Good. All right. You made a statement, &quot;My office is the ninth floor.&quot; You did fine, but instead of saying just &quot;is the ninth floor,&quot; we would say &quot;My office is on the ninth floor.&quot;
+
+<span class="student">[Student]</span> On the ninth floor.
+
+<span class="tutor">[Tutor]</span> On the ninth floor.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Okay. And the last word, again, just a slip of the tongue. I had you read the question, &quot;Do you think that the nonstop availability of the Internet has made people too...&quot; and you pronounced the next word as &quot;depend.&quot; There was a third syllable: dependent.
+
+<span class="student">[Student]</span> Depending.
+
+<span class="tutor">[Tutor]</span> Yeah, dependent.
+
+<span class="student">[Student]</span> Dependent.
+
+<span class="tutor">[Tutor]</span> Okay. So just little things today, as usual. Now, Joey, I want to remind you, I&#x27;m going to be away for the next week. So keep practicing, and I&#x27;ll look forward to talking to you when I return from my surgery, okay?
+
+<span class="student">[Student]</span> Okay. Thank you so much, teacher.
+
+<span class="tutor">[Tutor]</span> Thank you. Take care. Bye-bye.
+
+<span class="student">[Student]</span> Bye-bye. Thanks.</div>
+        </div>
+    </div>
+    <div class="toast" id="toast">✅ 프롬프트가 복사되었습니다!</div>
+    <script>
+        const REVIEW_PROMPT="너는 나의 영어 회화 복습 파트너야. 오늘 내 전화영어 수업 내용을 기반으로 대화하면서 복습을 도와줘.\n\n[오늘 수업 전사 내용]\n[Student] Hello, Karin. [?]\n\n[Tutor] Hi. Hi there. How are you?\n\n[Student] I'm good. Yeah, everything's good. How are you today?\n\n[Tutor] Wonderful. I'm not doing too bad. I've been keeping busy.\n\n[Student] Keeping busy? Okay.\n\n[Tutor] Do you have time for your class this morning?\n\n[Student] Oh, yes. Of course.\n\n[Tutor] Okay. All right. Did you want to continue with Daily Topic English today?\n\n[Student] Yeah. Yes.\n\n[Tutor] Okay, I'm ready to go. How about you?\n\n[Student] Yeah, I'm ready too. Yeah, today's topic is using Wi-Fi, right?\n\n[Tutor] Yes, yes. Now, Joey, I don't need to know your age, but do you remember what it was like before we had Wi-Fi and Internet?\n\n[Student] Wi-Fi and Internet?\n\n[Tutor] Yeah.\n\n[Student] What does it mean? Ah, maybe disconnect, right? Some problem, right?\n\n[Tutor] Oh, well, let's just say I'm, I'm old enough that I worked in offices where we didn't have the Internet or Wi-Fi, and I'm just wondering if that's something that you have done in your life, or are you much, much younger than I am. Let us take a look at today's picture, and as usual, I need you to tell me what's happening. Take your time. Try to give me as much information as possible. What is happening in this picture?\n\n[Student] Right. I can see a picture, and this picture describing a library or office. And in the foreground, some group of people work on their desk, and they use their laptop computer, and they focus on their work. And in the background, a woman reaching for something on a shelf. And the background has a window, and that is so big, and many, it is so bright and comfortable, right? So I think they focus on their work, and maybe that's the library or office. Yeah, it's all.\n\n[Tutor] Yes. I would agree with you. When I see all the pens and the Post-it notes and everything, I'm thinking that it's definitely a common area like a library, or it is an office. I think you're right on that. Very good. Very good, sir. Okay. All right. Let's get you to read the questions for number two and respond.\n\n[Student] Okay. Does your office have Wi-Fi? Is it available in all areas? Yeah, of course. My office building is the ninth floor and have a basement. And that every area have Wi-Fi. But sometimes that signal is weak in the elevator. But without elevator, every area have a Wi-Fi and it is possible to work using Wi-Fi. Yeah.\n\n[Tutor] Yeah, I think all buildings have dead spots, as we call them, where the Internet is not that strong. Yeah, I had to go to a medical building today, and in the lobby, I had great, I had great reception, but when I got into the deep part of the building, nope, no reception, and that was okay. So, yeah, every building seems to have that.\n\n[Student] Okay, fair enough.\n\n[Tutor] Okay. All right. I'll get you to read number three, please.\n\n[Student] Okay. How often do you go on the Internet? Where do you use it most often? Okay. I'm on a unlimited data plan to the telecom company. So I usually, I rarely look for Wi-Fi, but I find Wi-Fi. I start to use the internet every time when I wake up and then start to Wi-Fi or by [?buy] data and find my English textbook because it is connect to the textbook on the online. So and when I go back to sleep I usually watching YouTube or some search internet or make something use the AI, so start to end every time I used to Wi and data, use the data, so every time I'm connect to internet. But without the, just, just one time after lunch I go for a walk in your park [?], and at the time I'm just detox, my detox time to data or some internet.\n\n[Tutor] So you give yourself a cell phone break.\n\n[Student] Yeah, I break things everything, every kind of their online device, and just to work and thinking them. It is only time to disconnect to the outside. [?]\n\n[Tutor] Yeah, we get to the point where we use it from the time we wake up till the time we go to sleep, so it is important to take those breaks. Good for you. Very good. Yes. Right, um, let's go on to number two, part two. And the first question reads: What do you think are the pros and cons of having Wi-Fi in an office building in your company? Yeah, what are some good and bad things about access to Wi-Fi at work?\n\n[Student] Okay, I see. I think the best advantage is the moving work. For example, if I work a report, if I make some report and go to the meeting room, it is not disconnected. So when I move to another place, it is possible to work connectedly. And sometimes we meet the people and we meet our boss or customer, it is not disconnect to data, so it is pros. But sometimes the cons, we depend on the something. Yeah, everything is connected. So when I was young, 10 or 20 years years [?]. And meantime, I have a time to thinking, just think myself and writing something and make a plan, use the paper and pen. But these days, there is no time to thinking or just drawing or writing in a paper, just use the IT device. So I think the cons is [?concept] to only use the AI or some internet, and we depend on the, we just depend on the AI and IT device. It is problem. But overall I think the pros is over rate than cons. [?]\n\n[Tutor] Well, that's what they say. I worked in an office back in the 90s before we had internet. So if we wanted to share information, we had to put it on a floppy disk and walk it over to the person's office.\n\n[Student] Wow, great.\n\n[Tutor] But you're right. Now you can have your material and your reports on the Internet cloud, and you can access it from anywhere. So that is convenient, and it is much easier to share information now. And I guess it makes collaboration easier. One of the cons that I've discussed with other students is the fact that the Wi-Fi is not just used in some companies for work activities. Many people choose to use the Wi-Fi at work to send text messages, emails, or to do some scrolling on the Internet. And sometimes it violates your privacy because the company can see everything you're doing, and the company can tell you if your productivity is suffering.\n\n[Student] You right, I also, after— [?]\n\n[Tutor] Yes, go on.\n\n[Student] Teacher, sorry.\n\n[Tutor] No, no, it's okay. I know you do auditing. So I imagine your productivity and your use of time is very important.\n\n[Student] Yeah. So that's why I own the unlimited data plan. Because if I work my personal work in my company, use the public Wi-Fi, my company knows about my work and what content. So usually I don't use the Wi-Fi, my personal thing, because it is so, it causes big problem. So when I, I usually take my laptop computer, my personal laptop computer, but it is connected to my unlimited data plan, my personal thing. It is so big risk to use the Wi-Fi.\n\n[Tutor] Yeah, because having access to all these websites and all this information is what we call a double-edged sword. You get to learn a lot of new things with the Internet, but the Internet can learn a lot of things about you too.\n\n[Student] Yeah, you're right.\n\n[Tutor] All right, you're doing a great job. Let's get you to read part two, question two.\n\n[Student] Okay. Do you think the non-stop availability of the Internet has made people to depend on it? Why or why not? I see. Before I said, yeah, many people to depend on the Wi-Fi and IT device because it is the, I think the Wi-Fi and internet is the part of our life and it is necessary things, so many people feel the comfortable, convenient for work, so it is difficult to disconnect to the IT device. So if I live alone in the island or if I live in another country without the data or IT device, we don't have the ability of something skill or something. Just everything is possible to IT device. So if I belong, we don't have a skill. [?] So we can make a building or we can make a house, we can catch the fish. [?] So it is so difficult because everything is to use the internet or AI or IT device. So I think we should have a skill, independent skill, independent thinking.\n\n[Tutor] I think that older people have the ability to bridge their skills between what they did before the Internet and what they do now with the Internet. My daughter sometimes gives me a hard time because instead of using a to-do list on my phone, I will actually use a pencil and a pad of paper. When I'm cooking, when my daughter cooks, she looks at a recipe on her phone. For me, I'm much more comfortable printing the recipe out as a hard copy or using a cookbook.\n\n[Student] Yeah, it's nice.\n\n[Tutor] And these are things that a lot of young, young people aren't aware of or think about. Another thing that I think is really sad is most young people, they learn to type, don't learn how to write letters or handwrite, cursive writing.\n\n[Student] Yeah, you're right.\n\n[Tutor] So I know that when I was teaching in English schools, the children could print or type. But nobody taught them how to have nice handwriting. And in English, that's a big thing. So when my daughter looks at my notes and she still sees that I handwrite things, she goes, \"Well, why don't you use your computer?\" I said, \"Well, a pencil and paper is faster.\"\n\n[Student] You're right. And I think if the AI glasses is the release in the world and every people wear the AI glasses, nobody learns something. Just, yeah, we depend on the AI glasses. And some days our body inserts some chip and that chip gives us some knowledge or something. So, I'm a little afraid [?proud] of that situation.\n\n[Tutor] Yeah. Yeah, they're talking about it. They're talking about AI being merged into the human body. That's going to be very interesting, if not downright scary.\n\n[Student] Okay, scary.\n\n[Tutor] Okay. So as I mentioned before, I know that you're a younger person than me. But are there any things that you still do from when you were a student that you've carried into your adult life? Like, do you take notes or do you type things? Do you record notes on your phone or do you write them down? Do you do anything like that still?\n\n[Student] I used to use my mobile phone, but it is more convenient. But sometimes I'm drawing the paper because it's possible more convenient and easy. So, but for example, when I start your class, I'm just drawing something, just some word or some, yeah, mind map. Yeah, it is more easy to drawing something. But usually I use my notebook, notepad in my mobile phone, in the train or in my office or the moving place. Yeah, I use them.\n\n[Tutor] Yes. [?]\n\n[Student] Yeah. Yeah. [?]\n\n[Tutor] And that's because that's something you're used to. I totally agree. I think that it's just going to be the way it is for people nowadays.\n\n[Student] And that note app [?road to app] is the Notion or something, and it is possible to connect the AI. So sometimes I'm writing them and AI writing them. We just discuss them place, that place. So it is so convenient for me.\n\n[Tutor] Yes, I would agree with you. All right, my friend. The last question talks about what do you do if you can't get Wi-Fi in the office, and we've already discussed that you use your own personal plan, you use data, and that sort of thing I think is pretty common. So let's just wrap up for today. So just a couple slips of the tongue. I heard you say library with a P. Let's try with a B. Library.\n\n[Student] Library.\n\n[Tutor] Okay. Library. Yes. All right. I heard you say office with a P. Let's try with an F. Office.\n\n[Student] Office.\n\n[Tutor] Very good.\n\n[Student] Office. Library.\n\n[Tutor] Office. You're doing great. Good. All right. You made a statement, \"My office is the ninth floor.\" You did fine, but instead of saying just \"is the ninth floor,\" we would say \"My office is on the ninth floor.\"\n\n[Student] On the ninth floor.\n\n[Tutor] On the ninth floor.\n\n[Student] Okay.\n\n[Tutor] Okay. And the last word, again, just a slip of the tongue. I had you read the question, \"Do you think that the nonstop availability of the Internet has made people too...\" and you pronounced the next word as \"depend.\" There was a third syllable: dependent.\n\n[Student] Depending.\n\n[Tutor] Yeah, dependent.\n\n[Student] Dependent.\n\n[Tutor] Okay. So just little things today, as usual. Now, Joey, I want to remind you, I'm going to be away for the next week. So keep practicing, and I'll look forward to talking to you when I return from my surgery, okay?\n\n[Student] Okay. Thank you so much, teacher.\n\n[Tutor] Thank you. Take care. Bye-bye.\n\n[Student] Bye-bye. Thanks.\n\n[AI 피드백]\n**0. 📌 Topic**\n\nTopic: Wi-Fi at Work — Convenience, Privacy, and Our Dependence on the Internet\n\n---\n\n**1. 📊 오늘의 대화 요약 (Summary)**\n\nDaily Topic English 교재로 'Wi-Fi 사용'을 다뤘습니다. 사무실·도서관 사진을 묘사한 뒤, Joey 회사의 Wi-Fi 환경(엘리베이터에서는 신호가 약함)과 무제한 데이터 요금제를 쓰는 이유(회사 Wi-Fi를 개인 용도로 쓰면 회사가 내용을 볼 수 있다는 위험)를 이야기했습니다. 점심 후 산책하며 갖는 '디지털 디톡스' 시간도 소개했어요.\n이어서 사무실 Wi-Fi의 장단점, 인터넷·AI에 너무 기대는 문제(AI 안경, 몸에 칩 심기)를 토론했고, 손글씨 메모와 휴대폰 메모(Notion) 습관을 비교했습니다. 튜터는 다음 주 수술로 한 주간 수업을 쉰다고 알렸습니다.\n\n---\n\n**2. 💬 유창성 업그레이드 (Fluency & Natural Flow)**\n\n**① 장점이 단점보다 크다고 말할 때**\n- ❌ 학습자 원문 (As Said): \"But overall I think the pros is over rate than cons.\"\n- ✅ 자연스러운 표현 (Natural): **Overall, I think the pros outweigh the cons.**\n- 💎 비즈니스 표현 (Professional): **On balance, the benefits clearly outweigh the drawbacks.**\n- 💡 코칭 포인트: \"Outweigh\" is the go-to word when one side is heavier than the other. Native speakers say \"the pros outweigh the cons\" almost as one fixed phrase.\n  → 'outweigh'는 '저울에서 한쪽이 더 무겁다'는 느낌의 단어예요. \"the pros outweigh the cons\"는 원어민이 거의 통째로 쓰는 덩어리예요. 그대로 입에 붙여 두세요.\n\n**② 위험하다고 강조할 때**\n- ❌ 학습자 원문 (As Said): \"It is so big risk to use the Wi-Fi.\"\n- ✅ 자연스러운 표현 (Natural): **Using the company Wi-Fi is way too risky.**\n- 💎 비즈니스 표현 (Professional): **Using the corporate network for personal matters poses a significant risk.**\n- 💡 코칭 포인트: Starting with the action (\"Using the company Wi-Fi…\") puts the main idea up front and sounds more direct. \"Way too risky\" is casual and strong. \"Poses a significant risk\" fits audit reports and meetings.\n  → \"It is ~ to …\"로 시작하지 말고 '하는 일'(Using the company Wi-Fi)을 맨 앞에 두세요. 핵심이 바로 들리고 말이 시원해져요. 일상 대화에서는 \"way too risky\", 감사 보고서나 회의에서는 \"poses a significant risk\"가 딱 맞습니다.\n\n**③ 이동하면서도 끊김 없이 일할 수 있다고 할 때**\n- ❌ 학습자 원문 (As Said): \"So when I move to another place, it is possible to work connectedly.\"\n- ✅ 자연스러운 표현 (Natural): **I can keep working wherever I go. I never lose my connection.**\n- 💎 비즈니스 표현 (Professional): **It allows us to work seamlessly across different locations.**\n- 💡 코칭 포인트: \"It is possible to…\" sounds stiff and indirect. \"I can keep working\" is shorter and more natural. \"Connectedly\" isn't a word people actually use, so \"seamlessly\" is the natural choice in business.\n  → \"It is possible to…\"는 딱딱하고 돌려 말하는 느낌이에요. \"I can keep working\"이 짧고 훨씬 자연스럽습니다. 'connectedly'는 원어민이 실제로 쓰지 않는 말이에요. 비즈니스 자리에서는 'seamlessly(끊김 없이)'를 쓰세요.\n\n**④ 건물 층수와 Wi-Fi 범위를 설명할 때**\n- ❌ 학습자 원문 (As Said): \"My office building is the ninth floor and have a basement. And that every area have Wi-Fi.\"\n- ✅ 자연스러운 표현 (Natural): **My office building has nine floors and a basement, and every area has Wi-Fi.**\n- 💎 비즈니스 표현 (Professional): **Our building has nine floors plus a basement, and Wi-Fi covers every area.**\n- 💡 코칭 포인트: To describe the size of a building, say \"It has nine floors.\" To say where your office is, say \"My office is **on** the ninth floor.\" Your tutor pointed this out too. Also, \"every area\" means each area one by one, so it goes with \"has.\"\n  → 건물이 몇 층짜리인지 말할 때는 \"has nine floors\"(9층짜리 건물)라고 해요. 내 사무실이 몇 층에 있는지 말할 때는 \"is **on** the ninth floor\"(9층에 있다)라고 하고, 이때 on은 꼭 넣어야 해요. 그리고 every area는 '구역 하나하나'를 가리키니까 have가 아니라 **has**와 짝이에요. every room has / every area has 를 한 덩어리로 기억하세요.\n\n---\n\n**3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)**\n\nCategory: articles (unnecessary \"the\")\n🎯 오늘의 패턴: 필요 없는 곳에 습관처럼 'the'를 붙이는 버릇\n\n| ❌ 원문 (As Said) | ✅ 교정 (Corrected) |\n|---|---|\n| \"we depend on the something.\" | We depend on **something**. |\n| \"we just depend on the AI and IT device.\" | We just depend on **AI and IT devices**. |\n| \"so many people feel the comfortable, convenient for work\" | So many people **feel comfortable**. It's convenient for work. |\n| \"And that note app is the Notion or something\" | That note app is **Notion** or something like that. |\n\n📌 핵심 규칙: **the는 \"그거 있잖아, 우리 둘 다 아는 바로 그것\"을 손가락으로 가리킬 때만 붙여요.** 그냥 AI, 그냥 something, 기분을 나타내는 말(comfortable), 앱·회사 이름(Notion) 앞에는 아무것도 붙이지 마세요. 그래야 원어민 귀에 깔끔하게 들립니다.\n→ \"depend on AI\", \"feel comfortable\", \"use Notion\"을 한 덩어리로 외워 두세요.\n\n🔁 따라 읽기:\n🗣️ \"These days, we just depend on AI and IT devices.\"\n🗣️ \"Many people feel comfortable working online.\"\n🗣️ \"I take notes on Notion, and it connects to AI.\"\n\n---\n\n**4. 📗 어휘 확장 (Vocabulary Vault)**\n\n1. **dead spot** /ˈded spɑːt/ (noun)\n   - 뜻: 전파가 안 잡히는 곳, 신호 사각지대\n   - 실전 예문: The elevator in our building is a dead spot, so calls always drop there.\n\n2. **double-edged sword** /ˌdʌbl ˈedʒd sɔːrd/ (noun)\n   - 뜻: 양날의 검 (좋은 점과 나쁜 점이 함께 있는 것)\n   - 실전 예문: AI in auditing is a double-edged sword. It saves time, but we still need to double-check everything.\n\n3. **outweigh** /ˌaʊtˈweɪ/ (verb)\n   - 뜻: ~보다 더 크다, ~을 능가하다\n   - 실전 예문: The benefits of this LNG contract outweigh the risks.\n\n4. **dependent** /dɪˈpendənt/ (adjective)\n   - 뜻: 의존하는, 기대는 (dependent on ~ 덩어리로 사용)\n   - 발음 팁: de-pen-**dent** 세 박자로 끝까지 말하세요. 수업 중 질문을 읽을 때 \"depend\"로 끝을 잘라 읽었어요.\n   - 실전 예문: Korea is heavily dependent on energy imports.\n\n5. **collaboration** /kəˌlæbəˈreɪʃn/ (noun)\n   - 뜻: 협업, 공동 작업\n   - 실전 예문: Cloud tools make collaboration with the audit team much easier.\n\n---\n\n**5. 📝 실전 복습 챌린지 (Practice)**\n\n**Q1. (쉬움)** 동료에게 \"요즘 우리는 AI에 너무 의존하는 것 같아\"라고 말해 보세요. (the를 넣지 않기!)\n→ 모범 답안: **I think we depend on AI too much these days.**\n\n**Q2. (중간)** 회의에서 원격근무 제도에 대해 \"전반적으로 장점이 단점보다 크다고 생각합니다\"라고 말해 보세요.\n→ 모범 답안: **Overall, I think the pros of remote work outweigh the cons.**\n\n**Q3. (어려움)** 감사 미팅에서 \"회사 네트워크를 개인 용도로 쓰는 것은 큰 위험이 될 수 있어서, 저는 개인 데이터 요금제를 씁니다. 인터넷은 양날의 검이니까요\"라고 말해 보세요.\n→ 모범 답안: **Using the company network for personal matters can pose a big risk, so I use my own data plan. The Internet is a double-edged sword.**\n\n---\n\n**6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)**\n\n✨ **Good Job**\n> \"And in the background, a woman reaching for something on a shelf.\"\n\n사진 묘사에서 **in the foreground / in the background**로 앞과 뒤를 나눠 설명한 점이 아주 좋았어요! 원어민이 사진을 설명하는 순서 그대로예요. 특히 \"reaching for something on a shelf\"는 동작을 생생하게 보여 주는 덩어리이고, '선반 위에'를 on a shelf로 정확하게 말했어요. (작은 팁: 중간에 is를 넣어 \"a woman **is** reaching for…\"라고 하면 완벽해요.)\n\n🚀 **내일의 한 문장** (튜터가 수술 후 돌아왔을 때)\n🗣️ **\"Welcome back, Karin! I hope your surgery went well. While you were away, I kept practicing, and I still took my little digital detox walk after lunch every day!\"**\n\n---\n\n**[성과 지표]**\n\n📈 **유창성 점수: 6 / 10**\n\n**근거:**\n- 👍 질문마다 끊기지 않고 길게 답했어요. 장점과 단점, 개인 경험(무제한 요금제, 점심 산책 디톡스), 미래 전망(AI 안경, 칩)까지 내용을 풍부하게 넓혔습니다. 말하려는 의지와 생각의 깊이가 아주 좋아요.\n- 🔧 \"It is possible to…\", \"it is so…\" 같은 틀에 자주 기대다 보니 문장이 길어지고 핵심이 흐려졌습니다. 불필요한 the, 그리고 \"every area have\", \"the pros is\"처럼 앞말과 뒷말의 짝(has/have, is/are)이 어긋나는 실수도 반복됐어요. \"it is connect to\", \"I'm connect to internet\"처럼 is/am 뒤에 connect를 그대로 붙이는 실수도 보였는데, '연결돼 있다'는 **is connected** 한 덩어리로 말하면 됩니다.\n- 🔊 library를 p 소리로, office를 p 소리로 발음한 부분과 dependent의 마지막 -dent를 빠뜨린 부분처럼 작은 발음 실수가 있었습니다. 튜터와 함께 바로 고쳐 따라 한 점은 아주 좋았어요.\n\n🎯 **다음 수업 원포인트 액션 플랜:**\n**\"It is possible to ~\" 대신 \"I can ~\"으로 말하기!**\n말을 시작하기 전에 머릿속으로 \"누가 뭘 할 수 있지?\"를 먼저 떠올리고, I can / We can으로 시작해 보세요.\n예: \"it is possible to work using Wi-Fi\" → **\"We can work anywhere with Wi-Fi.\"**\n문장이 짧아지고 자신감 있게 들립니다. 💪\n\n위 내용을 바탕으로:\n1. 먼저 오늘 수업에서 내가 틀렸거나 어색했던 표현을 하나 골라서, 관련된 상황을 영어로 질문해줘.\n2. 내가 영어로 대답하면, 자연스러운지 확인하고 더 나은 표현이 있으면 알려줘.\n3. 특히 \"반복 실수 패턴\"에서 지적된 부분을 집중적으로 연습시켜줘.\n4. 이런 식으로 오늘 배운 표현들을 하나씩 복습하자.\n5. 한국어 설명은 필요할 때만 간단히, 대화는 최대한 영어로 진행해줘.\n\n그럼 시작하자!";
+        function startReview(){navigator.clipboard.writeText(REVIEW_PROMPT).then(()=>{showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)}).catch(()=>{const t=document.createElement('textarea');t.value=REVIEW_PROMPT;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)})}
+        function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+        function switchTab(n){document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',n==='feedback'?i===0:i===1));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active')}
+    </script>
+</body>
+</html>
