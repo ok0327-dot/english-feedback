@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+    <title>전화영어 복습 - 2026년 12월 11일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans KR',sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.75;min-height:100vh}
+        .header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-bottom:1px solid rgba(255,255,255,.06);padding:48px 24px 40px;text-align:center}
+        .header-date{font-size:13px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .header h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:16px}
+        .header-meta{display:flex;justify-content:center;gap:24px;font-size:14px;color:#64748b}
+        .header-meta span{display:flex;align-items:center;gap:6px}
+        .cta-section{text-align:center;padding:40px 24px}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:16px;font-weight:600;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:50px;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.35)}
+        .cta-btn svg{width:20px;height:20px}
+        .cta-sub{margin-top:12px;font-size:13px;color:#64748b}
+        .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#38bdf8;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid rgba(56,189,248,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:1000}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .container{max-width:720px;margin:0 auto;padding:0 24px 80px}
+        .tabs{display:flex;gap:4px;background:#1a1a24;padding:4px;border-radius:12px;margin-bottom:32px}
+        .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:500;color:#64748b;background:0 0;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+        .tab.active{background:#262636;color:#f1f5f9}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .feedback h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .feedback h2:first-child{margin-top:0}
+        .feedback p{margin:8px 0;color:#cbd5e1}
+        .feedback .item{padding:6px 0 6px 16px;border-left:2px solid #334155;margin:6px 0;color:#cbd5e1}
+        .feedback .numbered{padding:8px 0 8px 16px;color:#cbd5e1}
+        .feedback .numbered strong{color:#38bdf8}
+        .feedback strong{color:#f1f5f9}
+        .feedback code{background:#1e293b;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#38bdf8}
+        .feedback table{width:100%;border-collapse:collapse;margin:12px 0}
+        .feedback th,.feedback td{padding:10px 14px;text-align:left;border-bottom:1px solid #262636}
+        .feedback th{color:#94a3b8;font-weight:500;font-size:13px}
+        .feedback td{color:#cbd5e1}
+        .arrow{color:#38bdf8;font-weight:700}
+        .transcript{background:#1a1a24;border-radius:12px;padding:28px;font-size:14px;line-height:2;color:#94a3b8;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Noto Sans KR',monospace}
+        .transcript .tutor{color:#38bdf8}
+        .transcript .student{color:#a78bfa}
+        @media(max-width:640px){.header{padding:32px 16px}.header h1{font-size:22px}.cta-btn{padding:14px 28px;font-size:15px}.container{padding:0 16px 60px}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-date">2026년 12월 11일</div>
+        <h1>📚 전화영어 복습</h1>
+        <div class="header-meta">
+            <span>⏱ 19분 51초</span>
+            <span>🎙 전화영어_025180304_20261211080009.m4a</span>
+        </div>
+    </div>
+    <div class="cta-section">
+        <button class="cta-btn" onclick="startReview()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Gemini에서 복습 대화 시작하기
+        </button>
+        <div class="cta-sub">클릭하면 프롬프트가 복사되고 Gemini가 열립니다</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">📋 AI 피드백</button>
+            <button class="tab" onclick="switchTab('transcript')">🎙 수업 전사</button>
+        </div>
+        <div id="tab-feedback" class="tab-content active">
+            <div class="feedback"><p><strong>0. 📌 Topic</strong></p>
+<br>
+<p>Topic: Introducing Your Family & Sharing a Vivid Dream</p>
+<br>
+<br>
+<p><strong>1. 📊 오늘의 대화 요약 (Summary)</strong></p>
+<br>
+<p>대체 튜터 Amy(미국 플로리다)와 처음 만나 시차 이야기를 나눈 뒤, Joey가 평일은 판교, 주말은 부산 집에서 지내는 4~5년째 생활을 소개했습니다.</p>
+<p>'Introducing Your Family' 교재로 스코틀랜드식 결혼식 사진(kilt)을 묘사했습니다. 이어서 10살 자녀(초등학교 4학년), 누나/여동생 네 명과 조카들, 오래전 돌아가신 부모님, 아내 쪽 가족, 명절 친척 모임에 대해 이야기했어요.</p>
+<p>중간에는 어젯밤 꾼 '젊은 부모님과 카페에 가기로 한 꿈'과 장자의 나비 꿈(호접몽) 이야기를 영어로 풀어내며 꽤 깊은 생각까지 나눴습니다.</p>
+<br>
+<br>
+<p><strong>2. 💬 유창성 업그레이드 (Fluency & Natural Flow)</strong></p>
+<br>
+<p><strong>①</strong></p>
+<div class="item">❌ <strong>As Said:</strong> "That area is gathered many companies like the IT company or some bio company gathered so many companies."</div>
+<div class="item">✅ <strong>Natural:</strong> "A lot of companies are based there, like IT and bio companies."</div>
+<div class="item">💎 <strong>Professional:</strong> "Pangyo is a major hub for tech and biotech companies."</div>
+<div class="item">💡 <strong>코칭 포인트:</strong></div>
+<p>"Gather" is for people coming together, like at a meeting. For companies, natives say "are based there" or "it's a hub for." One clean sentence sounds much more confident than repeating "gathered."</p>
+<p><span class="arrow">→</span> "gather"는 사람들이 한자리에 모일 때 쓰는 말이에요. 회사가 몰려 있는 곳은 "A lot of companies are based there"나 "It's a hub for ~" 덩어리로 말해요. "gathered"를 두 번 반복하기보다 깔끔하게 한 문장으로 말하면 훨씬 자신 있게 들립니다.</p>
+<br>
+<p><strong>②</strong></p>
+<div class="item">❌ <strong>As Said:</strong> "But I think that schedule is a part of my life. So nowadays, it's okay. I'm good."</div>
+<div class="item">✅ <strong>Natural:</strong> "It's just part of my life now. I'm used to it."</div>
+<div class="item">💎 <strong>Professional:</strong> "It's become part of my routine, so I've fully adjusted to it."</div>
+<div class="item">💡 <strong>코칭 포인트:</strong></div>
+<p>"I'm used to it" is the perfect chunk for "it was hard before, but now it feels normal." It says in four words what "nowadays, it's okay, I'm good" tries to say.</p>
+<p><span class="arrow">→</span> "I'm used to it"은 '처음엔 힘들었는데 이젠 익숙해졌다'는 뜻을 네 단어로 전하는 덩어리 표현이에요. "nowadays, it's okay, I'm good"으로 하려던 말이 이 한마디에 다 들어 있어요.</p>
+<br>
+<p><strong>③</strong></p>
+<div class="item">❌ <strong>As Said:</strong> "And it seemed like really, really real. Yeah, so I think in the real past event and dream, it's impossible to distinguish."</div>
+<div class="item">✅ <strong>Natural:</strong> "It felt so real that I couldn't tell if it was a dream or a real memory."</div>
+<div class="item">💎 <strong>Professional:</strong> "It was so vivid that I couldn't distinguish the dream from reality."</div>
+<div class="item">💡 <strong>코칭 포인트:</strong></div>
+<p>"So ~ that ~" links the feeling and the result in one smooth line. Also, "can't tell A from B" is the everyday way to say "I can't distinguish."</p>
+<p><span class="arrow">→</span> "so + 느낌 + that + 결과" 덩어리를 쓰면 '너무 ~해서 ~했다'를 한 번에 매끄럽게 이을 수 있어요. 일상에서 '구별이 안 된다'는 "I can't tell (the difference)"라고 훨씬 많이 말합니다.</p>
+<br>
+<p><strong>④</strong></p>
+<div class="item">❌ <strong>As Said:</strong> "Long time ago, the Chinese philosophy, long time ago, Chinese philosophy lived in China. He was a dream and in the dream he became a butterfly. He freely fly in the sky and live the freestyle. He feel happy. And then he wake up."</div>
+<div class="item">✅ <strong>Natural:</strong> "A long time ago, there was a Chinese philosopher. One night, he dreamed he was a butterfly. He flew freely in the sky and felt so happy. And then he woke up."</div>
+<div class="item">💎 <strong>Professional:</strong> "There's a famous story about Zhuangzi, a Chinese philosopher who dreamed he was a butterfly. When he woke up, he couldn't tell whether he was a man who had dreamed of being a butterfly, or a butterfly dreaming of being a man."</div>
+<div class="item">💡 <strong>코칭 포인트:</strong></div>
+<p>"Philosophy" is the subject; "philosopher" is the person. "He was a dream" sounds like he *was* the dream itself — say "he dreamed (that) ~" or "he had a dream." Once a story starts with "a long time ago," keep every action in the "back then" shape: flew, felt, woke up.</p>
+<p><span class="arrow">→</span> philosophy는 '철학'이라는 학문이고, 사람인 '철학자'는 philosopher예요. "He was a dream"은 '그 사람이 꿈 자체였다'처럼 들려요. '꿈을 꿨다'는 "he dreamed (that) ~"나 "he had a dream" 덩어리로 말해요. "A long time ago"로 이야기를 시작했다면 flew, felt, woke up처럼 끝까지 '그때' 모양으로 쭉 이어가세요. fly, feel, wake up이 섞이면 원어민 귀에는 옛날이야기가 갑자기 지금 일어나는 일처럼 들려요. 내 꿈 이야기를 할 때도 마찬가지예요: "I wake up" <span class="arrow">→</span> "I woke up".</p>
+<br>
+<br>
+<p><strong>3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)</strong></p>
+<br>
+<p>Category: singular vs. plural nouns (plural -s)</p>
+<br>
+<p>🎯 <strong>오늘의 패턴:</strong> 여러 개·여러 명을 말할 때 단어 끝의 <strong>s</strong>가 자꾸 빠져요</p>
+<br>
+<p>Joey는 머릿속으로 '여러 명', '여러 번'을 생각하는데, 입으로는 한 개짜리 모양이 나옵니다. 한국어는 "옷 입었다", "형제 셋"처럼 '들'을 안 붙여도 자연스럽지만, 영어는 s가 없으면 '딱 한 벌', '딱 한 명'으로 들려요.</p>
+<br>
+<table>
+<tr><th>❌ Joey의 원문</th><th>✅ 교정</th></tr>
+<tr><td>"they're wearing formal suit or dress, well dressed."</td><td>"they're wearing formal suit<strong>s</strong> or dress<strong>es</strong>."</td></tr>
+<tr><td>"So she have three brother and sister."</td><td>"So there are three brother<strong>s</strong> and sister<strong>s</strong> in her family."</td></tr>
+<tr><td>"Usually we met two or three times in the big holiday, the main holiday like the Thanksgiving Day in Korea…"</td><td>"We usually meet two or three times a year, on the big holiday<strong>s</strong>, like Chuseok."</td></tr>
+<tr><td>"Cousin children is the 8th or 7th."</td><td>"I have about seven or eight niece<strong>s</strong> and nephew<strong>s</strong>."</td></tr>
+</table>
+<br>
+<p>💬 마지막 문장 보충: 누나/여동생의 아이들은 cousin(사촌)이 아니라 <strong>조카</strong>예요. 여자 조카는 niece, 남자 조카는 nephew이고, 둘을 합쳐 "nieces and nephews"라고 한 덩어리로 말해요. 그리고 8th, 7th는 '여덟 번째, 일곱 번째'라는 뜻이라 개수를 말할 때는 "seven or eight"라고 해요.</p>
+<br>
+<p>📌 <strong>핵심 규칙:</strong> two, three 같은 숫자나 'a lot of / many'가 앞에 오면 끝에 <strong>s</strong>를 붙여 "-s / -es" 소리를 꼭 내세요. 숫자가 없어도 머릿속에 '여러 명·여러 개'가 그려지면 마찬가지예요. (dress <span class="arrow">→</span> dress<strong>es</strong>, suit <span class="arrow">→</span> suit<strong>s</strong>, niece <span class="arrow">→</span> niece<strong>s</strong>)</p>
+<br>
+<p>🔁 <strong>따라 읽기</strong></p>
+<div class="item">🗣️ "They're wearing formal suits or dresses."</div>
+<div class="item">🗣️ "There are three brothers and sisters in her family."</div>
+<div class="item">🗣️ "We usually meet on the big holidays, like Chuseok."</div>
+<div class="item">🗣️ "I have about seven or eight nieces and nephews."</div>
+<br>
+<br>
+<p><strong>4. 📗 어휘 확장 (Vocabulary Vault)</strong></p>
+<br>
+<p><strong>1. time zone</strong> /ˈtaɪm zoʊn/ (n.)</p>
+<div class="item">뜻: 시간대 (시차가 나는 지역 구분)</div>
+<div class="item">실전 예문: "Our supplier in Houston is in a different time zone, so let's schedule the call for 8 a.m. Korea time."</div>
+<br>
+<p><strong>2. hub</strong> /hʌb/ (n.)</p>
+<div class="item">뜻: 중심지, 거점</div>
+<div class="item">실전 예문: "Singapore is a major trading hub for LNG in Asia."</div>
+<br>
+<p><strong>3. vivid</strong> /ˈvɪvɪd/ (adj.)</p>
+<div class="item">뜻: 생생한, 선명한</div>
+<div class="item">실전 예문: "I still have a vivid memory of my first audit."</div>
+<br>
+<p><strong>4. distinguish</strong> /dɪˈstɪŋɡwɪʃ/ (v.)</p>
+<div class="item">뜻: 구별하다</div>
+<div class="item">실전 예문: "We need to distinguish one-time costs from recurring costs."</div>
+<br>
+<p><strong>5. recurring</strong> /rɪˈkɜːrɪŋ/ (adj.)</p>
+<div class="item">뜻: 반복되는, 되풀이되는</div>
+<div class="item">실전 예문: "This is a recurring issue in our import contracts."</div>
+<br>
+<p><strong>6. philosopher</strong> /fəˈlɑːsəfər/ (n.)</p>
+<div class="item">뜻: 철학자 (philosophy = 철학)</div>
+<div class="item">실전 예문: "Zhuangzi was a Chinese philosopher who once dreamed he was a butterfly."</div>
+<br>
+<p><strong>7. niece / nephew</strong> /niːs/ · /ˈnefjuː/ (n.)</p>
+<div class="item">뜻: 여자 조카 / 남자 조카</div>
+<div class="item">실전 예문: "My nieces and nephews always visit during Chuseok, so the house gets really loud."</div>
+<br>
+<br>
+<p><strong>5. 📝 실전 복습 챌린지 (Practice)</strong></p>
+<br>
+<p><strong>Q1. (쉬움)</strong> 동료에게 우리 팀 소개: "우리 팀에는 감사인이 다섯 명 있어요."</p>
+<p><span class="arrow">→</span> ✅ <strong>"There are five auditors on our team."</strong></p>
+<br>
+<p><strong>Q2. (보통)</strong> 튜터에게 꿈 이야기: "어젯밤 꿈이 너무 생생해서, 깨고 나서도 진짜 같았어요."</p>
+<p><span class="arrow">→</span> ✅ <strong>"Last night's dream was so vivid that it still felt real after I woke up."</strong></p>
+<br>
+<p><strong>Q3. (어려움)</strong> 튜터에게 내 생활 설명: "평일엔 판교에 있고, 주말엔 부산에 있는 가족에게 가는 생활을 5년쯤 했어요. 이젠 익숙해요."</p>
+<p><span class="arrow">→</span> ✅ <strong>"I've been staying in Pangyo on weekdays and going home to my family in Busan on weekends for about five years. I'm used to it now."</strong></p>
+<br>
+<br>
+<p><strong>6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)</strong></p>
+<br>
+<p>✨ <strong>Good Job</strong></p>
+<p>> "So usually Monday to Friday I stay in Pangyo. But Friday to Sunday I go back to my home to Busan and meet my family."</p>
+<br>
+<p>'평일 vs 주말'을 <strong>Monday to Friday / Friday to Sunday</strong>로 나란히 대비시켜서, 처음 만난 튜터도 Joey의 생활 패턴을 한 번에 그릴 수 있었어요. 매주 반복되는 일상을 stay, go, meet처럼 '평소에 늘 하는 일' 모양으로 일관되게 말한 것도 좋았습니다. 튜터가 바로 "How long have you been doing that?"이라고 되물을 만큼 대화를 끌어낸 문장이에요. 👏</p>
+<br>
+<p>🚀 <strong>내일의 한 문장</strong></p>
+<p>🗣️ "I have four sisters, and they all have kids, so I have about seven or eight nieces and nephews. We all get together on big holidays like Chuseok!"</p>
+<br>
+<br>
+<p><strong>[성과 지표]</strong></p>
+<br>
+<p><strong>🎯 유창성 점수: 6.5 / 10</strong></p>
+<br>
+<p><strong>근거</strong></p>
+<div class="item">👍 처음 만난 튜터와도 멈추지 않고 대화를 이어갔어요. 특히 꿈 이야기나 장자의 호접몽처럼 추상적인 주제를 스스로 꺼내 끝까지 설명한 도전정신이 돋보였습니다. 튜터도 "your fluency is good"이라고 칭찬했어요.</div>
+<div class="item">👍 "Can I tell more?", "So can I describe this picture or just introduce my family?"처럼 대화의 흐름을 직접 이끌었습니다.</div>
+<div class="item">🔧 문장이 길어지면 말하려는 내용이 엉키는 경향이 있어요. ("every past thing is similar the spot of the drawing" 등)</div>
+<div class="item">🔧 여러 명·여러 개를 뜻하는 s가 자주 빠져서 정보가 정확히 전달되지 않을 때가 있었어요.</div>
+<div class="item">🔧 지난 일을 말할 때 "I wake up", "he feel", "he wake up"처럼 지금 모양이 섞여요. 이미 끝난 일은 woke up, felt처럼 '그때' 모양으로 말해 보세요.</div>
+<div class="item">🔧 10살 아이를 "I have a baby"라고 하면 갓난아기로 들려요. "I have one kid. She's ten."처럼 말하면 자연스러워요.</div>
+<br>
+<p><strong>📍 다음 수업 원포인트 액션 플랜</strong></p>
+<p>👉 <strong>"숫자 뒤엔 s!"</strong> 다음 수업에서는 two, three, four 같은 숫자를 말할 때마다 뒤에 오는 단어 끝의 s 소리를 의식해서 또박또박 내 보세요. 예: "four sister<strong>s</strong>", "two or three time<strong>s</strong>", "seven or eight niece<strong>s</strong> and nephew<strong>s</strong>". 이것 하나만 잡아도 Joey의 영어가 훨씬 정확하게 들립니다! 💪</p></div>
+        </div>
+        <div id="tab-transcript" class="tab-content">
+            <div class="transcript"><span class="tutor">[Tutor]</span> Hello Joey [?Amy], good morning. [?]
+
+<span class="student">[Student]</span> Hello.
+
+<span class="tutor">[Tutor]</span> Hi, good morning. This is Amy with Care English.
+
+<span class="student">[Student]</span> Okay, I see. Nice to meet you, Amy.
+
+<span class="tutor">[Tutor]</span> Nice to meet you. So I will be your fill-in teacher for the day. So it&#x27;s nice to meet you.
+
+<span class="student">[Student]</span> Okay, I see. Okay.
+
+<span class="tutor">[Tutor]</span> Well, so I&#x27;m calling from USA. I live in Florida.
+
+<span class="student">[Student]</span> Oh. Maybe it&#x27;s the night... Afternoon... It is the night, right? What time is it now?
+
+<span class="tutor">[Tutor]</span> Yes, it&#x27;s evening. It&#x27;s 6pm for me.
+
+<span class="student">[Student]</span> What time is it now? [?]
+
+<span class="tutor">[Tutor]</span> It&#x27;s 6pm, but it&#x27;s still Thursday.
+
+<span class="student">[Student]</span> I see. I understand. Thursday.
+
+<span class="tutor">[Tutor]</span> You guys are 13 and 14 hours ahead of me.
+
+<span class="student">[Student]</span> Yes, you&#x27;re right. In Korea, the daytime and in the morning and 8 p.m., 8 a.m.
+
+<span class="tutor">[Tutor]</span> Yeah.
+
+<span class="student">[Student]</span> It&#x27;s a different time.
+
+<span class="tutor">[Tutor]</span> Uh-huh. You know what is crazy? One of my students was in New York City the other day, and he and I are on the same time zone. We&#x27;re both on Eastern time zone. My mom lives 30 minutes away and me and my mom are on two different time zones. Like I live right at the line.
+
+<span class="student">[Student]</span> I see.
+
+<span class="tutor">[Tutor]</span> I am in the [?your] countryside. [?]
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Oh, yeah. You would be bored in this countryside.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> Well, it looks like... are you in Seoul, Korea, or where do you live?
+
+<span class="student">[Student]</span> I live in Korea and the city name is Gyeonggi Pangyo. That is the gather so many companies.
+
+<span class="tutor">[Tutor]</span> Gyeonggi Pangyo. I&#x27;ve heard of that. I have to Google it, though. I don&#x27;t remember. I always Google my student city, but then I end up being confused and I have to re-Google. I think I have seen this one, but I don&#x27;t remember. I&#x27;m Googling it again. Okay. Let me see. Oh, no, I don&#x27;t remember this. I don&#x27;t think. Yes. Is this like a new city? Kind of like a new city?
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> I remember it&#x27;s been a long time but yes, one of my students was there, I think.
+
+<span class="student">[Student]</span> That area is gathered many companies like the IT company or some bio company gathered so many companies.
+
+<span class="tutor">[Tutor]</span> Big tech companies.
+
+<span class="student">[Student]</span> Yeah, big tech companies. But my real home is Busan.
+
+<span class="tutor">[Tutor]</span> Busan! South Korea!
+
+<span class="student">[Student]</span> Yeah, so it&#x27;s far away, almost 400 km. So usually Monday to Friday I stay in Pangyo. But Friday to Sunday I go back to my home to Busan and meet my family.
+
+<span class="tutor">[Tutor]</span> How long have you been doing that, traveling like that? How many years?
+
+<span class="student">[Student]</span> Maybe four years, five years.
+
+<span class="tutor">[Tutor]</span> Wow. That&#x27;s [?Because it&#x27;s] a long time. That&#x27;s got to be hard. [?]
+
+<span class="student">[Student]</span> But I think that schedule is a part of my life. So nowadays, it&#x27;s okay. I&#x27;m good.
+
+<span class="tutor">[Tutor]</span> Right. You&#x27;re used to it. That&#x27;s your life.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> Yeah. Well, and then speaking of family and all of that, I don&#x27;t know if you saw today&#x27;s topic. It&#x27;s on introducing your family.
+
+<span class="student">[Student]</span> Oh, yes. It is a lot of the stuff. First time. [?]
+
+<span class="tutor">[Tutor]</span> I love it.
+
+<span class="student">[Student]</span> Yes.
+
+<span class="tutor">[Tutor]</span> So before we do the picture talk and all of that, if you want, you can just tell me a little bit about yourself and your family.
+
+<span class="student">[Student]</span> Okay. So can I describe this picture or just introduce my family?
+
+<span class="tutor">[Tutor]</span> Well, let&#x27;s see. I guess go ahead and describe the picture because then in the questions, yeah, and then in the questions we&#x27;ll do all the family talk.
+
+<span class="student">[Student]</span> Okay. I can see a picture and this picture describes their wedding day. In foreground in the center a couple take a picture and they are wearing dress and tuxedo. And especially the guys, the groom and bride, the groom wear the half shirt, half pants. So I guess that is Scottish, Scotland wedding day. And in the background there are a lot of people and they&#x27;re wearing formal suit or dress, well dressed. So and everyone&#x27;s smiling, so it is the moment of their wedding day.
+
+<span class="tutor">[Tutor]</span> Yes, very good, good description. I think it&#x27;s called a kilt, what he&#x27;s wearing. I think K-I-L-T. K-I-L-T. Kilt.
+
+<span class="student">[Student]</span> Oh, I see. Yeah, that is interesting. Kilt.
+
+<span class="tutor">[Tutor]</span> Yes.
+
+<span class="student">[Student]</span> Yes. It&#x27;s cool.
+
+<span class="tutor">[Tutor]</span> So, um, are you, are you married?
+
+<span class="student">[Student]</span> Oh, yes, of course. I&#x27;m married and I have a baby.
+
+<span class="tutor">[Tutor]</span> Uh-huh. You have a baby?
+
+<span class="student">[Student]</span> Yeah, I have a children&#x27;s child. [?]
+
+<span class="tutor">[Tutor]</span> Just one? Just one child?
+
+<span class="student">[Student]</span> Yeah, just one child. You&#x27;re right.
+
+<span class="tutor">[Tutor]</span> How old?
+
+<span class="student">[Student]</span> She&#x27;s 10 years old nowadays. She&#x27;s in 4th grade elementary school. I&#x27;m always proud of my son. [?]
+
+<span class="tutor">[Tutor]</span> I have two sons. 29 years old and married, and 24 years old. And so I can say it flew by, their childhood. It was like, it went by so fast. Like, you know, growing up as a child, it seems like time goes by so slow. And then as you become an adult, time starts going by faster. And then it&#x27;s like once you have a child, it starts going by even faster.
+
+<span class="student">[Student]</span> Yeah, even faster.
+
+<span class="tutor">[Tutor]</span> So, enjoy those moments with your son now. I know you do.
+
+<span class="student">[Student]</span> Time is flying. And last night, I had some dream. Yeah, I have. And that dream is so vivid.
+
+<span class="tutor">[Tutor]</span> What was it? What was the dream?
+
+<span class="student">[Student]</span> And that dream is through my young parents, my young father and my young mother. And when I was a child, at that time, we had a plan to go to a cafe. And then, we can go there, but I wake up in the dream, from the dream. And it seemed like really, really real. Yeah, so I think in the real past event and dream, it&#x27;s impossible to distinguish. So I wake up and I think if there&#x27;s some important event, bad or not bad or a good event, in the past, it is a similar dream. So we lived just more right and not... [?]
+
+<span class="tutor">[Tutor]</span> Yeah. What do you think the dream means? You know, they say dreams are like a symbolism for everything in your life. So can you, you know, do you feel like it has a different meaning or some kind of deeper meaning to you?
+
+<span class="student">[Student]</span> At that dream, I think that is not important meaning. Just I think about my life. Yeah, because usually we think about deep and every event is the thinking and everyone wanted to good, not bad, but past event is similar dream, so it can be between dream and real life. So every past thing is similar the spot of the drawing. [?] So my message is, it&#x27;s more simple. Every real life also passed, will be passed. And that event is just a remark, just one point like the dream. So not serious, just live the simple, right? Oh my gosh. So I wake up and I think, oh my god, it&#x27;s real. Last day. [?]
+
+<span class="tutor">[Tutor]</span> Yes. Amazing. I love that. Okay. Uh, I bet it&#x27;s kind of like déjà vu, you know, they say like you lived a moment before, like it happened before, you know, this moment. Yeah. Um, and now with all of the technology, they&#x27;re saying that life that we live in is not... it&#x27;s what our brain tells us to see, it&#x27;s not the real world. Crazy thoughts. [?] The quantum world. I&#x27;ve been trying to understand that. I can&#x27;t get it, but it&#x27;s very, very interesting.
+
+<span class="student">[Student]</span> Can I tell more?
+
+<span class="tutor">[Tutor]</span> Yes, please. Please, I&#x27;m so sorry.
+
+<span class="student">[Student]</span> Long time ago, the Chinese philosophy, long time ago, Chinese philosophy lived in China. He was a dream and in the dream he became a butterfly. He freely fly in the sky and live the freestyle. He feel happy. And then he wake up. He return to the philosophy and he think, who is the dream? The butterfly dream or the philosophy dream?
+
+<span class="tutor">[Tutor]</span> Uh-huh.
+
+<span class="student">[Student]</span> So, don&#x27;t be silly. [?] Who I am? I&#x27;m butterfly or I&#x27;m philosophy. So, it is similar. Last year, it is similar experience for me. [?] So, I&#x27;m just saying you.
+
+<span class="tutor">[Tutor]</span> Very interesting.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> I used to have a recurring dream, and it was always the same. It would be, I would wake up in the middle of the night in a panic thinking I was late for my classes. I would run to my computer. It would be like 2 a.m. or something. I would run to my computer to get to my class on time.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> And sit down. And my heart just racing, just beating. It&#x27;s like worse in the dream than if it happened in real life.
+
+<span class="student">[Student]</span> Yeah, I think you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> Well, let&#x27;s read that third question.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Or second question, I&#x27;m sorry.
+
+<span class="student">[Student]</span> Second question, yes. When was the last time you took a family photo? What was the occasion? Usually Friday is the Friday I will meet my family. So usually Saturday and Sunday we go to the small picnic or go for a walk or go to the find new restaurant or new cafe. Last year I visited the beach because my city, Busan, has a sea beach. So maybe last picture is through, I took the picture in near beach with my family and I remembered that. And it was like the same, like the same as the previous year.
+
+<span class="tutor">[Tutor]</span> Yeah. Are you already... [?] They say that there&#x27;s like multiple realities and they blend together and merge and unmerge and create new pathways. And I&#x27;m like, how can you know that?
+
+<span class="student">[Student]</span> Oh. So, your question means how contact with my family or how contact my extended family? Contact with extended my family, right?
+
+<span class="tutor">[Tutor]</span> Right. So, you... Is it just on the weekends that you can see them? Like your cousins and aunts and uncles?
+
+<span class="student">[Student]</span> Hmm. Yes. Usually we met two or three times in the big holiday, the main holiday like the Thanksgiving Day in Korea or Chinese Lunar New Year day. That is so important day, so usually we gather. Yeah, and usually our mothers and my sister and go meet my mother, so that is important day in my family, extended family. But I don&#x27;t tell her or my extended family the plain country, [?] just, yeah, on time, just that main, main holiday is the opportunity to meet her or him.
+
+<span class="tutor">[Tutor]</span> Yes. Do you have a big extended family?
+
+<span class="student">[Student]</span> No. I think I have a sister and my sister also made a family. I have four sisters and me.
+
+<span class="tutor">[Tutor]</span> Four sisters?
+
+<span class="student">[Student]</span> Yes.
+
+<span class="tutor">[Tutor]</span> If we&#x27;re gathering in the... That goes to our discussion question. Can you introduce your family? How many family members do you have? So I want to know, yes, about your sisters.
+
+<span class="student">[Student]</span> Yes.
+
+<span class="tutor">[Tutor]</span> The whole family.
+
+<span class="student">[Student]</span> The whole family, right?
+
+<span class="tutor">[Tutor]</span> Yes.
+
+<span class="student">[Student]</span> Okay. It is a long time. It takes a long time because my family members are around. [?] So, and my mother, in the middle, in the center, my mother and my father, long time ago, dead. And I have four sisters, and every sister got married, and she have children. So, usually they have one or two children. So, my, how can I say, teacher? Aunt, child? Aunt, children?
+
+<span class="tutor">[Tutor]</span> Cousin. [?]
+
+<span class="student">[Student]</span> Cousin children. Cousin children is the 8th or 7th. Maybe 7th.
+
+<span class="tutor">[Tutor]</span> So your cousin&#x27;s children, that would be your second cousin. If it&#x27;s your cousin&#x27;s child, your second cousin. Yeah, this is a lot. Very cool. So, and what about your wife? Does she have a big family on that side of the family?
+
+<span class="student">[Student]</span> My wife is, they only have one sister.
+
+<span class="tutor">[Tutor]</span> Just one sister?
+
+<span class="student">[Student]</span> Ah, yeah. And middle, she also have a brother. So she have three brother and sister.
+
+<span class="tutor">[Tutor]</span> Yeah. So you do have a pretty big family. For Korea standards, I think that&#x27;s big.
+
+<span class="student">[Student]</span> Yeah, that is so big. Yeah, many people.
+
+<span class="tutor">[Tutor]</span> I know with my mother, on her side of the family, including my mom, there&#x27;s nine, was nine, some of them have passed away now, but nine with six girls and three boys. And then she has a half-sister, which makes 10. And then on my dad&#x27;s side, it&#x27;s like two uncles and three aunts. And then all the cousins I have, like first, second, third, fourth, I don&#x27;t even know.
+
+<span class="student">[Student]</span> Wow, that&#x27;s a big family. Wow.
+
+<span class="tutor">[Tutor]</span> Yes, it&#x27;s like I don&#x27;t even... I have hundreds of cousins, you know. Well, well, listen, Joey, it was lovely to meet you. Wow, your fluency is good. I see your basic understanding and being able to hold a fluent conversation. Excellent. Have a great day.
+
+<span class="student">[Student]</span> You too. Bye bye, teacher.
+
+<span class="tutor">[Tutor]</span> Thank you. Bye bye.
+
+<span class="student">[Student]</span> Thank you. [?]</div>
+        </div>
+    </div>
+    <div class="toast" id="toast">✅ 프롬프트가 복사되었습니다!</div>
+    <script>
+        const REVIEW_PROMPT="너는 나의 영어 회화 복습 파트너야. 오늘 내 전화영어 수업 내용을 기반으로 대화하면서 복습을 도와줘.\n\n[오늘 수업 전사 내용]\n[Tutor] Hello Joey [?Amy], good morning. [?]\n\n[Student] Hello.\n\n[Tutor] Hi, good morning. This is Amy with Care English.\n\n[Student] Okay, I see. Nice to meet you, Amy.\n\n[Tutor] Nice to meet you. So I will be your fill-in teacher for the day. So it's nice to meet you.\n\n[Student] Okay, I see. Okay.\n\n[Tutor] Well, so I'm calling from USA. I live in Florida.\n\n[Student] Oh. Maybe it's the night... Afternoon... It is the night, right? What time is it now?\n\n[Tutor] Yes, it's evening. It's 6pm for me.\n\n[Student] What time is it now? [?]\n\n[Tutor] It's 6pm, but it's still Thursday.\n\n[Student] I see. I understand. Thursday.\n\n[Tutor] You guys are 13 and 14 hours ahead of me.\n\n[Student] Yes, you're right. In Korea, the daytime and in the morning and 8 p.m., 8 a.m.\n\n[Tutor] Yeah.\n\n[Student] It's a different time.\n\n[Tutor] Uh-huh. You know what is crazy? One of my students was in New York City the other day, and he and I are on the same time zone. We're both on Eastern time zone. My mom lives 30 minutes away and me and my mom are on two different time zones. Like I live right at the line.\n\n[Student] I see.\n\n[Tutor] I am in the [?your] countryside. [?]\n\n[Student] Okay.\n\n[Tutor] Oh, yeah. You would be bored in this countryside.\n\n[Student] Yeah.\n\n[Tutor] Well, it looks like... are you in Seoul, Korea, or where do you live?\n\n[Student] I live in Korea and the city name is Gyeonggi Pangyo. That is the gather so many companies.\n\n[Tutor] Gyeonggi Pangyo. I've heard of that. I have to Google it, though. I don't remember. I always Google my student city, but then I end up being confused and I have to re-Google. I think I have seen this one, but I don't remember. I'm Googling it again. Okay. Let me see. Oh, no, I don't remember this. I don't think. Yes. Is this like a new city? Kind of like a new city?\n\n[Student] Yeah, you're right.\n\n[Tutor] I remember it's been a long time but yes, one of my students was there, I think.\n\n[Student] That area is gathered many companies like the IT company or some bio company gathered so many companies.\n\n[Tutor] Big tech companies.\n\n[Student] Yeah, big tech companies. But my real home is Busan.\n\n[Tutor] Busan! South Korea!\n\n[Student] Yeah, so it's far away, almost 400 km. So usually Monday to Friday I stay in Pangyo. But Friday to Sunday I go back to my home to Busan and meet my family.\n\n[Tutor] How long have you been doing that, traveling like that? How many years?\n\n[Student] Maybe four years, five years.\n\n[Tutor] Wow. That's [?Because it's] a long time. That's got to be hard. [?]\n\n[Student] But I think that schedule is a part of my life. So nowadays, it's okay. I'm good.\n\n[Tutor] Right. You're used to it. That's your life.\n\n[Student] Yeah.\n\n[Tutor] Yeah. Well, and then speaking of family and all of that, I don't know if you saw today's topic. It's on introducing your family.\n\n[Student] Oh, yes. It is a lot of the stuff. First time. [?]\n\n[Tutor] I love it.\n\n[Student] Yes.\n\n[Tutor] So before we do the picture talk and all of that, if you want, you can just tell me a little bit about yourself and your family.\n\n[Student] Okay. So can I describe this picture or just introduce my family?\n\n[Tutor] Well, let's see. I guess go ahead and describe the picture because then in the questions, yeah, and then in the questions we'll do all the family talk.\n\n[Student] Okay. I can see a picture and this picture describes their wedding day. In foreground in the center a couple take a picture and they are wearing dress and tuxedo. And especially the guys, the groom and bride, the groom wear the half shirt, half pants. So I guess that is Scottish, Scotland wedding day. And in the background there are a lot of people and they're wearing formal suit or dress, well dressed. So and everyone's smiling, so it is the moment of their wedding day.\n\n[Tutor] Yes, very good, good description. I think it's called a kilt, what he's wearing. I think K-I-L-T. K-I-L-T. Kilt.\n\n[Student] Oh, I see. Yeah, that is interesting. Kilt.\n\n[Tutor] Yes.\n\n[Student] Yes. It's cool.\n\n[Tutor] So, um, are you, are you married?\n\n[Student] Oh, yes, of course. I'm married and I have a baby.\n\n[Tutor] Uh-huh. You have a baby?\n\n[Student] Yeah, I have a children's child. [?]\n\n[Tutor] Just one? Just one child?\n\n[Student] Yeah, just one child. You're right.\n\n[Tutor] How old?\n\n[Student] She's 10 years old nowadays. She's in 4th grade elementary school. I'm always proud of my son. [?]\n\n[Tutor] I have two sons. 29 years old and married, and 24 years old. And so I can say it flew by, their childhood. It was like, it went by so fast. Like, you know, growing up as a child, it seems like time goes by so slow. And then as you become an adult, time starts going by faster. And then it's like once you have a child, it starts going by even faster.\n\n[Student] Yeah, even faster.\n\n[Tutor] So, enjoy those moments with your son now. I know you do.\n\n[Student] Time is flying. And last night, I had some dream. Yeah, I have. And that dream is so vivid.\n\n[Tutor] What was it? What was the dream?\n\n[Student] And that dream is through my young parents, my young father and my young mother. And when I was a child, at that time, we had a plan to go to a cafe. And then, we can go there, but I wake up in the dream, from the dream. And it seemed like really, really real. Yeah, so I think in the real past event and dream, it's impossible to distinguish. So I wake up and I think if there's some important event, bad or not bad or a good event, in the past, it is a similar dream. So we lived just more right and not... [?]\n\n[Tutor] Yeah. What do you think the dream means? You know, they say dreams are like a symbolism for everything in your life. So can you, you know, do you feel like it has a different meaning or some kind of deeper meaning to you?\n\n[Student] At that dream, I think that is not important meaning. Just I think about my life. Yeah, because usually we think about deep and every event is the thinking and everyone wanted to good, not bad, but past event is similar dream, so it can be between dream and real life. So every past thing is similar the spot of the drawing. [?] So my message is, it's more simple. Every real life also passed, will be passed. And that event is just a remark, just one point like the dream. So not serious, just live the simple, right? Oh my gosh. So I wake up and I think, oh my god, it's real. Last day. [?]\n\n[Tutor] Yes. Amazing. I love that. Okay. Uh, I bet it's kind of like déjà vu, you know, they say like you lived a moment before, like it happened before, you know, this moment. Yeah. Um, and now with all of the technology, they're saying that life that we live in is not... it's what our brain tells us to see, it's not the real world. Crazy thoughts. [?] The quantum world. I've been trying to understand that. I can't get it, but it's very, very interesting.\n\n[Student] Can I tell more?\n\n[Tutor] Yes, please. Please, I'm so sorry.\n\n[Student] Long time ago, the Chinese philosophy, long time ago, Chinese philosophy lived in China. He was a dream and in the dream he became a butterfly. He freely fly in the sky and live the freestyle. He feel happy. And then he wake up. He return to the philosophy and he think, who is the dream? The butterfly dream or the philosophy dream?\n\n[Tutor] Uh-huh.\n\n[Student] So, don't be silly. [?] Who I am? I'm butterfly or I'm philosophy. So, it is similar. Last year, it is similar experience for me. [?] So, I'm just saying you.\n\n[Tutor] Very interesting.\n\n[Student] Yeah.\n\n[Tutor] I used to have a recurring dream, and it was always the same. It would be, I would wake up in the middle of the night in a panic thinking I was late for my classes. I would run to my computer. It would be like 2 a.m. or something. I would run to my computer to get to my class on time.\n\n[Student] Yeah, you're right.\n\n[Tutor] And sit down. And my heart just racing, just beating. It's like worse in the dream than if it happened in real life.\n\n[Student] Yeah, I think you're right.\n\n[Tutor] Well, let's read that third question.\n\n[Student] Okay.\n\n[Tutor] Or second question, I'm sorry.\n\n[Student] Second question, yes. When was the last time you took a family photo? What was the occasion? Usually Friday is the Friday I will meet my family. So usually Saturday and Sunday we go to the small picnic or go for a walk or go to the find new restaurant or new cafe. Last year I visited the beach because my city, Busan, has a sea beach. So maybe last picture is through, I took the picture in near beach with my family and I remembered that. And it was like the same, like the same as the previous year.\n\n[Tutor] Yeah. Are you already... [?] They say that there's like multiple realities and they blend together and merge and unmerge and create new pathways. And I'm like, how can you know that?\n\n[Student] Oh. So, your question means how contact with my family or how contact my extended family? Contact with extended my family, right?\n\n[Tutor] Right. So, you... Is it just on the weekends that you can see them? Like your cousins and aunts and uncles?\n\n[Student] Hmm. Yes. Usually we met two or three times in the big holiday, the main holiday like the Thanksgiving Day in Korea or Chinese Lunar New Year day. That is so important day, so usually we gather. Yeah, and usually our mothers and my sister and go meet my mother, so that is important day in my family, extended family. But I don't tell her or my extended family the plain country, [?] just, yeah, on time, just that main, main holiday is the opportunity to meet her or him.\n\n[Tutor] Yes. Do you have a big extended family?\n\n[Student] No. I think I have a sister and my sister also made a family. I have four sisters and me.\n\n[Tutor] Four sisters?\n\n[Student] Yes.\n\n[Tutor] If we're gathering in the... That goes to our discussion question. Can you introduce your family? How many family members do you have? So I want to know, yes, about your sisters.\n\n[Student] Yes.\n\n[Tutor] The whole family.\n\n[Student] The whole family, right?\n\n[Tutor] Yes.\n\n[Student] Okay. It is a long time. It takes a long time because my family members are around. [?] So, and my mother, in the middle, in the center, my mother and my father, long time ago, dead. And I have four sisters, and every sister got married, and she have children. So, usually they have one or two children. So, my, how can I say, teacher? Aunt, child? Aunt, children?\n\n[Tutor] Cousin. [?]\n\n[Student] Cousin children. Cousin children is the 8th or 7th. Maybe 7th.\n\n[Tutor] So your cousin's children, that would be your second cousin. If it's your cousin's child, your second cousin. Yeah, this is a lot. Very cool. So, and what about your wife? Does she have a big family on that side of the family?\n\n[Student] My wife is, they only have one sister.\n\n[Tutor] Just one sister?\n\n[Student] Ah, yeah. And middle, she also have a brother. So she have three brother and sister.\n\n[Tutor] Yeah. So you do have a pretty big family. For Korea standards, I think that's big.\n\n[Student] Yeah, that is so big. Yeah, many people.\n\n[Tutor] I know with my mother, on her side of the family, including my mom, there's nine, was nine, some of them have passed away now, but nine with six girls and three boys. And then she has a half-sister, which makes 10. And then on my dad's side, it's like two uncles and three aunts. And then all the cousins I have, like first, second, third, fourth, I don't even know.\n\n[Student] Wow, that's a big family. Wow.\n\n[Tutor] Yes, it's like I don't even... I have hundreds of cousins, you know. Well, well, listen, Joey, it was lovely to meet you. Wow, your fluency is good. I see your basic understanding and being able to hold a fluent conversation. Excellent. Have a great day.\n\n[Student] You too. Bye bye, teacher.\n\n[Tutor] Thank you. Bye bye.\n\n[Student] Thank you. [?]\n\n[AI 피드백]\n**0. 📌 Topic**\n\nTopic: Introducing Your Family & Sharing a Vivid Dream\n\n---\n\n**1. 📊 오늘의 대화 요약 (Summary)**\n\n대체 튜터 Amy(미국 플로리다)와 처음 만나 시차 이야기를 나눈 뒤, Joey가 평일은 판교, 주말은 부산 집에서 지내는 4~5년째 생활을 소개했습니다.\n'Introducing Your Family' 교재로 스코틀랜드식 결혼식 사진(kilt)을 묘사했습니다. 이어서 10살 자녀(초등학교 4학년), 누나/여동생 네 명과 조카들, 오래전 돌아가신 부모님, 아내 쪽 가족, 명절 친척 모임에 대해 이야기했어요.\n중간에는 어젯밤 꾼 '젊은 부모님과 카페에 가기로 한 꿈'과 장자의 나비 꿈(호접몽) 이야기를 영어로 풀어내며 꽤 깊은 생각까지 나눴습니다.\n\n---\n\n**2. 💬 유창성 업그레이드 (Fluency & Natural Flow)**\n\n**①**\n- ❌ **As Said:** \"That area is gathered many companies like the IT company or some bio company gathered so many companies.\"\n- ✅ **Natural:** \"A lot of companies are based there, like IT and bio companies.\"\n- 💎 **Professional:** \"Pangyo is a major hub for tech and biotech companies.\"\n- 💡 **코칭 포인트:**\n  \"Gather\" is for people coming together, like at a meeting. For companies, natives say \"are based there\" or \"it's a hub for.\" One clean sentence sounds much more confident than repeating \"gathered.\"\n  → \"gather\"는 사람들이 한자리에 모일 때 쓰는 말이에요. 회사가 몰려 있는 곳은 \"A lot of companies are based there\"나 \"It's a hub for ~\" 덩어리로 말해요. \"gathered\"를 두 번 반복하기보다 깔끔하게 한 문장으로 말하면 훨씬 자신 있게 들립니다.\n\n**②**\n- ❌ **As Said:** \"But I think that schedule is a part of my life. So nowadays, it's okay. I'm good.\"\n- ✅ **Natural:** \"It's just part of my life now. I'm used to it.\"\n- 💎 **Professional:** \"It's become part of my routine, so I've fully adjusted to it.\"\n- 💡 **코칭 포인트:**\n  \"I'm used to it\" is the perfect chunk for \"it was hard before, but now it feels normal.\" It says in four words what \"nowadays, it's okay, I'm good\" tries to say.\n  → \"I'm used to it\"은 '처음엔 힘들었는데 이젠 익숙해졌다'는 뜻을 네 단어로 전하는 덩어리 표현이에요. \"nowadays, it's okay, I'm good\"으로 하려던 말이 이 한마디에 다 들어 있어요.\n\n**③**\n- ❌ **As Said:** \"And it seemed like really, really real. Yeah, so I think in the real past event and dream, it's impossible to distinguish.\"\n- ✅ **Natural:** \"It felt so real that I couldn't tell if it was a dream or a real memory.\"\n- 💎 **Professional:** \"It was so vivid that I couldn't distinguish the dream from reality.\"\n- 💡 **코칭 포인트:**\n  \"So ~ that ~\" links the feeling and the result in one smooth line. Also, \"can't tell A from B\" is the everyday way to say \"I can't distinguish.\"\n  → \"so + 느낌 + that + 결과\" 덩어리를 쓰면 '너무 ~해서 ~했다'를 한 번에 매끄럽게 이을 수 있어요. 일상에서 '구별이 안 된다'는 \"I can't tell (the difference)\"라고 훨씬 많이 말합니다.\n\n**④**\n- ❌ **As Said:** \"Long time ago, the Chinese philosophy, long time ago, Chinese philosophy lived in China. He was a dream and in the dream he became a butterfly. He freely fly in the sky and live the freestyle. He feel happy. And then he wake up.\"\n- ✅ **Natural:** \"A long time ago, there was a Chinese philosopher. One night, he dreamed he was a butterfly. He flew freely in the sky and felt so happy. And then he woke up.\"\n- 💎 **Professional:** \"There's a famous story about Zhuangzi, a Chinese philosopher who dreamed he was a butterfly. When he woke up, he couldn't tell whether he was a man who had dreamed of being a butterfly, or a butterfly dreaming of being a man.\"\n- 💡 **코칭 포인트:**\n  \"Philosophy\" is the subject; \"philosopher\" is the person. \"He was a dream\" sounds like he *was* the dream itself — say \"he dreamed (that) ~\" or \"he had a dream.\" Once a story starts with \"a long time ago,\" keep every action in the \"back then\" shape: flew, felt, woke up.\n  → philosophy는 '철학'이라는 학문이고, 사람인 '철학자'는 philosopher예요. \"He was a dream\"은 '그 사람이 꿈 자체였다'처럼 들려요. '꿈을 꿨다'는 \"he dreamed (that) ~\"나 \"he had a dream\" 덩어리로 말해요. \"A long time ago\"로 이야기를 시작했다면 flew, felt, woke up처럼 끝까지 '그때' 모양으로 쭉 이어가세요. fly, feel, wake up이 섞이면 원어민 귀에는 옛날이야기가 갑자기 지금 일어나는 일처럼 들려요. 내 꿈 이야기를 할 때도 마찬가지예요: \"I wake up\" → \"I woke up\".\n\n---\n\n**3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)**\n\nCategory: singular vs. plural nouns (plural -s)\n\n🎯 **오늘의 패턴:** 여러 개·여러 명을 말할 때 단어 끝의 **s**가 자꾸 빠져요\n\nJoey는 머릿속으로 '여러 명', '여러 번'을 생각하는데, 입으로는 한 개짜리 모양이 나옵니다. 한국어는 \"옷 입었다\", \"형제 셋\"처럼 '들'을 안 붙여도 자연스럽지만, 영어는 s가 없으면 '딱 한 벌', '딱 한 명'으로 들려요.\n\n| ❌ Joey의 원문 | ✅ 교정 |\n|---|---|\n| \"they're wearing formal suit or dress, well dressed.\" | \"they're wearing formal suit**s** or dress**es**.\" |\n| \"So she have three brother and sister.\" | \"So there are three brother**s** and sister**s** in her family.\" |\n| \"Usually we met two or three times in the big holiday, the main holiday like the Thanksgiving Day in Korea…\" | \"We usually meet two or three times a year, on the big holiday**s**, like Chuseok.\" |\n| \"Cousin children is the 8th or 7th.\" | \"I have about seven or eight niece**s** and nephew**s**.\" |\n\n💬 마지막 문장 보충: 누나/여동생의 아이들은 cousin(사촌)이 아니라 **조카**예요. 여자 조카는 niece, 남자 조카는 nephew이고, 둘을 합쳐 \"nieces and nephews\"라고 한 덩어리로 말해요. 그리고 8th, 7th는 '여덟 번째, 일곱 번째'라는 뜻이라 개수를 말할 때는 \"seven or eight\"라고 해요.\n\n📌 **핵심 규칙:** two, three 같은 숫자나 'a lot of / many'가 앞에 오면 끝에 **s**를 붙여 \"-s / -es\" 소리를 꼭 내세요. 숫자가 없어도 머릿속에 '여러 명·여러 개'가 그려지면 마찬가지예요. (dress → dress**es**, suit → suit**s**, niece → niece**s**)\n\n🔁 **따라 읽기**\n- 🗣️ \"They're wearing formal suits or dresses.\"\n- 🗣️ \"There are three brothers and sisters in her family.\"\n- 🗣️ \"We usually meet on the big holidays, like Chuseok.\"\n- 🗣️ \"I have about seven or eight nieces and nephews.\"\n\n---\n\n**4. 📗 어휘 확장 (Vocabulary Vault)**\n\n**1. time zone** /ˈtaɪm zoʊn/ (n.)\n- 뜻: 시간대 (시차가 나는 지역 구분)\n- 실전 예문: \"Our supplier in Houston is in a different time zone, so let's schedule the call for 8 a.m. Korea time.\"\n\n**2. hub** /hʌb/ (n.)\n- 뜻: 중심지, 거점\n- 실전 예문: \"Singapore is a major trading hub for LNG in Asia.\"\n\n**3. vivid** /ˈvɪvɪd/ (adj.)\n- 뜻: 생생한, 선명한\n- 실전 예문: \"I still have a vivid memory of my first audit.\"\n\n**4. distinguish** /dɪˈstɪŋɡwɪʃ/ (v.)\n- 뜻: 구별하다\n- 실전 예문: \"We need to distinguish one-time costs from recurring costs.\"\n\n**5. recurring** /rɪˈkɜːrɪŋ/ (adj.)\n- 뜻: 반복되는, 되풀이되는\n- 실전 예문: \"This is a recurring issue in our import contracts.\"\n\n**6. philosopher** /fəˈlɑːsəfər/ (n.)\n- 뜻: 철학자 (philosophy = 철학)\n- 실전 예문: \"Zhuangzi was a Chinese philosopher who once dreamed he was a butterfly.\"\n\n**7. niece / nephew** /niːs/ · /ˈnefjuː/ (n.)\n- 뜻: 여자 조카 / 남자 조카\n- 실전 예문: \"My nieces and nephews always visit during Chuseok, so the house gets really loud.\"\n\n---\n\n**5. 📝 실전 복습 챌린지 (Practice)**\n\n**Q1. (쉬움)** 동료에게 우리 팀 소개: \"우리 팀에는 감사인이 다섯 명 있어요.\"\n→ ✅ **\"There are five auditors on our team.\"**\n\n**Q2. (보통)** 튜터에게 꿈 이야기: \"어젯밤 꿈이 너무 생생해서, 깨고 나서도 진짜 같았어요.\"\n→ ✅ **\"Last night's dream was so vivid that it still felt real after I woke up.\"**\n\n**Q3. (어려움)** 튜터에게 내 생활 설명: \"평일엔 판교에 있고, 주말엔 부산에 있는 가족에게 가는 생활을 5년쯤 했어요. 이젠 익숙해요.\"\n→ ✅ **\"I've been staying in Pangyo on weekdays and going home to my family in Busan on weekends for about five years. I'm used to it now.\"**\n\n---\n\n**6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)**\n\n✨ **Good Job**\n> \"So usually Monday to Friday I stay in Pangyo. But Friday to Sunday I go back to my home to Busan and meet my family.\"\n\n'평일 vs 주말'을 **Monday to Friday / Friday to Sunday**로 나란히 대비시켜서, 처음 만난 튜터도 Joey의 생활 패턴을 한 번에 그릴 수 있었어요. 매주 반복되는 일상을 stay, go, meet처럼 '평소에 늘 하는 일' 모양으로 일관되게 말한 것도 좋았습니다. 튜터가 바로 \"How long have you been doing that?\"이라고 되물을 만큼 대화를 끌어낸 문장이에요. 👏\n\n🚀 **내일의 한 문장**\n🗣️ \"I have four sisters, and they all have kids, so I have about seven or eight nieces and nephews. We all get together on big holidays like Chuseok!\"\n\n---\n\n**[성과 지표]**\n\n**🎯 유창성 점수: 6.5 / 10**\n\n**근거**\n- 👍 처음 만난 튜터와도 멈추지 않고 대화를 이어갔어요. 특히 꿈 이야기나 장자의 호접몽처럼 추상적인 주제를 스스로 꺼내 끝까지 설명한 도전정신이 돋보였습니다. 튜터도 \"your fluency is good\"이라고 칭찬했어요.\n- 👍 \"Can I tell more?\", \"So can I describe this picture or just introduce my family?\"처럼 대화의 흐름을 직접 이끌었습니다.\n- 🔧 문장이 길어지면 말하려는 내용이 엉키는 경향이 있어요. (\"every past thing is similar the spot of the drawing\" 등)\n- 🔧 여러 명·여러 개를 뜻하는 s가 자주 빠져서 정보가 정확히 전달되지 않을 때가 있었어요.\n- 🔧 지난 일을 말할 때 \"I wake up\", \"he feel\", \"he wake up\"처럼 지금 모양이 섞여요. 이미 끝난 일은 woke up, felt처럼 '그때' 모양으로 말해 보세요.\n- 🔧 10살 아이를 \"I have a baby\"라고 하면 갓난아기로 들려요. \"I have one kid. She's ten.\"처럼 말하면 자연스러워요.\n\n**📍 다음 수업 원포인트 액션 플랜**\n👉 **\"숫자 뒤엔 s!\"** 다음 수업에서는 two, three, four 같은 숫자를 말할 때마다 뒤에 오는 단어 끝의 s 소리를 의식해서 또박또박 내 보세요. 예: \"four sister**s**\", \"two or three time**s**\", \"seven or eight niece**s** and nephew**s**\". 이것 하나만 잡아도 Joey의 영어가 훨씬 정확하게 들립니다! 💪\n\n위 내용을 바탕으로:\n1. 먼저 오늘 수업에서 내가 틀렸거나 어색했던 표현을 하나 골라서, 관련된 상황을 영어로 질문해줘.\n2. 내가 영어로 대답하면, 자연스러운지 확인하고 더 나은 표현이 있으면 알려줘.\n3. 특히 \"반복 실수 패턴\"에서 지적된 부분을 집중적으로 연습시켜줘.\n4. 이런 식으로 오늘 배운 표현들을 하나씩 복습하자.\n5. 한국어 설명은 필요할 때만 간단히, 대화는 최대한 영어로 진행해줘.\n\n그럼 시작하자!";
+        function startReview(){navigator.clipboard.writeText(REVIEW_PROMPT).then(()=>{showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)}).catch(()=>{const t=document.createElement('textarea');t.value=REVIEW_PROMPT;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)})}
+        function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+        function switchTab(n){document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',n==='feedback'?i===0:i===1));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active')}
+    </script>
+</body>
+</html>
