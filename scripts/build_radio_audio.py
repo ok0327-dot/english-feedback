@@ -37,6 +37,7 @@ GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 # 빈 문자열(env는 설정됐지만 값이 없음 — 워크플로우 dispatch 기본값)도 기본 모델로 처리.
 # 2026-11-19: gemini-3.1-flash-tts-preview 는 공식 폐기표(ai.google.dev/gemini-api/docs/deprecations)상
 # 가장 이른 종료일 2026-12-18, 대체 = gemini-3.8-flash-tts / gemini-3.8-flash-lite-tts → 3.8 로 이전.
+MODEL_FORCED = bool((os.environ.get("GEMINI_TTS_MODEL") or "").strip())  # 사람이 모델을 직접 골랐나
 TTS_MODEL = (os.environ.get("GEMINI_TTS_MODEL") or "").strip() or "gemini-3.8-flash-tts"
 # 기본 모델이 실패하면 차례로 시도할 대체 모델. 일일 한도는 모델마다 따로라 lite 는 기본 모델 한도와 별개다.
 TTS_FALLBACK_MODELS = [m.strip() for m in (os.environ.get("GEMINI_TTS_FALLBACK_MODELS")
@@ -225,15 +226,17 @@ def _part_path(chunk, cfgs):
 
 
 def load_parts(lines):
-    """보관된 조각 → {(시작, 끝): (pcm, rate, 모델)}. 깨진 파일은 없는 것으로 친다."""
+    """보관된 조각 → {(시작, 끝): (pcm, rate, 모델)}. 깨진 파일은 없는 것으로 친다.
+    모델을 직접 지정한 실행은 그 모델이 만든 조각만, 평소 실행은 기본·대체 모델이 만든 조각만 쓴다."""
     done, keep = {}, set()
+    allowed = {TTS_MODEL} if MODEL_FORCED else {TTS_MODEL, *TTS_FALLBACK_MODELS}
     for s, e in plan_chunks(lines) if PARTS_DIR else []:
         p = _part_path(lines[s:e], _voice_cfgs(lines))
         keep |= {p + ".json", p + ".pcm"}
         try:
             meta = json.load(open(p + ".json", encoding="utf-8"))
             pcm = open(p + ".pcm", "rb").read()
-            if pcm and len(pcm) == meta["bytes"]:
+            if pcm and len(pcm) == meta["bytes"] and meta["model"] in allowed:
                 done[(s, e)] = (pcm, meta["rate"], meta["model"])
         except (OSError, ValueError, KeyError):
             continue

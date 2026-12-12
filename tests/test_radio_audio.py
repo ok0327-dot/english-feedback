@@ -204,6 +204,15 @@ def main():
                 calls2.clear()
                 A.gemini_tts_ladder(lines6)
                 check("같은 대본을 다시 만들면 호출 0번", calls2 == [])
+                A.MODEL_FORCED, A.TTS_MODEL = True, "other-m"
+                done = A.gemini_tts_ladder(lines6)
+                check("모델을 직접 지정하면 다른 모델의 보관 조각은 안 씀(코덱스 리뷰)",
+                      [m for m, _ in calls2] == ["other-m"] * 3 and {v[2] for v in done.values()} == {"other-m"})
+                A.MODEL_FORCED, A.TTS_MODEL = False, "main-m"
+                calls2.clear()
+                A.gemini_tts_ladder(lines6)
+                check("지정 없이 돌리면 기본·대체 모델이 아닌 조각은 안 씀", calls2 == [("main-m", "L0"), ("main-m", "L2"), ("main-m", "L4")])
+                calls2.clear()
                 edited = lines6[:2] + [("민지", "en", "바뀐 줄")] + lines6[3:]
                 A.gemini_tts_ladder(edited)
                 check("대본을 고치면 바뀐 조각만 새로 만들고 옛 조각은 지움",
@@ -212,7 +221,7 @@ def main():
                     f.write(b"x")
                 check("깨진 보관 파일은 쓰지 않음", len(A.load_parts(edited)) == 2)
             finally:
-                A.PARTS_DIR = ""
+                A.PARTS_DIR, A.MODEL_FORCED = "", False
         A._tts_chunk = lambda chunk, cfgs, model=None: (_ for _ in ()).throw(RuntimeError(f"down {model}"))
         try:
             A.gemini_tts_ladder(lines6)
