@@ -9,6 +9,7 @@
   - 조각 나누기(plan_chunks): 호출 수 최소 · 최대 줄 수 지킴 · 빠지는 줄 없음 · 코너 경계 우선
   - 대체 단계: 기본 모델이 중간에 막히면 만든 조각은 유지하고 남은 조각만 대체 모델로(2026-12-12 gTTS 사고 재현)
   - episodes.json 에 실제로 쓴 모델 기록 · 모든 Gemini 모델 실패 + 폴백 금지면 보류(기존 회차 안 건드림)
+  - 실행 사이 조각 보관(RADIO_PARTS_DIR): 다음 실행은 남은 조각만, 대본이 바뀐 조각은 새로
   - --if-needed: 이번 주 회차가 있으면 안 만들고, gTTS 회차면 다시 만든다
   - 믹싱 실패 시 목소리만이라도 발행
   - 샘플 모드: 지정 구간만 모델마다 합성, 한 모델 실패해도 계속, episodes.json·docs/radio 는 안 건드림
@@ -178,6 +179,40 @@ def main():
         check("마지막 조각에서 막혀도 앞 조각 유지 + 남은 조각만 대체 모델",
               [(k, done[k][2]) for k in sorted(done)] == [((0, 2), "main-m"), ((2, 4), "main-m"), ((4, 6), "lite-m")])
         check("대체 모델은 남은 조각만 호출(한도 절약)", order == [("main-m", "L0"), ("main-m", "L2"), ("main-m", "L4"), ("lite-m", "L4")])
+        # 4-1) 실행 사이 조각 보관: 1차 실행이 마지막 조각에서 두 모델 다 막힘 → 2차 실행은 그 조각만 (2026-12-12 두 번째 사고)
+        with tempfile.TemporaryDirectory() as td:
+            A.PARTS_DIR = os.path.join(td, "parts")
+            try:
+                calls2 = []
+
+                def blocked_last(chunk, cfgs, model=None):
+                    calls2.append((model, chunk[0][2]))
+                    if chunk[0][2] == "L4":
+                        raise A.DailyQuotaExceeded("하루 한도")
+                    return b"P" * 4, 24000
+                A._tts_chunk = blocked_last
+                try:
+                    A.gemini_tts_ladder(lines6)
+                    check("1차 실행은 실패", False)
+                except A.DailyQuotaExceeded:
+                    check("1차 실행은 실패(조각 2개 보관)", len(os.listdir(A.PARTS_DIR)) == 4)
+                calls2.clear()
+                A._tts_chunk = lambda chunk, cfgs, model=None: calls2.append((model, chunk[0][2])) or (b"Q" * 4, 24000)
+                done = A.gemini_tts_ladder(lines6)
+                check("2차 실행은 남은 조각만 호출", calls2 == [("main-m", "L4")])
+                check("보관 조각 + 새 조각이 제자리", [done[k][0] for k in sorted(done)] == [b"PPPP", b"PPPP", b"QQQQ"])
+                calls2.clear()
+                A.gemini_tts_ladder(lines6)
+                check("같은 대본을 다시 만들면 호출 0번", calls2 == [])
+                edited = lines6[:2] + [("민지", "en", "바뀐 줄")] + lines6[3:]
+                A.gemini_tts_ladder(edited)
+                check("대본을 고치면 바뀐 조각만 새로 만들고 옛 조각은 지움",
+                      calls2 == [("main-m", "바뀐 줄")] and len(os.listdir(A.PARTS_DIR)) == 6)
+                with open(next(os.path.join(A.PARTS_DIR, f) for f in os.listdir(A.PARTS_DIR) if f.endswith(".pcm")), "wb") as f:
+                    f.write(b"x")
+                check("깨진 보관 파일은 쓰지 않음", len(A.load_parts(edited)) == 2)
+            finally:
+                A.PARTS_DIR = ""
         A._tts_chunk = lambda chunk, cfgs, model=None: (_ for _ in ()).throw(RuntimeError(f"down {model}"))
         try:
             A.gemini_tts_ladder(lines6)

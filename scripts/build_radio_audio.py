@@ -25,7 +25,7 @@ CLI:  python3 scripts/build_radio_audio.py                # 현재 주(docs/radi
             # 🧪 모델 비교: 같은 대본 일부(N줄)를 모델마다 합성해 DIR/sample-<모델>.mp3(+ -mix.mp3 = 배경음악·효과음 입힌 것) + 길이·음량·무음 지표.
             #    episodes.json·docs/ 는 건드리지 않고 gTTS 폴백도 없다.
 """
-import os, sys, re, html, json, base64, wave, io, glob, math, time, subprocess, tempfile, datetime
+import os, sys, re, html, json, base64, wave, io, glob, hashlib, math, time, subprocess, tempfile, datetime
 import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -166,6 +166,10 @@ def _tts_chunk(chunk, cfgs, model=None):
                       json=body, timeout=min(240, left))
     if r.status_code == 429 and "PerDay" in r.text:
         lim = re.search(r"limit: (\d+)", r.text)
+        # 한도가 어떻게 세어지는지 로그로 남긴다(2026-12-12: 6회 만에 막혔다가 한 시간 안에 3회 더 풀림 — 원인 미확인)
+        ids = ", ".join(sorted(set(re.findall(r'"quotaId":\s*"([^"]+)"', r.text))))
+        wait = re.search(r'"retryDelay":\s*"([^"]+)"', r.text)
+        print(f"  ℹ️ 429 상세 [{model}]: {ids or '?'} · retryDelay {wait.group(1) if wait else '?'}")
         raise DailyQuotaExceeded(f"Gemini TTS 429 일일 한도 소진 [{model}]"
                                  + (f" (하루 {lim.group(1)}회)" if lim else ""))
     if r.status_code != 200:
@@ -209,6 +213,47 @@ def _voice_cfgs(lines):
             for sp in order[:2]]
 
 
+# 만든 목소리 조각을 보관하는 폴더(워크플로가 actions/cache 로 실행 사이에 이어 준다). 비우면 보관 안 함.
+# 한도에 막혀도 다음 실행은 남은 조각만 만들고, 대본이 같으면 믹싱만 다시 할 때 한도를 쓰지 않는다.
+PARTS_DIR = os.environ.get("RADIO_PARTS_DIR", "").strip()
+
+
+def _part_path(chunk, cfgs):
+    """대사·목소리 설정이 같을 때만 같은 파일 → 대본을 고치면 바뀐 조각만 새로 만든다."""
+    key = json.dumps([chunk, cfgs, STYLE_EN, STYLE_KO], ensure_ascii=False)
+    return os.path.join(PARTS_DIR, hashlib.sha256(key.encode()).hexdigest()[:24])
+
+
+def load_parts(lines):
+    """보관된 조각 → {(시작, 끝): (pcm, rate, 모델)}. 깨진 파일은 없는 것으로 친다."""
+    done, keep = {}, set()
+    for s, e in plan_chunks(lines) if PARTS_DIR else []:
+        p = _part_path(lines[s:e], _voice_cfgs(lines))
+        keep |= {p + ".json", p + ".pcm"}
+        try:
+            meta = json.load(open(p + ".json", encoding="utf-8"))
+            pcm = open(p + ".pcm", "rb").read()
+            if pcm and len(pcm) == meta["bytes"]:
+                done[(s, e)] = (pcm, meta["rate"], meta["model"])
+        except (OSError, ValueError, KeyError):
+            continue
+    for p in glob.glob(os.path.join(PARTS_DIR, "*")) if PARTS_DIR else []:
+        if p not in keep:  # 지난 주·고치기 전 대본의 조각은 버려 보관함이 커지지 않게
+            os.remove(p)
+    if done:
+        print(f"♻️ 지난 실행에서 만든 조각 {len(done)}개 재사용")
+    return done
+
+
+def save_part(chunk, cfgs, pcm, rate, model):
+    if not PARTS_DIR:
+        return
+    os.makedirs(PARTS_DIR, exist_ok=True)
+    p = _part_path(chunk, cfgs)
+    open(p + ".pcm", "wb").write(pcm)
+    json.dump({"rate": rate, "model": model, "bytes": len(pcm)}, open(p + ".json", "w", encoding="utf-8"))
+
+
 def _synth(lines, model, done):
     """아직 없는 조각만 합성해 done[(시작, 끝)] = (pcm, rate, 모델) 에 채운다. 중간에 실패해도 만든 조각은 남는다."""
     if not GEMINI_KEY:
@@ -221,6 +266,7 @@ def _synth(lines, model, done):
             time.sleep(TTS_PACE_SEC)  # 속도 제한(RPM) 회피용 페이싱
         pcm, rate = _tts_chunk_retry(lines[s:e], cfgs, model)
         done[(s, e)] = (pcm, rate, model or TTS_MODEL)
+        save_part(lines[s:e], cfgs, pcm, rate, model or TTS_MODEL)
         print(f"  …TTS 청크 {i + 1}/{len(plan)} ({len(pcm)//1024}KB · {s}~{e - 1}줄 · {model or TTS_MODEL})")
 
 
@@ -242,7 +288,7 @@ def gemini_tts_ladder(lines):
     한 모델이 중간에 막히면 만든 조각은 그대로 두고 남은 조각만 다음 모델로 이어 만든다."""
     global _deadline
     models = list(dict.fromkeys([TTS_MODEL] + TTS_FALLBACK_MODELS))
-    last, done = None, {}
+    last, done = None, load_parts(lines)
     _deadline = time.monotonic() + GEMINI_BUDGET_SEC
     try:
         for i, model in enumerate(models):
