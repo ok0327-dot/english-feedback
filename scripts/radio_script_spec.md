@@ -76,7 +76,8 @@
 - **코너 첫 줄**에 이 말을 넣으면 앞에 징글이 나오고 배경음악이 바뀐다:
   `Rewind to Monday`(줄 맨 앞) · `Game time!` · `Why It Happens` · `Correction Clinic` · `Culture Corner` · `Topic Talk` · `Before we sign off`.
   코너 첫 줄에는 `Coming up`·`Stay with us`·`Stay tuned`·`After this`·`is next` 를 같이 쓰지 않는다(예고로 보고 건너뜀).
-- **정답음(딩)**: 카운트다운 `Three, two, one.` 을 **줄의 맨 끝**에 두고, **바로 다음 줄**에서 다른 진행자가 정답을 말한다.
+- **정답음(딩)**: 카운트다운 `Three, two, one.` 을 **줄의 맨 끝**에 두고, **바로 다음 영어 줄**에서 정답을 말한다(되도록 다른 진행자가).
+  뒤에 정답이 오지 않는 카운트다운은 줄 끝에 두지 않는다(그래도 딩이 울린다).
 
 ## 👥 두 사람이 정말 대화하게 (2026-12-12 사용자 요청: "혼자 2명 역할 하는 느낌"이 없게)
 - 한 사람이 설명하면 다른 사람이 **반응·질문·농담·비유**로 받는다("Wait, a locker? Like at the gym?"). 번갈아 낭독하기만 하면 안 된다.

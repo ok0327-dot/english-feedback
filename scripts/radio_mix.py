@@ -178,8 +178,8 @@ def find_cues(voice, lines, starts, words=None):
         if t is not None:
             cues.append((t, kind))
     for i, (_, lang, txt) in enumerate(lines):
-        if lang != "en" or not COUNTDOWN.search(txt):
-            continue
+        if lang != "en" or not COUNTDOWN.search(txt) or i + 1 >= len(lines) or lines[i + 1][1] != "en":
+            continue  # 바로 뒤에 정답을 말하는 영어 줄이 있을 때만
         toks = _norm(txt)
         nums = [hit.get((i, len(toks) - 3 + j)) for j in range(3)]
         if all(nums):
@@ -293,4 +293,4 @@ def produce(pieces, rate, lines, out, line_times=None):
     count = {k: sum(1 for _, c in cues if c == k) for k in ("segment", "game", "answer")}
     return {"stings": count["segment"] + count["game"], "dings": count["answer"], "coverage": cover,
             "want_stings": len(find_segments(lines)),
-            "want_dings": sum(1 for _, l, t in lines if l == "en" and COUNTDOWN.search(t))}
+            "want_dings": sum(1 for a, b in zip(lines, lines[1:]) if a[1] == b[1] == "en" and COUNTDOWN.search(a[2]))}

@@ -63,6 +63,10 @@ def main():
     check("인식 결과가 없으면 추측하지 않는다", M.find_cues(x, lines, {}, None) == [])
     check("줄 중간 카운트다운엔 정답음 없음", M.find_cues(x, [("민지", "en", "Three, two, one. What did you catch?")], {}, words[3:]) == [])
 
+    cd = ("민지", "en", "Three, two, one.")
+    check("카운트다운 뒤에 영어 줄이 없으면 정답음 없음(코덱스 리뷰 2026-12-12)",
+          M.find_cues(x, [cd], {}, words[3:]) == [] and M.find_cues(x, [cd, ("민지", "ko", "메모")], {}, words[3:]) == [])
+
     print("3) 믹싱")
     y = M.mix(x, [(2.2, "segment")])
     want = len(x) / M.SR + M.INTRO_SEC + M.OUTRO_SEC + M.GAP_SEC["segment"]
