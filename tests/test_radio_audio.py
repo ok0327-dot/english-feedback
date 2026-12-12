@@ -6,14 +6,19 @@
   - 기본 모델 = gemini-3.8-flash-tts (3.1-flash-tts-preview 는 2026-12-18 이후 종료 예정), 대체 = lite
   - TTS 호출 주소에 넘긴 모델이 그대로 들어간다
   - 429 '하루 한도(PerDay)' → 재시도 없이 바로 DailyQuotaExceeded(한도 숫자 포함) / 분당 429 → 재시도
-  - 대체 단계: 기본 모델이 중간에 실패하면 대체 모델로 '처음부터' 다시 → 한 회차에 두 모델 소리가 섞이지 않음
-  - episodes.json 에 실제로 쓴 모델 기록 · 모든 Gemini 모델 실패 + 폴백 금지면 건너뜀
+  - 조각 나누기(plan_chunks): 호출 수 최소 · 최대 줄 수 지킴 · 빠지는 줄 없음 · 코너 경계 우선
+  - 대체 단계: 기본 모델이 중간에 막히면 만든 조각은 유지하고 남은 조각만 대체 모델로(2026-12-12 gTTS 사고 재현)
+  - episodes.json 에 실제로 쓴 모델 기록 · 모든 Gemini 모델 실패 + 폴백 금지면 보류(기존 회차 안 건드림)
+  - --if-needed: 이번 주 회차가 있으면 안 만들고, gTTS 회차면 다시 만든다
+  - 믹싱 실패 시 목소리만이라도 발행
   - 샘플 모드: 지정 구간만 모델마다 합성, 한 모델 실패해도 계속, episodes.json·docs/radio 는 안 건드림
   - audio_stats: 길이·음량·무음 지표가 합성 신호에서 기대값
 실행 / run:  python3 tests/test_radio_audio.py   (pytest 불필요, 네트워크 미사용)
 """
 import array
 import base64
+import contextlib
+import io
 import json
 import os
 import sys
@@ -145,7 +150,17 @@ def main():
             check("400 → NonRetryable", True)
         check("400 은 재시도 안 함(호출 1번)", len(calls) == 1)
 
-        # 4) 대체 단계: 한 회차 = 한 모델
+        # 4-0) 조각 나누기
+        print("4-0) 조각 나누기")
+        for n in (1, 24, 25, 121, 180, 200):
+            plan = A.plan_chunks([("민지", "en", "x")] * n)
+            check(f"{n}줄: 빠짐·겹침 없음, 최대 {A.CHUNK_LINES}줄, 호출 수 최소",
+                  [i for a, b in plan for i in range(a, b)] == list(range(n))
+                  and max(b - a for a, b in plan) <= A.CHUNK_LINES and len(plan) == -(-n // A.CHUNK_LINES))
+        seg_lines = [("민지", "en", "Game time! Ready?" if i == 22 else f"L{i}") for i in range(40)]
+        check("코너 첫 줄에서 자른다", A.plan_chunks(seg_lines) == [(0, 22), (22, 40)])
+
+        # 4) 대체 단계: 만든 조각은 살리고 남은 조각만 대체 모델로
         print("4) 대체 모델 단계")
         real_chunk = A._tts_chunk
         old_main, old_fb, old_chunk_lines = A.TTS_MODEL, A.TTS_FALLBACK_MODELS, A.CHUNK_LINES
@@ -153,16 +168,16 @@ def main():
         order = []
 
         def fake_chunk(chunk, cfgs, model=None):
-            order.append(model)
-            if model == "main-m" and order.count("main-m") == 2:
+            order.append((model, chunk[0][2]))
+            if model == "main-m" and sum(m == "main-m" for m, _ in order) == 3:
                 raise A.DailyQuotaExceeded("하루 한도")
             return (b"M" if model == "main-m" else b"L") * 4, 24000
         A._tts_chunk = fake_chunk
         lines6 = [("민지", "en", f"L{i}") for i in range(6)]
-        pcm, rate, used = A.gemini_tts_ladder(lines6)
-        check("기본 모델 실패 → 대체 모델로 완성", used == "lite-m")
-        check("결과에 기본 모델 소리 없음(섞지 않음)", b"M" not in pcm and pcm.count(b"L") == 12)
-        check("대체 모델은 처음 청크부터 다시(3청크)", order == ["main-m", "main-m", "lite-m", "lite-m", "lite-m"])
+        done = A.gemini_tts_ladder(lines6)
+        check("마지막 조각에서 막혀도 앞 조각 유지 + 남은 조각만 대체 모델",
+              [(k, done[k][2]) for k in sorted(done)] == [((0, 2), "main-m"), ((2, 4), "main-m"), ((4, 6), "lite-m")])
+        check("대체 모델은 남은 조각만 호출(한도 절약)", order == [("main-m", "L0"), ("main-m", "L2"), ("main-m", "L4"), ("lite-m", "L4")])
         A._tts_chunk = lambda chunk, cfgs, model=None: (_ for _ in ()).throw(RuntimeError(f"down {model}"))
         try:
             A.gemini_tts_ladder(lines6)
@@ -170,25 +185,53 @@ def main():
         except RuntimeError as e:
             check("전부 실패면 마지막 모델 예외 전파", "lite-m" in str(e))
 
-        # 5) build_episode: episodes.json 에 쓴 모델 기록 / 폴백 금지면 건너뜀
+        # 5) build_episode: episodes.json 에 쓴 모델 기록 / 폴백 금지면 보류 / --if-needed
         print("5) 에피소드 기록")
         with tempfile.TemporaryDirectory() as td:
             fp, _ = write_radio(td, 6)
-            old_dir, old_mp3 = A.RADIO_DIR, A.pcm_to_mp3
-            A.RADIO_DIR = os.path.join(td, "radio")
+            old_dir, old_mp3, old_docs, old_argv, old_gtts = A.RADIO_DIR, A.pcm_to_mp3, A.DOCS, sys.argv, A.gtts_voice
+            A.RADIO_DIR, A.DOCS = os.path.join(td, "radio"), td
             os.makedirs(A.RADIO_DIR)
-            A.pcm_to_mp3 = lambda pcm, rate, out: open(out, "wb").write(b"mp3")
+            import radio_mix
+            old_produce = radio_mix.produce
+            radio_mix.produce = lambda *a: (_ for _ in ()).throw(RuntimeError("mix down"))
+            A.pcm_to_mp3 = lambda pcm, rate, out: open(out, "wb").write(b"voice-only")
             A._tts_chunk = fake_chunk
             order.clear()
+            mp3 = os.path.join(A.RADIO_DIR, "ep-2026-W46.mp3")
+            eps = lambda: json.load(open(os.path.join(A.RADIO_DIR, "episodes.json"), encoding="utf-8"))
             try:
                 r = A.build_episode(fp, allow_fallback=False)
-                eps = json.load(open(os.path.join(A.RADIO_DIR, "episodes.json"), encoding="utf-8"))
                 check("회차 생성", r == ("2026-W46", "gemini", 6))
-                check("episodes.json 에 실제 모델(lite-m) 기록", eps[0].get("model") == "lite-m" and eps[0]["engine"] == "gemini")
-                A._tts_chunk = lambda chunk, cfgs, model=None: (_ for _ in ()).throw(RuntimeError("down"))
+                check("episodes.json 에 실제 모델(둘 다) 기록", eps()[0].get("model") == "main-m+lite-m" and eps()[0]["engine"] == "gemini")
+                check("믹싱이 실패해도 목소리만으로 발행", open(mp3, "rb").read() == b"voice-only")
+                down = lambda chunk, cfgs, model=None: (_ for _ in ()).throw(RuntimeError("down"))
+                A._tts_chunk = down
                 check("모든 Gemini 실패 + 폴백 금지 → None", A.build_episode(fp, allow_fallback=False) is None)
+                check("보류해도 기존 회차·목록은 그대로", open(mp3, "rb").read() == b"voice-only" and eps()[0]["engine"] == "gemini")
+
+                def run(*argv):
+                    buf = io.StringIO()
+                    sys.argv = ["x", *argv]
+                    with contextlib.redirect_stdout(buf):
+                        try:
+                            A.main()
+                        except SystemExit:
+                            pass
+                    return buf.getvalue()
+                check("--if-needed: gemini 회차가 있으면 안 만듦", "RADIO_STATUS=exists" in run("--if-needed"))
+                check("보류 → RADIO_STATUS=deferred, 파일 줄 없음",
+                      "RADIO_STATUS=deferred" in (o := run()) and "EPISODE_FILE" not in o)
+                A.gtts_voice = lambda lines: (b"\x00\x00" * 10, 24000, {})
+                check("--allow-gtts 면 gTTS 로라도 발행", "RADIO_STATUS=built" in run("--allow-gtts") and eps()[0]["engine"] == "gtts")
+                A._tts_chunk = fake_chunk
+                order.clear()
+                o = run("--if-needed")
+                check("--if-needed: gTTS 회차는 Gemini 로 다시 만듦",
+                      "RADIO_STATUS=built" in o and "EPISODE_FILE=radio/ep-2026-W46.mp3" in o and eps()[0]["engine"] == "gemini")
             finally:
-                A.RADIO_DIR, A.pcm_to_mp3 = old_dir, old_mp3
+                A.RADIO_DIR, A.pcm_to_mp3, A.DOCS, sys.argv, A.gtts_voice = old_dir, old_mp3, old_docs, old_argv, old_gtts
+                radio_mix.produce = old_produce
         A._tts_chunk = real_chunk
         A.TTS_MODEL, A.TTS_FALLBACK_MODELS, A.CHUNK_LINES = old_main, old_fb, old_chunk_lines
 
@@ -216,13 +259,14 @@ def main():
                 if model == "b-fail":
                     raise RuntimeError("Gemini TTS 404 [b-fail]: not found")
                 return b"\x00\x10" * 24000, 24000
-            real_tts, old_mp3, old_dir = A.gemini_tts, A.pcm_to_mp3, A.RADIO_DIR
+            real_tts, old_mp3, old_dir, old_finish = A.gemini_tts, A.pcm_to_mp3, A.RADIO_DIR, A.finish
+            A.finish = lambda *a: None
             A.gemini_tts, A.RADIO_DIR = fake_tts, os.path.join(td, "radio-should-not-exist")
             A.pcm_to_mp3 = lambda pcm, rate, out: open(out, "wb").write(b"mp3")
             try:
                 res = A.build_samples(fp, ["a", "b-fail", "c/x"], 10, 5, out_dir)
             finally:
-                A.gemini_tts, A.pcm_to_mp3 = real_tts, old_mp3
+                A.gemini_tts, A.pcm_to_mp3, A.finish = real_tts, old_mp3, old_finish
             check("모델마다 같은 구간(5~14줄)", all(w == lines[5:15] for _, w in got) and [m for m, _ in got] == ["a", "b-fail", "c/x"])
             check("실패 모델은 오류로 기록·나머지 계속", res[1][1] is None and "404" in res[1][2] and res[2][1] is not None)
             check("모델별 파일(이름 안전 처리)", sorted(os.listdir(out_dir)) == ["sample-a.mp3", "sample-c_x.mp3"])

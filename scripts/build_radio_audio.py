@@ -5,23 +5,27 @@
 
 docs/radio.html 의 <pre id="radio-src"> 대본(진행자|lang|문장)을 읽어
 실제 음성 MP3를 만든다:
-  1순위) Gemini 멀티스피커 TTS(두 진행자 다른 목소리, 한/영 자동). PCM→MP3.
-         기본 모델이 실패하면(일일 한도 등) 대체 모델로 에피소드 전체를 다시 합성 — 한 회차 안에서 모델을 섞지 않는다.
-  폴백)  gTTS(무료, 언어별 합성 후 이어붙임) — Gemini 모델이 전부 실패해도 에피소드 보장.
+  1) 목소리: Gemini 멀티스피커 TTS(두 진행자 다른 목소리, 한/영 자동).
+     기본 모델이 중간에 막히면(일일 한도 등) 만든 조각은 그대로 두고 남은 조각만 대체 모델로 이어 만든다(목소리 이름은 같음).
+     (2026-12-12 실제 사고: 7조각 중 6개를 두 번 만들고도 다 버려 기계음 gTTS 로 나갔다.)
+  2) 믹싱: radio_mix.py — 배경음악·코너 징글·정답음. 믹싱이 실패하면 목소리만으로 낸다.
+  3) Gemini 가 끝까지 안 되면 기본은 '발행 보류'(다음 날 자동 재시도). --allow-gtts 일 때만 gTTS 폴백(두 사람 목소리 높이를 다르게).
 → docs/radio/ep-YYYY-Www.mp3 저장 + docs/radio/episodes.json 갱신.
 
 자격증명: GEMINI_API_KEY(env, 기존 시크릿 재사용).
 모델: GEMINI_TTS_MODEL(기본 gemini-3.8-flash-tts) → 실패 시 GEMINI_TTS_FALLBACK_MODELS(쉼표, 기본 gemini-3.8-flash-lite-tts).
-의존성: requests, gTTS, pydub + ffmpeg.
+의존성: requests, gTTS, numpy, faster-whisper + ffmpeg.
 
 CLI:  python3 scripts/build_radio_audio.py                # 현재 주(docs/radio.html)
+      python3 scripts/build_radio_audio.py --if-needed    # 이번 주 회차가 이미 제대로(gemini) 있으면 아무것도 안 함
+      python3 scripts/build_radio_audio.py --allow-gtts   # Gemini 실패 시 보류하지 않고 gTTS 로라도 발행
       python3 scripts/build_radio_audio.py --week 2026-W25  # 아카이브 특정 주
       python3 scripts/build_radio_audio.py --backfill       # MP3 없는 아카이브 전 주차 (Gemini 전용, 실패 주는 건너뜀)
       python3 scripts/build_radio_audio.py --sample 20 --start 14 --models a,b --out-dir DIR
-            # 🧪 모델 비교: 같은 대본 일부(N줄)를 모델마다 합성해 DIR/sample-<모델>.mp3 + 길이·음량·무음 지표.
+            # 🧪 모델 비교: 같은 대본 일부(N줄)를 모델마다 합성해 DIR/sample-<모델>.mp3(+ -mix.mp3 = 배경음악·효과음 입힌 것) + 길이·음량·무음 지표.
             #    episodes.json·docs/ 는 건드리지 않고 gTTS 폴백도 없다.
 """
-import os, sys, re, html, json, base64, wave, io, glob, time, subprocess, tempfile, datetime
+import os, sys, re, html, json, base64, wave, io, glob, math, time, subprocess, tempfile, datetime
 import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,9 +66,33 @@ def parse_radio_html(path=None):
     return week, lines
 
 
-# 한 TTS 호출당 대사 줄 수. 무료 티어 일일 한도(10회/일/모델) 안에 에피소드 하나(≤200줄)가
-# 들어가도록 20줄(=6~10청크/에피소드). 청크가 줄면 이음새도 줄어 품질에도 유리.
-CHUNK_LINES = int(os.environ.get("TTS_CHUNK_LINES", "20"))
+# 한 TTS 호출당 최대 대사 줄 수. 무료 한도가 하루 10회/모델뿐이라 호출 수를 줄인다(120줄 = 5회, 200줄 = 9회).
+CHUNK_LINES = int(os.environ.get("TTS_CHUNK_LINES", "24"))
+
+
+def plan_chunks(lines):
+    """대본 → [(시작 줄, 끝 줄)]. 호출 수는 최소로, 길이는 고르게, 되도록 코너 경계에서 자른다
+    (이음새가 코너 징글에 가려지고, 징글 자리도 정확해진다)."""
+    n, k = len(lines), math.ceil(len(lines) / CHUNK_LINES)
+    if k <= 1:
+        return [(0, n)] if n else []
+    try:
+        from radio_mix import find_segments
+        seg = {i for i, _ in find_segments(lines)}
+    except ImportError:  # numpy 없음
+        seg = set()
+    avg = n / k
+    best = {0: (0.0, [])}  # 끝 줄 → (비용, 자른 자리들)
+    for _ in range(k):
+        nxt = {}
+        for s0, (c, cuts) in best.items():
+            for e in range(s0 + 1, min(n, s0 + CHUNK_LINES) + 1):
+                v = c + ((e - s0 - avg) / avg) ** 2 + (0 if e in seg or e == n else 0.15)
+                if e not in nxt or v < nxt[e][0]:
+                    nxt[e] = (v, cuts + [e])
+        best = nxt
+    cuts = best[n][1]
+    return list(zip([0] + cuts, cuts))
 
 
 class DailyQuotaExceeded(RuntimeError):
@@ -174,56 +202,69 @@ def _tts_chunk_retry(chunk, cfgs, model=None, tries=4):
             time.sleep(wait)
 
 
-def gemini_tts(lines, model=None):
-    """긴 대본을 청크로 나눠 TTS 후 PCM 이어붙임 → (pcm_bytes, rate).
-    청크 사이 300ms 무음을 넣어 이음새를 자연스럽게 한다."""
-    if not GEMINI_KEY:
-        raise RuntimeError("GEMINI_API_KEY 미설정")
-    order, seen = [], set()
-    for sp, _, _ in lines:
-        if sp not in seen:
-            seen.add(sp); order.append(sp)
-    cfgs = [{"speaker": SPEAKERS.get(sp, (sp, "Kore"))[0],
+def _voice_cfgs(lines):
+    order = list(dict.fromkeys(sp for sp, _, _ in lines))
+    return [{"speaker": SPEAKERS.get(sp, (sp, "Kore"))[0],
              "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": SPEAKERS.get(sp, (sp, "Kore"))[1]}}}
             for sp in order[:2]]
-    pcm_parts, rate = [], 24000
-    n = (len(lines) + CHUNK_LINES - 1) // CHUNK_LINES
-    for i in range(0, len(lines), CHUNK_LINES):
-        if i:
+
+
+def _synth(lines, model, done):
+    """아직 없는 조각만 합성해 done[(시작, 끝)] = (pcm, rate, 모델) 에 채운다. 중간에 실패해도 만든 조각은 남는다."""
+    if not GEMINI_KEY:
+        raise RuntimeError("GEMINI_API_KEY 미설정")
+    cfgs, plan = _voice_cfgs(lines), plan_chunks(lines)
+    for i, (s, e) in enumerate(plan):
+        if (s, e) in done:
+            continue
+        if done:
             time.sleep(TTS_PACE_SEC)  # 속도 제한(RPM) 회피용 페이싱
-        pcm, rate = _tts_chunk_retry(lines[i:i + CHUNK_LINES], cfgs, model)
-        pcm_parts.append(pcm)
-        print(f"  …TTS 청크 {i // CHUNK_LINES + 1}/{n} ({len(pcm)//1024}KB)")
-    gap = b"\x00\x00" * int(0.3 * rate)  # 300ms 무음(16-bit mono)
-    return gap.join(pcm_parts), rate
+        pcm, rate = _tts_chunk_retry(lines[s:e], cfgs, model)
+        done[(s, e)] = (pcm, rate, model or TTS_MODEL)
+        print(f"  …TTS 청크 {i + 1}/{len(plan)} ({len(pcm)//1024}KB · {s}~{e - 1}줄 · {model or TTS_MODEL})")
+
+
+def _join(done):
+    """조각들 → (pcm, rate). 사이에 300ms 무음."""
+    rate = next(iter(done.values()))[1]
+    return (b"\x00\x00" * int(0.3 * rate)).join(done[k][0] for k in sorted(done)), rate
+
+
+def gemini_tts(lines, model=None):
+    """한 모델로만 합성 → (pcm_bytes, rate). 샘플 비교용."""
+    done = {}
+    _synth(lines, model, done)
+    return _join(done)
 
 
 def gemini_tts_ladder(lines):
-    """기본 모델 → 대체 모델 순으로 에피소드 전체 합성 → (pcm, rate, 쓴 모델).
-    중간에 실패하면 그 모델로 만든 조각은 버리고 다음 모델로 처음부터(한 회차 = 한 모델 목소리)."""
+    """기본 모델 → 대체 모델 순으로 합성 → {(시작 줄, 끝 줄): (pcm, rate, 모델)}.
+    한 모델이 중간에 막히면 만든 조각은 그대로 두고 남은 조각만 다음 모델로 이어 만든다."""
     global _deadline
     models = list(dict.fromkeys([TTS_MODEL] + TTS_FALLBACK_MODELS))
-    last = None
+    last, done = None, {}
     _deadline = time.monotonic() + GEMINI_BUDGET_SEC
     try:
         for i, model in enumerate(models):
             try:
-                pcm, rate = gemini_tts(lines, model)
-                return pcm, rate, model
+                _synth(lines, model, done)
+                if len({r for _, r, _ in done.values()}) != 1:
+                    raise RuntimeError("조각마다 sample rate 가 다름")
+                return done
             except Exception as e:
                 last = e
                 if isinstance(e, TTSBudgetExceeded) or _remaining() < 60:
                     print(f"⚠️ {model} 실패 ({str(e)[:160]}) — Gemini 시간 예산이 남지 않아 대체 모델은 건너뜀")
                     break
                 if i + 1 < len(models):
-                    print(f"⚠️ {model} 실패 ({str(e)[:160]}) → 대체 모델 {models[i + 1]} 로 다시 합성")
+                    print(f"⚠️ {model} 실패 ({str(e)[:160]}) → 남은 조각만 대체 모델 {models[i + 1]} 로 이어 합성 (완성 {len(done)}개 유지)")
     finally:
         _deadline = None
     raise last
 
 
 def pcm_to_mp3(pcm, rate, out):
-    """PCM(16-bit mono) → MP3(48k mono). ffmpeg 우선, 없으면 lameenc(순수 파이썬) 폴백."""
+    """PCM(16-bit mono) → MP3(48k mono, 믹싱 없이 목소리만). ffmpeg 우선, 없으면 lameenc(순수 파이썬) 폴백."""
     try:
         with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
             w = wave.open(tf, "wb")
@@ -240,20 +281,38 @@ def pcm_to_mp3(pcm, rate, out):
         open(out, "wb").write(bytes(data))
 
 
-def gtts_fallback(lines, out):
-    """gTTS로 줄별 합성 후 이어붙여 MP3."""
+def gtts_voice(lines):
+    """gTTS 로 줄마다 합성 → (pcm, rate, {줄 번호: 시작 초}). gTTS 는 언어마다 목소리가 하나뿐이라
+    그대로 쓰면 한 사람이 두 역할을 하는 것처럼 들린다 → 알렉스는 목소리를 낮춰 두 사람으로 구분한다."""
     from gtts import gTTS
-    from pydub import AudioSegment
-    combined = AudioSegment.silent(duration=300)
-    for sp, lang, txt in lines:
+    rate, out, at = 24000, [b"\x00\x00" * 7200], {}
+    for i, (sp, lang, txt) in enumerate(lines):
         if not txt.strip():
             continue
-        with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
-            gTTS(text=txt, lang=("ko" if lang == "ko" else "en")).save(tf.name)
-            seg = AudioSegment.from_mp3(tf.name)
-        combined += seg + AudioSegment.silent(duration=250)
-        os.remove(tf.name)
-    combined.export(out, format="mp3", bitrate="48k")
+        buf = io.BytesIO()
+        gTTS(text=txt, lang=("ko" if lang == "ko" else "en")).write_to_fp(buf)
+        low = ["-af", f"aresample={rate},asetrate={rate}*0.78,aresample={rate},atempo=1.28"] if sp == "알렉스" else []
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", "-", *low, "-f", "s16le", "-ac", "1", "-ar", str(rate), "-"],
+                             input=buf.getvalue(), capture_output=True, check=True).stdout
+        at[i] = sum(map(len, out)) / 2 / rate - 0.125  # 앞 쉼(250ms)의 가운데
+        out += [pcm, b"\x00\x00" * (rate // 4)]
+    return b"".join(out), rate, at
+
+
+def finish(pieces, rate, lines, out, line_times=None):
+    """목소리 조각 → 배경음악·효과음 입힌 MP3. 믹싱이 안 되면 목소리만이라도 낸다(합성 한도를 다시 쓰지 않게)."""
+    try:
+        import radio_mix
+        r = radio_mix.produce(pieces, rate, lines, out, line_times)
+        cover = "" if r["coverage"] is None else f" · 대본 일치 {r['coverage']:.0%}"
+        print(f"🎚️ 믹싱: 배경음악 + 징글 {r['stings']}/{r['want_stings']} · 정답음 {r['dings']}/{r['want_dings']}{cover}")
+        if r["coverage"] is not None and r["coverage"] < 0.85:
+            print("⚠️ 대본 일치가 낮음 — 빠지거나 잘못 읽은 대사가 있을 수 있으니 들어 보고 확인")
+        return True
+    except Exception as e:
+        print(f"⚠️ 믹싱 실패 ({type(e).__name__}: {str(e)[:200]}) → 배경음악·효과음 없이 목소리만")
+        pcm_to_mp3((b"\x00\x00" * int(0.3 * rate)).join(p for _, p in pieces), rate, out)
+        return False
 
 
 def update_episodes(week, engine, nlines, model=None):
@@ -287,27 +346,39 @@ def update_episodes(week, engine, nlines, model=None):
 
 
 def build_episode(html_path, allow_fallback):
-    """한 주차 페이지 → MP3. 성공 시 (week, engine, 줄수), 실패 시 None."""
+    """한 주차 페이지 → MP3. 성공 시 (week, engine, 줄수), 실패 시 None(기존 파일은 그대로)."""
     week, lines = parse_radio_html(html_path)
     if not lines:
         print(f"⚠️ {week}: 대본 라인 없음 — 건너뜀")
         return None
     out = os.path.join(RADIO_DIR, f"ep-{week}.mp3")
-    engine, model = "gemini", None
     try:
-        pcm, rate, model = gemini_tts_ladder(lines)
-        pcm_to_mp3(pcm, rate, out)
+        done = gemini_tts_ladder(lines)
+        engine, model = "gemini", "+".join(dict.fromkeys(done[k][2] for k in sorted(done)))
+        rate = next(iter(done.values()))[1]
+        finish([(k[0], done[k][0]) for k in sorted(done)], rate, lines, out)
     except Exception as e:
         if not allow_fallback:
-            print(f"⚠️ {week}: Gemini TTS 실패 ({str(e)[:80]}) — 폴백 없이 건너뜀")
+            print(f"⚠️ {week}: Gemini TTS 실패 ({str(e)[:160]}) — 기계음으로 대신하지 않고 보류")
             return None
         print(f"⚠️ Gemini TTS 실패 ({e}) → gTTS 폴백")
         engine, model = "gtts", None
-        gtts_fallback(lines, out)
+        pcm, rate, at = gtts_voice(lines)
+        finish([(0, pcm)], rate, lines, out, at)
     update_episodes(week, engine, len(lines), model)
     size_kb = os.path.getsize(out) // 1024
     print(f"✅ {engine} TTS{' (' + model + ')' if model else ''} · docs/radio/ep-{week}.mp3 · {size_kb}KB · {len(lines)}줄")
     return week, engine, len(lines)
+
+
+def episode_ready(week):
+    """그 주 회차가 이미 Gemini 목소리로 만들어져 있나 (gTTS 로 나간 회차는 '다시 만들 대상')."""
+    try:
+        eps = json.load(open(os.path.join(RADIO_DIR, "episodes.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return any(e.get("week") == week and e.get("engine") == "gemini"
+               and os.path.exists(os.path.join(RADIO_DIR, e.get("file", ""))) for e in eps)
 
 
 def audio_stats(pcm, rate):
@@ -364,6 +435,7 @@ def build_samples(html_path, models, n, start, out_dir):
             pcm, rate = gemini_tts(window, model)
             out = os.path.join(out_dir, f"sample-{re.sub(r'[^A-Za-z0-9._-]', '_', model)}.mp3")
             pcm_to_mp3(pcm, rate, out)
+            finish([(0, pcm)], rate, window, out[:-4] + "-mix.mp3")  # 실제 방송처럼 배경음악·효과음까지
             st = audio_stats(pcm, rate)
             st.update(rate=rate, sec_per_line=round(st["sec"] / len(window), 2),
                       chars_per_sec=round(chars / st["sec"], 1) if st["sec"] else 0.0,
@@ -414,7 +486,13 @@ def main():
         p = os.path.join(DOCS, f"radio-{wk}.html")
         targets.append((p if os.path.exists(p) else os.path.join(DOCS, "radio.html"), False))
     else:
-        targets.append((os.path.join(DOCS, "radio.html"), True))  # 기존 동작(주간 자동)
+        hub = os.path.join(DOCS, "radio.html")
+        if "--if-needed" in args:
+            wk = parse_radio_html(hub)[0]
+            if episode_ready(wk):
+                print(f"RADIO_STATUS=exists\nℹ️ {wk} 회차가 이미 있음 — 새로 만들지 않음")
+                return
+        targets.append((hub, "--allow-gtts" in args))
 
     done, last = 0, None
     for html_path, allow_fb in targets:
@@ -422,8 +500,10 @@ def main():
         if r:
             done += 1; last = r
     if not last:
+        print("RADIO_STATUS=deferred")
         sys.exit("❌ 생성된 에피소드 없음")
     # 워크플로우 호환 출력(마지막 에피소드 기준)
+    print("RADIO_STATUS=built")
     print(f"EPISODE_FILE=radio/ep-{last[0]}.mp3")
     print(f"EPISODE_WEEK={last[0]}")
     print(f"🏁 총 {done}/{len(targets)}개 에피소드 생성 완료")
