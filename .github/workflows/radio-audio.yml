@@ -3,8 +3,17 @@ on:
   schedule:
     # UTC 08:00 금 = KST 17:00 금. 주간 복습 루틴(15:30 KST)이 대본을 갱신한 뒤 실행.
     - cron: '0 8 * * 5'
+    # 재시도: 금요일에 Gemini 하루 한도 등으로 보류됐을 때만 실제로 만든다(--if-needed). 한도 리셋 = KST 17시(겨울)/16시(여름).
+    - cron: '0 9 * * 6'
+    # 마지막 기회: 이때도 Gemini 가 안 되면 gTTS 로라도 발행(--allow-gtts)
+    - cron: '0 9 * * 0'
   workflow_dispatch:
     inputs:
+      allow_gtts:
+        description: 'Gemini 가 안 되면 gTTS(기계음)로라도 발행 (끄면 보류)'
+        type: boolean
+        required: false
+        default: false
       model:
         description: 'Gemini TTS 모델 override (비우면 스크립트 기본값 gemini-3.8-flash-tts → 실패 시 lite)'
         required: false
@@ -25,13 +34,13 @@ permissions:
   contents: write
 concurrency:
   group: radio-audio
-  cancel-in-progress: true
+  cancel-in-progress: false   # 만들던 회차를 끊으면 하루 한도만 날린다 → 뒤 실행이 기다림
 jobs:
   audio:
     runs-on: ubuntu-latest
-    # 기본 모델이 일일 한도로 중간에 실패하면 대체 모델(lite)로 에피소드 전체를 다시 합성(정상 ≈ 9분, 다시 합성 포함 ≈ 18분).
-    # Gemini 는 모델·재시도 합계 25분 예산(GEMINI_TTS_BUDGET_SEC)에서 끊고 gTTS 로 → 준비 + 25분 + gTTS 가 40분 안
-    timeout-minutes: 40
+    # 기본 모델이 일일 한도로 중간에 막히면 남은 조각만 대체 모델(lite)로 이어 만든다(정상 ≈ 5분 + 믹싱 ≈ 3분).
+    # Gemini 는 모델·재시도 합계 25분 예산(GEMINI_TTS_BUDGET_SEC)에서 끊는다 → 준비 + 25분 + gTTS + 믹싱이 50분 안
+    timeout-minutes: 50
     steps:
       - name: 📥 체크아웃
         uses: actions/checkout@v4
@@ -44,16 +53,27 @@ jobs:
       - name: 📦 의존성 설치 (ffmpeg + TTS)
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install requests gTTS pydub
-      - name: 🎙️ 라디오 오디오 생성 (Gemini TTS → MP3, 실패 시 대체 모델 → gTTS)
+          pip install requests gTTS numpy
+          # 효과음 자리 찾기용 음성 인식. 설치가 안 돼도 방송은 나가야 하므로 실패를 허용(징글이 조각 경계에만 들어감)
+          pip install faster-whisper || echo "::warning::faster-whisper 설치 실패 — 효과음 일부 생략"
+      - name: 🎙️ 라디오 오디오 생성 (Gemini TTS + 배경음악·효과음 → MP3)
         if: ${{ !inputs.sample_models }}
         run: |
-          python scripts/build_radio_audio.py | tee /tmp/radio_out.txt
-          grep '^EPISODE_FILE=' /tmp/radio_out.txt >> "$GITHUB_ENV"
-          grep '^EPISODE_WEEK=' /tmp/radio_out.txt >> "$GITHUB_ENV"
+          # 이번 주 회차를 만들었으면 built / 이미 있으면 exists / Gemini 가 막혀 보류면 deferred
+          python -u scripts/build_radio_audio.py $RADIO_ARGS | tee /tmp/radio_out.txt || true
+          grep -E '^(EPISODE_FILE|EPISODE_WEEK|RADIO_STATUS)=' /tmp/radio_out.txt >> "$GITHUB_ENV"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_TTS_MODEL: ${{ github.event.inputs.model }}
+          RADIO_ARGS: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 9 * * 0' && '--if-needed --allow-gtts' || '--if-needed') || (inputs.allow_gtts && '--allow-gtts' || '') }}
+      # 브랜치 시험 실행: 커밋·발송 대신 완성 MP3 를 아티팩트로
+      - name: 📦 브랜치 실행 결과 올리기
+        if: ${{ env.RADIO_STATUS == 'built' && github.ref != 'refs/heads/main' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: radio-episode-${{ github.run_id }}
+          path: docs/${{ env.EPISODE_FILE }}
+          retention-days: 7
       # 🧪 모델 비교: docs/ 는 안 건드리고 샘플 MP3 + 지표만 아티팩트로 (모델 교체 전 귀로 비교용)
       - name: 🧪 모델 비교 샘플 (커밋·발송 없음)
         if: ${{ inputs.sample_models }}
@@ -77,7 +97,7 @@ jobs:
           if-no-files-found: warn
       - name: 💾 커밋·푸시
         # main 에서만: 브랜치로 수동 실행하면 아래 'push HEAD:main' 이 브랜치 커밋을 main 에 밀어 넣는다
-        if: ${{ !inputs.sample_models && github.ref == 'refs/heads/main' }}
+        if: ${{ env.RADIO_STATUS == 'built' && github.ref == 'refs/heads/main' }}
         run: |
           git config user.email "actions@github.com"
           git config user.name "GitHub Actions"
@@ -96,7 +116,7 @@ jobs:
             done
           fi
       - name: 📲 텔레그램 발송 (네이티브 음성 우선, 없으면 링크)
-        if: ${{ !inputs.sample_models && github.ref == 'refs/heads/main' }}
+        if: ${{ env.RADIO_STATUS == 'built' && github.ref == 'refs/heads/main' }}
         run: |
           BASE="https://ok0327-dot.github.io/english-feedback"
           PAGE="$BASE/radio.html"
@@ -120,6 +140,20 @@ jobs:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
           KNH: ${{ secrets.KNH_SEND_SECRET }}
+      - name: ⏳ 보류 알림
+        if: ${{ env.RADIO_STATUS == 'deferred' && github.ref == 'refs/heads/main' }}
+        run: |
+          if [ "$EVENT" = schedule ]; then
+            MSG="⏳ 이번 주 영어 라디오는 Gemini 음성이 막혀(하루 무료 한도 등) 아직 못 만들었어요. 다음 예약 실행(토·일 18시쯤)에 자동으로 다시 만들어요."
+          else
+            MSG="⏳ 영어 라디오 수동 실행: Gemini 음성이 막혀 만들지 못했어요. 기존 회차는 그대로예요."
+          fi
+          curl -s -X POST "https://telegram-notify-hub.dk0327.workers.dev/send" \
+            -H "X-Notify-Secret: $KNH" -H "Content-Type: application/json" \
+            --data "$(jq -nc --arg t "$MSG" '{channel:"telegram",text:$t}')" || true
+        env:
+          KNH: ${{ secrets.KNH_SEND_SECRET }}
+          EVENT: ${{ github.event_name }}
       - name: 🔔 실패 시 알림
         if: ${{ failure() && !inputs.sample_models }}
         run: |

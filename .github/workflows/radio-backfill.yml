@@ -28,7 +28,8 @@ jobs:
       - name: 📦 의존성 설치
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install requests
+          pip install requests numpy
+          pip install faster-whisper || echo "::warning::faster-whisper 설치 실패 — 효과음 일부 생략"
       - name: 🎙️ 아카이브 1주차 백필 (Gemini 전용, 폴백 없음)
         id: backfill
         run: |
