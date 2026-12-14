@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+    <title>전화영어 복습 - 2026년 12월 14일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans KR',sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.75;min-height:100vh}
+        .header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-bottom:1px solid rgba(255,255,255,.06);padding:48px 24px 40px;text-align:center}
+        .header-date{font-size:13px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .header h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:16px}
+        .header-meta{display:flex;justify-content:center;gap:24px;font-size:14px;color:#64748b}
+        .header-meta span{display:flex;align-items:center;gap:6px}
+        .cta-section{text-align:center;padding:40px 24px}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:16px;font-weight:600;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:50px;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.35)}
+        .cta-btn svg{width:20px;height:20px}
+        .cta-sub{margin-top:12px;font-size:13px;color:#64748b}
+        .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#38bdf8;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid rgba(56,189,248,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:1000}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .container{max-width:720px;margin:0 auto;padding:0 24px 80px}
+        .tabs{display:flex;gap:4px;background:#1a1a24;padding:4px;border-radius:12px;margin-bottom:32px}
+        .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:500;color:#64748b;background:0 0;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+        .tab.active{background:#262636;color:#f1f5f9}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .feedback h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .feedback h2:first-child{margin-top:0}
+        .feedback p{margin:8px 0;color:#cbd5e1}
+        .feedback .item{padding:6px 0 6px 16px;border-left:2px solid #334155;margin:6px 0;color:#cbd5e1}
+        .feedback .numbered{padding:8px 0 8px 16px;color:#cbd5e1}
+        .feedback .numbered strong{color:#38bdf8}
+        .feedback strong{color:#f1f5f9}
+        .feedback code{background:#1e293b;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#38bdf8}
+        .feedback table{width:100%;border-collapse:collapse;margin:12px 0}
+        .feedback th,.feedback td{padding:10px 14px;text-align:left;border-bottom:1px solid #262636}
+        .feedback th{color:#94a3b8;font-weight:500;font-size:13px}
+        .feedback td{color:#cbd5e1}
+        .arrow{color:#38bdf8;font-weight:700}
+        .transcript{background:#1a1a24;border-radius:12px;padding:28px;font-size:14px;line-height:2;color:#94a3b8;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Noto Sans KR',monospace}
+        .transcript .tutor{color:#38bdf8}
+        .transcript .student{color:#a78bfa}
+        @media(max-width:640px){.header{padding:32px 16px}.header h1{font-size:22px}.cta-btn{padding:14px 28px;font-size:15px}.container{padding:0 16px 60px}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-date">2026년 12월 14일</div>
+        <h1>📚 전화영어 복습</h1>
+        <div class="header-meta">
+            <span>⏱ 19분 43초</span>
+            <span>🎙 전화영어_025180304_20261214073009.m4a</span>
+        </div>
+    </div>
+    <div class="cta-section">
+        <button class="cta-btn" onclick="startReview()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Gemini에서 복습 대화 시작하기
+        </button>
+        <div class="cta-sub">클릭하면 프롬프트가 복사되고 Gemini가 열립니다</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">📋 AI 피드백</button>
+            <button class="tab" onclick="switchTab('transcript')">🎙 수업 전사</button>
+        </div>
+        <div id="tab-feedback" class="tab-content active">
+            <div class="feedback"><p><strong>0. 📌 Topic</strong></p>
+<br>
+<p>Topic: Managing and Reimbursing Business Trip Expenses</p>
+<br>
+<br>
+<p><strong>1. 📊 오늘의 대화 요약 (Summary)</strong></p>
+<br>
+<p>주말에 가족과 사우나(찜질방)에 다녀온 이야기로 가볍게 시작했고, 'facility' 발음을 연습했습니다. 이어서 교재 'Business Trip Experience'로 출장비를 어떻게 기록하는지(영수증 사진 <span class="arrow">→</span> 경비 시스템 입력 <span class="arrow">→</span> 상사 승인, 법인카드 사용) 이야기했습니다. 회사가 무엇을 <strong>reimburse</strong>해 주는지(캐디피·고객 자녀 생일 축하금 같은 현금 지출)도 다뤘습니다. 출장 중 육아비용 지원이 공정한지, 법인카드를 출퇴근 택시에 쓰거나 비즈니스석을 타는 문제도 감사팀 시각에서 토론했습니다. 마지막으로 튜터가 "one people / every people <span class="arrow">→</span> one person / every person"을 교정해 주었습니다.</p>
+<br>
+<br>
+<p><strong>2. 💬 유창성 업그레이드 (Fluency & Natural Flow)</strong></p>
+<br>
+<p><strong>① 비교할 수 없다 <span class="arrow">→</span> 공정하지 않다</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "But I think it is a little uncomfortable, how can I say, uncompares. It is uncompare to the without children."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "But I think it's a little unfair to people without kids."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "However, it could be seen as unfair to employees who don't have children."</div>
+<div class="item">💡 코칭 포인트: "Uncompare" isn't a word. What you really meant was "unfair." That one simple word says it all, and native speakers use "unfair to + people" all the time.</div>
+<p><span class="arrow">→</span> 'uncompare'는 없는 단어예요. Joey가 하고 싶었던 말은 'unfair(불공평한)'입니다. <strong>unfair to + 사람</strong>을 한 덩어리로 외워 두면 토론할 때 바로 꺼내 쓸 수 있어요.</p>
+<br>
+<p><strong>② 구분하기가 더 쉽다</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "so it is more easy distinguished to my personal expenses and corporate expenses."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "so it's easier to separate my personal expenses from my business expenses."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "This makes it easier to distinguish personal expenses from corporate expenses."</div>
+<div class="item">💡 코칭 포인트: Short words like "easy" become "easier," not "more easy." Also, "separate A from B" is a handy chunk.</div>
+<p><span class="arrow">→</span> easy처럼 짧은 말에는 more를 붙이지 않아요. 끝을 바꿔서 <strong>easier</strong>라고 말해요. "A와 B를 구분하다"는 <strong>separate A from B / distinguish A from B</strong>를 한 덩어리로 외우세요.</p>
+<br>
+<p><strong>③ 작은 구멍이 집 전체를 무너뜨린다</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "It starts a small hole, but it is a breakdown of the house or whole system."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "It starts with a small crack, but it can bring down the whole house."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "Small breaches of trust can eventually undermine the entire system."</div>
+<div class="item">💡 코칭 포인트: Your metaphor was great! Use "It starts with..." and "bring down" to make it flow like a native speaker.</div>
+<p><span class="arrow">→</span> 비유 자체가 아주 좋았어요! <strong>It starts with ~(~에서 시작돼요)</strong>와 <strong>bring down(무너뜨리다)</strong> 두 덩어리만 더하면 원어민처럼 매끄럽게 들립니다. 감사 보고 자리에서는 <strong>undermine(서서히 무너뜨리다)</strong>이 딱 맞아요.</p>
+<br>
+<p><strong>④ "every people" <span class="arrow">→</span> "everyone / every person"</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "Yeah, of course. Every people want to, yeah, business class better than economy class."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "Of course, everyone wants to fly business class rather than economy."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "Naturally, every employee would prefer business class to economy."</div>
+<div class="item">💡 코칭 포인트: "People" already means many. For one, say "person." After "every" or "everyone," the verb gets an -s: "everyone wants," "every person has."</div>
+<p><span class="arrow">→</span> people은 이미 '여러 명'이라는 뜻이에요. 한 명은 <strong>one person</strong>, 모두는 <strong>everyone / every person</strong>이라고 해요. every와 everyone은 '한 명씩 하나하나' 짚는 느낌이라서 뒤에 오는 동사 끝에 s가 붙어요: <strong>everyone wants / every person has</strong>. 오늘 말한 "One people used the calculator", "Everyone have desire", "the company don't believe"도 같은 이유로 <strong>One person / Everyone has / The company doesn't</strong>라고 하면 자연스러워요.</p>
+<br>
+<br>
+<p><strong>3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)</strong></p>
+<br>
+<p>Category: verb tense</p>
+<p>🎯 오늘의 패턴: <strong>"매번 하는 일"은 지금 모양(take, make), "이미 끝난 일"은 지난 모양(visited, was)</strong>. Joey는 이 둘을 자주 반대로 말해요.</p>
+<br>
+<table>
+<tr><th>❌ 원문 (As Said)</th><th>✅ 교정 (Corrected)</th><th>시간 신호</th></tr>
+<tr><td>"I took the picture in my mobile phone because it's possible to record."</td><td>I <strong>take</strong> pictures with my phone so I can keep a record.</td><td>usually (평소 습관)</td></tr>
+<tr><td>"So every March, I made a report"</td><td>So every March, I <strong>make</strong> a report.</td><td>every March (매년 반복)</td></tr>
+<tr><td>"And Sunday I visit the sauna in Korea"</td><td>And on Sunday, I <strong>visited</strong> a sauna.</td><td>지난 일요일 (끝난 일)</td></tr>
+<tr><td>"This weekend, it's normal but special because I spent time with my family."</td><td>This weekend <strong>was</strong> normal but special because I spent time with my family.</td><td>지난 주말 (끝난 일)</td></tr>
+</table>
+<br>
+<p>📌 핵심 규칙: <strong>usually / every ~</strong>가 들리면 지금 모양(take, make)을 써요. <strong>this weekend / on Sunday / yesterday</strong>처럼 이미 지나간 때라면 지난 모양(took, visited, was)을 써요. 말하기 전에 "이거 매번 하는 일이야, 아니면 이미 끝난 일이야?"를 1초만 떠올리세요.</p>
+<br>
+<p>🔁 따라 읽기:</p>
+<div class="item">🗣️ "When I'm on a business trip, I usually <strong>take</strong> pictures of my receipts."</div>
+<div class="item">🗣️ "Every March, I <strong>make</strong> an expense report for the audit team."</div>
+<div class="item">🗣️ "Last Sunday, I <strong>visited</strong> a sauna with my family, and we <strong>used</strong> the spa facility."</div>
+<br>
+<br>
+<p><strong>4. 📗 어휘 확장 (Vocabulary Vault)</strong></p>
+<br>
+<p><strong>1. reimburse</strong> /ˌriːɪmˈbɜːrs/ (v.)</p>
+<div class="item">뜻: (먼저 쓴 돈을) 돌려주다, 환급하다</div>
+<div class="item">실전 예문: The company reimbursed me for the caddy fee.</div>
+<div class="item">⚠️ 발음: 'rain-bows'가 아니라 '리-임-버ㄹ스'예요. 덩어리로는 <strong>reimburse + 사람 + for + 비용</strong>(회사가 나에게 그 비용을 돌려줌)으로 외우세요.</div>
+<br>
+<p><strong>2. corporate card</strong> /ˈkɔːrpərət kɑːrd/ (n.)</p>
+<div class="item">뜻: 법인카드</div>
+<div class="item">실전 예문: I pay for hotels and flights with my corporate card.</div>
+<div class="item">⚠️ 오늘 "corporation card"라고 여러 번 말했어요. 원어민은 거의 항상 <strong>corporate card</strong>(또는 company card)라고 해요.</div>
+<br>
+<p><strong>3. incur</strong> /ɪnˈkɜːr/ (v.)</p>
+<div class="item">뜻: (비용을) 발생시키다, 들게 하다</div>
+<div class="item">실전 예문: We incurred extra costs because our flight was delayed.</div>
+<br>
+<p><strong>4. receipt</strong> /rɪˈsiːt/ (n.)</p>
+<div class="item">뜻: 영수증</div>
+<div class="item">실전 예문: Please attach all receipts to your expense report.</div>
+<div class="item">⚠️ 발음: p는 소리 내지 않아요 <span class="arrow">→</span> '리-씻'</div>
+<br>
+<p><strong>5. facility</strong> /fəˈsɪləti/ (n.)</p>
+<div class="item">뜻: 시설</div>
+<div class="item">실전 예문: The hotel has a great fitness facility for business travelers.</div>
+<br>
+<p><strong>6. lavishly</strong> /ˈlævɪʃli/ (adv.)</p>
+<div class="item">뜻: 아낌없이, 펑펑 (돈을 과하게 쓰는 느낌)</div>
+<div class="item">실전 예문: The corporate card should never be used lavishly.</div>
+<br>
+<br>
+<p><strong>5. 📝 실전 복습 챌린지 (Practice)</strong></p>
+<br>
+<p><strong>Q1. (쉬움)</strong> 튜터에게 평소 습관을 설명하세요. <span class="arrow">→</span> "출장 가면 저는 보통 법인카드로 호텔비를 내요."</p>
+<p>✅ 모범 답안: When I go on a business trip, I usually pay for the hotel with my corporate card.</p>
+<br>
+<p><strong>Q2. (중간)</strong> 지난 출장 이야기를 하세요. <span class="arrow">→</span> "지난주에 고객과 골프를 쳤는데, 캐디피를 현금으로 냈고 회사가 환급해 줬어요."</p>
+<p>✅ 모범 답안: Last week, I played golf with a client. I paid the caddy fee in cash, and the company reimbursed me.</p>
+<br>
+<p><strong>Q3. (어려움)</strong> 감사팀 입장에서 의견을 말하세요. <span class="arrow">→</span> "법인카드를 펑펑 쓰는 건 작은 문제처럼 보여도, 결국 회사 전체의 신뢰를 무너뜨릴 수 있어요."</p>
+<p>✅ 모범 답안: Using the corporate card lavishly may look like a small problem, but it can bring down trust in the whole company.</p>
+<br>
+<br>
+<p><strong>6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)</strong></p>
+<br>
+<p>✨ <strong>Good Job</strong></p>
+<p>> "So we first give our cash and then we reimburse that money to my company, from my company."</p>
+<br>
+<p>방금 배운 <strong>reimburse</strong>를 몇 분 만에 실제 업무 상황(고객 자녀 생일 축하금)에 넣어 말했어요. 게다가 "to my company"라고 말한 뒤 스스로 "from my company"로 고치려고 했죠. 새 단어를 듣고 끝내지 않고 <strong>바로 써 보고 스스로 고치는 습관</strong>이 실력을 가장 빨리 키웁니다. 👏</p>
+<p>(한 걸음 더: 돈을 돌려주는 쪽은 회사니까 <strong>"the company reimburses us"</strong>라고 말하면 완벽해요.)</p>
+<br>
+<p>🚀 <strong>내일의 한 문장</strong></p>
+<p>> 🗣️ "In my company, everyone uses the corporate card only for business. By the way, what kinds of expenses do companies usually reimburse in your country?"</p>
+<br>
+<p>(<strong>everyone uses</strong>처럼 끝에 s를 붙이고, 새 단어 <strong>reimburse</strong>로 대화를 열어 보세요!)</p>
+<br>
+<br>
+<p><strong>[성과 지표]</strong></p>
+<br>
+<p><strong>🎯 유창성 점수: 6.5 / 10</strong></p>
+<br>
+<p><strong>근거:</strong></p>
+<div class="item">👍 <strong>강점</strong>: 질문마다 길고 구체적으로 답했어요(캐디피, 경조사비, 출퇴근 택시 부정 사용, 비즈니스석 사례). 감사팀 경험을 살린 "small hole <span class="arrow">→</span> whole system" 비유는 수준 높은 생각을 보여 줍니다. 모르는 단어(reimburse, facility)를 바로 물어보는 적극성도 훌륭해요.</div>
+<div class="item">🔧 <strong>보완점</strong>: 지난 일과 매번 하는 일의 모양이 자주 섞이고, "one people / every people", "everyone have"처럼 사람 수에 맞는 모양이 흔들렸어요. "how can I say"나 "yeah"로 말이 끊기는 순간도 있었어요. "uncompare"처럼 단어를 만들어 내기보다 쉬운 단어(unfair)로 바꿔 말하는 연습이 필요합니다.</div>
+<br>
+<p><strong>📍 다음 수업 원포인트 액션 플랜:</strong></p>
+<p>> <strong>"말하기 전 1초 시간 체크"</strong>: 문장을 시작하기 전에 속으로 <strong>"매번 하는 일? 아니면 끝난 일?"</strong>만 확인하세요. 다음 수업의 목표는 지난 주말 이야기는 <strong>was / visited / spent</strong>로, 평소 업무 이야기는 <strong>usually + take / make / check</strong>로 일관되게 말하는 것입니다.</p></div>
+        </div>
+        <div id="tab-transcript" class="tab-content">
+            <div class="transcript"><span class="tutor">[Tutor]</span> Hello, Joey [?Tisha], good morning. [?]
+
+<span class="student">[Student]</span> Good morning, how are you?
+
+<span class="tutor">[Tutor]</span> Yeah, good evening. How are you today? [?]
+
+<span class="student">[Student]</span> I&#x27;m good. Yeah, I&#x27;m good. [?]
+
+<span class="tutor">[Tutor]</span> I&#x27;m good, thank you. My name is Bibi [?Dibi] and I&#x27;ll be doing your class here on Carrot English. Your name is Joey, am I correct?
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right. Nice to meet you, Dibi. [?]
+
+<span class="tutor">[Tutor]</span> Nice to meet you also, Joey. It&#x27;s Bibi, B-I-B-I.
+
+<span class="student">[Student]</span> Sorry.
+
+<span class="tutor">[Tutor]</span> No, it&#x27;s fine.
+
+<span class="student">[Student]</span> Yeah. Okay. Great name. [?]
+
+<span class="tutor">[Tutor]</span> Thank you. And how was your weekend?
+
+<span class="student">[Student]</span> This weekend, it&#x27;s normal but special because I spent time with my family. Usually I work after Monday to Friday, I work in another city, and only Fridays and Sunday I meet family and spend time. So yeah. So it is normal and great. And Sunday I visit the sauna in Korea, that is the bed and some spa, yeah, with the spa. Yeah, so we use that facility. Yeah, we use the facility.
+
+<span class="tutor">[Tutor]</span> Very good, very nice.
+
+<span class="student">[Student]</span> Yeah, and teacher, I forgot that pronunciation [?Pax]. Facility, right? [?]
+
+<span class="tutor">[Tutor]</span> Facility.
+
+<span class="student">[Student]</span> Facility. Oh, sorry. One more, please.
+
+<span class="tutor">[Tutor]</span> Facility.
+
+<span class="student">[Student]</span> Facility.
+
+<span class="tutor">[Tutor]</span> Facility.
+
+<span class="student">[Student]</span> Facility.
+
+<span class="tutor">[Tutor]</span> Facility. That&#x27;s it [?There&#x27;s it]. That&#x27;s it [?There&#x27;s it]. Good. Good.
+
+<span class="student">[Student]</span> Facility. We use that facility.
+
+<span class="tutor">[Tutor]</span> Yeah, we use that facility. Good.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Very good. Very good. Okay, that&#x27;s good. Do you have your material [?media] book to do your class?
+
+<span class="student">[Student]</span> Oh, yeah.
+
+<span class="tutor">[Tutor]</span> Business trip experience? [?]
+
+<span class="student">[Student]</span> Yeah, usually we use the daily topic, the business trip experience today topic.
+
+<span class="tutor">[Tutor]</span> Okay.
+
+<span class="student">[Student]</span> Yes, yes, yes.
+
+<span class="tutor">[Tutor]</span> Okay, so we&#x27;re going to look at the picture and we&#x27;re going to talk about it.
+
+<span class="student">[Student]</span> Look at the picture and talk about it. [?]
+
+<span class="tutor">[Tutor]</span> And then let&#x27;s start with the first question. What is happening in the picture?
+
+<span class="student">[Student]</span> Okay, I see. I can see their picture and this picture describes two people working at the desk. One people used the calculator and another people used a notebook. And on the desk, two calculators and there are a chart and someone&#x27;s number. So I guess they are working about budget or expenses. Everyone wears a shirt and one guy uses a tie. So it is the office and they are employee, the office worker.
+
+<span class="tutor">[Tutor]</span> Yeah, okay. Okay, let&#x27;s go to the next one. How do you usually record your business trip expenses?
+
+<span class="student">[Student]</span> Uh, usually when I, uh, have a business trip, uh, when I, uh, visit trip, and meantime, I&#x27;m so busy. So usually if I pay something, the hotel or restaurant or some coffee shop, I took the picture in my mobile phone because it&#x27;s possible to record. And then come back my business trip, I&#x27;m recording that receipt [?restriction] to my business expenses system and then I enter that information and allow to my boss. And everything is great. And another way, I use the corporate card every two years [?], so it is more easy distinguished to my personal expenses and corporate expenses.
+
+<span class="tutor">[Tutor]</span> All right, good. So when you are on your business trip, you take pictures of whatever you are paying for so that you can hand it over to your boss so she can compensate you for that. Very, very nice. Okay, good. What kind of expenses might be incurred on a business trip? So you need to tell me the different... you&#x27;ve been on many business trips, so you can tell me about what kind of expenses happen when you are there.
+
+<span class="student">[Student]</span> A big part of expenses is the budget is the transportation and hotel. Because two kinds of expenses are the major expenses. So usually we use that corporate card and we pay them. And the small thing is their eating or go to the restaurant or meet their client or have a lunch or dinner, etc. Sometimes if I take my corporate car, I pay the toll fee or parking fee or some extra fee. But usually it is not include the personal pay like the hotel minibar or just for my use or the product for myself, etc. If I want to go alone to the bar and drinking a lot, that expense is not used in business card because that is a personal use.
+
+<span class="tutor">[Tutor]</span> Yes, okay. Right, so that is very specific. Thank you so much for that. Okay, we&#x27;re going to discuss a little bit about your thoughts on each question in detail. What business trip expenses does your company reimburse you? So you told me now that if you had to go to a bar for yourself, you have to pay for that yourself. So tell me now, what does your company reimburse you when you are on a trip?
+
+<span class="student">[Student]</span> I see. Before I answer [?say a burst], I ask for you. I see the first time the rainbows. What&#x27;s mean, teacher? Rainbows. Is it right pronunciation? [?]
+
+<span class="tutor">[Tutor]</span> Reimburse [?Re-in-burst].
+
+<span class="student">[Student]</span> One more, please.
+
+<span class="tutor">[Tutor]</span> Okay, let&#x27;s quickly do the pronunciation, then we can do the meaning. So let&#x27;s see. Reimburse [?Re-in-burst].
+
+<span class="student">[Student]</span> Rainbows. Rainbows. Rainbows. [?]
+
+<span class="tutor">[Tutor]</span> Not rain. Not rain. Reimburse [?Re-in-burst].
+
+<span class="student">[Student]</span> Reimburse [?Re-in-burst].
+
+<span class="tutor">[Tutor]</span> Reimburse [?Re-in-burst]. Yes.
+
+<span class="student">[Student]</span> Reimburse [?Re-in-burst]. Okay, what&#x27;s the meaning of this? Reimburse.
+
+<span class="tutor">[Tutor]</span> Reimburse. To give back to you, to what they owe you for what they... To pay someone back money that they already spent.
+
+<span class="student">[Student]</span> Yeah, to pay someone back money they already spent for work. [?] So if I pay already and the company will give me back my money, right?
+
+<span class="tutor">[Tutor]</span> Yes. Instead of saying &quot;I paid already, the company will give me back,&quot; you say &quot;I paid already, the company will reimburse.&quot;
+
+<span class="student">[Student]</span> Reimburse. I understand that situation. And I think it is about the cash, because we use the corporation card but sometimes we need to use the cash. For example, if I go to the play, go play to the golf with my client and go to field, and at that situation we pay the some kind of, some kind of use the cash, like they&#x27;re used to... I forgot that name. There they have some guys, some woman&#x27;s carry, carry [?], yeah, we made the caddy fee [?KP caddy P]. But usually caddy fees [?caddy piece] they pay the cash, not use the corporate card. But it is the purpose to meet the client, not the person. So we play the golf and pay the cash through caddy fee [?KDP], and then we reimburse to the company that cost fee [?P]. And other things are similar. If I use the cash and then we reimburse that pay. Another story, if I go to the client daughter&#x27;s birthday, we will pay the money, we will give the money, but it is impossible to use the credit card, corporation card. So we first give our cash and then we reimburse that money to my company, from my company.
+
+<span class="tutor">[Tutor]</span> Alright. Now we&#x27;re going down to the next question. Some people believe that child care costs incurred while parents are away for business should be reimbursed. What do you think?
+
+<span class="student">[Student]</span> That is a difficult question. Let me explain to you. I think...
+
+<span class="tutor">[Tutor]</span> Oh, you understand the question?
+
+<span class="student">[Student]</span> Oh, yes, I understand the question, but just my answer is a little difficult to that answer to my question, to the question. First, I... a part I agree that because sometimes, yeah, it&#x27;s true. Sometimes it&#x27;s a long travel in the abroad. It is impossible to meet the children. And sometimes we will pay the children care cost. But I think it is a little uncomfortable, how can I say, uncompares. It is uncompare to the without children.
+
+<span class="tutor">[Tutor]</span> You cannot compare without the kids.
+
+<span class="student">[Student]</span> Uncompare, yes, uncompare. Because some people don&#x27;t have kids, yeah, and they work alone. But only that pay is to only have a kids employee, yeah, for the employees. So I mean it is a little a part of some, some part of some parties there great policy [?] in the company, but sometimes it... I forgot that word.
+
+<span class="tutor">[Tutor]</span> Impossible.
+
+<span class="student">[Student]</span> Yeah, impossible.
+
+<span class="tutor">[Tutor]</span> Okay. All right. Let&#x27;s go to question three.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Some people take advantage of business trip expenses and spend more than they normally would. What is your opinion?
+
+<span class="student">[Student]</span> Yes, it&#x27;s possible because people want to use the corporation card and corporation pay. So I work at the audit team. So every March, I made a report, expensive report [?]. And many people have some used bad situation, and for example, some people use the corporation card the taxi, the taxi is the only go to the work or come back their home. But if it&#x27;s just a normal go work but they use the corporation card, we, yeah, we forbid that situation. So yeah, that is problem. And another situation...
+
+<span class="tutor">[Tutor]</span> Uh-huh.
+
+<span class="student">[Student]</span> Another situation, yeah, some people go to the business trip, take the business class, another economic class, and use the class.
+
+<span class="tutor">[Tutor]</span> Oh, they take the higher grade.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> Oh my god.
+
+<span class="student">[Student]</span> But our policy is to only give the economy class, but some people use their corporation card and they take their, yeah, economy, another, they use their not economy, how can I say, business class or first class?
+
+<span class="tutor">[Tutor]</span> Yeah, business.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right. Business class.
+
+<span class="tutor">[Tutor]</span> So first you get first class, and then you get business class, and then you get economy class.
+
+<span class="student">[Student]</span> Okay, you right.
+
+<span class="tutor">[Tutor]</span> Okay, now we&#x27;re going to make some... I want you to think of some questions for this topic and tell it to me so we can discuss it.
+
+<span class="student">[Student]</span> Okay, I see. So how can I?
+
+<span class="tutor">[Tutor]</span> So maybe you want to create a question where we both can talk about it. Like, for example, you mentioned to me about some people taking business class and first class instead of economy class. What is your idea? What do you think about that situation? So I will say, for me, a ticket to go onto the plane and to go from one country to the other, I would rather go economy class, not for any other reason. It&#x27;s the same as sitting in business or in economy, in first class. I know the luxury of first class and business class is different, but you&#x27;re going from one place to the other, the same destination. Why pay so much money for a bigger ticket or for a higher class ticket? So I would rather just go economy and be fine. Yeah.
+
+<span class="student">[Student]</span> I see.
+
+<span class="tutor">[Tutor]</span> And you, how do you feel about that? Do you prefer economy or do you prefer business class? What do you prefer?
+
+<span class="student">[Student]</span> Yeah, of course. Every people want to, yeah, business class better than economy class. But we focus on that. That card is the corporation card, not personal card. Everyone have desire. Yeah, desire used the corporation card and better, nice choice. But sometimes if I use the bad use like this, the company don&#x27;t believe their employee and the system don&#x27;t believe their employee. So the system is confused in our situation. So everyone don&#x27;t believe their, don&#x27;t trust the employee and the co-worker. It is a big problem. The pay is just a small part of the company pay, but the system believes in trust, don&#x27;t trust, and concurs [?]. That is a big problem. It starts a small hole, but it is a breakdown of the house or whole system. So I think expenses of company is similar.
+
+<span class="tutor">[Tutor]</span> Right. Okay, I just want to make a correction. I want to explain it to you. That&#x27;s why I&#x27;m telling you this correction on the call. So I heard one or two times you said &quot;one people&quot; or you said &quot;every people.&quot; Okay, I want to correct you. Let&#x27;s quickly talk about &quot;people.&quot; &quot;People&quot; is plural, means a lot of people. A lot of people.
+
+<span class="student">[Student]</span> Person. [?]
+
+<span class="tutor">[Tutor]</span> Yeah. When you say &quot;person,&quot; you mean singular. One person.
+
+<span class="student">[Student]</span> One person.
+
+<span class="tutor">[Tutor]</span> So when you&#x27;re going to, yeah, if you&#x27;re speaking about, for example, the picture, you&#x27;re going to say &quot;one person is using the calculator and the other is writing in the notebook.&quot; Right? Great. One person. Say, for example, you&#x27;re going to say in the company, you&#x27;re going to talk about all people in the company, you&#x27;re going to say &quot;every person in the company,&quot; one by one, every person. But if you want to just speak about everyone in the company, you&#x27;re going to say &quot;the people in the company.&quot; So you said the person is the one person and the group of people is the people, right? [?]
+
+<span class="student">[Student]</span> Yes.
+
+<span class="tutor">[Tutor]</span> But then when you speak about, for example, &quot;every person needs to consider that the company card is not used,&quot; let me say, &quot;lavishly.&quot; So you cannot use it lavishly, right? You cannot just take the card for your own personal use. So you&#x27;re going to say &quot;every person has to consider that they cannot just use the card when they feel like.&quot;
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> So you&#x27;re talking about every person, meaning all the people, one by one.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Right. Good.
+
+<span class="student">[Student]</span> I understand, thank you [?Joey]. Okay.
+
+<span class="tutor">[Tutor]</span> No, you&#x27;re welcome. Alright, Joey, I hope you understood today&#x27;s lesson and you&#x27;re happy with everything. You take care, have a lovely day. Have a special day.
+
+<span class="student">[Student]</span> You take care, Bibi [?Rabbi] teacher. Thank you.</div>
+        </div>
+    </div>
+    <div class="toast" id="toast">✅ 프롬프트가 복사되었습니다!</div>
+    <script>
+        const REVIEW_PROMPT="너는 나의 영어 회화 복습 파트너야. 오늘 내 전화영어 수업 내용을 기반으로 대화하면서 복습을 도와줘.\n\n[오늘 수업 전사 내용]\n[Tutor] Hello, Joey [?Tisha], good morning. [?]\n\n[Student] Good morning, how are you?\n\n[Tutor] Yeah, good evening. How are you today? [?]\n\n[Student] I'm good. Yeah, I'm good. [?]\n\n[Tutor] I'm good, thank you. My name is Bibi [?Dibi] and I'll be doing your class here on Carrot English. Your name is Joey, am I correct?\n\n[Student] Yeah, you're right. Nice to meet you, Dibi. [?]\n\n[Tutor] Nice to meet you also, Joey. It's Bibi, B-I-B-I.\n\n[Student] Sorry.\n\n[Tutor] No, it's fine.\n\n[Student] Yeah. Okay. Great name. [?]\n\n[Tutor] Thank you. And how was your weekend?\n\n[Student] This weekend, it's normal but special because I spent time with my family. Usually I work after Monday to Friday, I work in another city, and only Fridays and Sunday I meet family and spend time. So yeah. So it is normal and great. And Sunday I visit the sauna in Korea, that is the bed and some spa, yeah, with the spa. Yeah, so we use that facility. Yeah, we use the facility.\n\n[Tutor] Very good, very nice.\n\n[Student] Yeah, and teacher, I forgot that pronunciation [?Pax]. Facility, right? [?]\n\n[Tutor] Facility.\n\n[Student] Facility. Oh, sorry. One more, please.\n\n[Tutor] Facility.\n\n[Student] Facility.\n\n[Tutor] Facility.\n\n[Student] Facility.\n\n[Tutor] Facility. That's it [?There's it]. That's it [?There's it]. Good. Good.\n\n[Student] Facility. We use that facility.\n\n[Tutor] Yeah, we use that facility. Good.\n\n[Student] Okay.\n\n[Tutor] Very good. Very good. Okay, that's good. Do you have your material [?media] book to do your class?\n\n[Student] Oh, yeah.\n\n[Tutor] Business trip experience? [?]\n\n[Student] Yeah, usually we use the daily topic, the business trip experience today topic.\n\n[Tutor] Okay.\n\n[Student] Yes, yes, yes.\n\n[Tutor] Okay, so we're going to look at the picture and we're going to talk about it.\n\n[Student] Look at the picture and talk about it. [?]\n\n[Tutor] And then let's start with the first question. What is happening in the picture?\n\n[Student] Okay, I see. I can see their picture and this picture describes two people working at the desk. One people used the calculator and another people used a notebook. And on the desk, two calculators and there are a chart and someone's number. So I guess they are working about budget or expenses. Everyone wears a shirt and one guy uses a tie. So it is the office and they are employee, the office worker.\n\n[Tutor] Yeah, okay. Okay, let's go to the next one. How do you usually record your business trip expenses?\n\n[Student] Uh, usually when I, uh, have a business trip, uh, when I, uh, visit trip, and meantime, I'm so busy. So usually if I pay something, the hotel or restaurant or some coffee shop, I took the picture in my mobile phone because it's possible to record. And then come back my business trip, I'm recording that receipt [?restriction] to my business expenses system and then I enter that information and allow to my boss. And everything is great. And another way, I use the corporate card every two years [?], so it is more easy distinguished to my personal expenses and corporate expenses.\n\n[Tutor] All right, good. So when you are on your business trip, you take pictures of whatever you are paying for so that you can hand it over to your boss so she can compensate you for that. Very, very nice. Okay, good. What kind of expenses might be incurred on a business trip? So you need to tell me the different... you've been on many business trips, so you can tell me about what kind of expenses happen when you are there.\n\n[Student] A big part of expenses is the budget is the transportation and hotel. Because two kinds of expenses are the major expenses. So usually we use that corporate card and we pay them. And the small thing is their eating or go to the restaurant or meet their client or have a lunch or dinner, etc. Sometimes if I take my corporate car, I pay the toll fee or parking fee or some extra fee. But usually it is not include the personal pay like the hotel minibar or just for my use or the product for myself, etc. If I want to go alone to the bar and drinking a lot, that expense is not used in business card because that is a personal use.\n\n[Tutor] Yes, okay. Right, so that is very specific. Thank you so much for that. Okay, we're going to discuss a little bit about your thoughts on each question in detail. What business trip expenses does your company reimburse you? So you told me now that if you had to go to a bar for yourself, you have to pay for that yourself. So tell me now, what does your company reimburse you when you are on a trip?\n\n[Student] I see. Before I answer [?say a burst], I ask for you. I see the first time the rainbows. What's mean, teacher? Rainbows. Is it right pronunciation? [?]\n\n[Tutor] Reimburse [?Re-in-burst].\n\n[Student] One more, please.\n\n[Tutor] Okay, let's quickly do the pronunciation, then we can do the meaning. So let's see. Reimburse [?Re-in-burst].\n\n[Student] Rainbows. Rainbows. Rainbows. [?]\n\n[Tutor] Not rain. Not rain. Reimburse [?Re-in-burst].\n\n[Student] Reimburse [?Re-in-burst].\n\n[Tutor] Reimburse [?Re-in-burst]. Yes.\n\n[Student] Reimburse [?Re-in-burst]. Okay, what's the meaning of this? Reimburse.\n\n[Tutor] Reimburse. To give back to you, to what they owe you for what they... To pay someone back money that they already spent.\n\n[Student] Yeah, to pay someone back money they already spent for work. [?] So if I pay already and the company will give me back my money, right?\n\n[Tutor] Yes. Instead of saying \"I paid already, the company will give me back,\" you say \"I paid already, the company will reimburse.\"\n\n[Student] Reimburse. I understand that situation. And I think it is about the cash, because we use the corporation card but sometimes we need to use the cash. For example, if I go to the play, go play to the golf with my client and go to field, and at that situation we pay the some kind of, some kind of use the cash, like they're used to... I forgot that name. There they have some guys, some woman's carry, carry [?], yeah, we made the caddy fee [?KP caddy P]. But usually caddy fees [?caddy piece] they pay the cash, not use the corporate card. But it is the purpose to meet the client, not the person. So we play the golf and pay the cash through caddy fee [?KDP], and then we reimburse to the company that cost fee [?P]. And other things are similar. If I use the cash and then we reimburse that pay. Another story, if I go to the client daughter's birthday, we will pay the money, we will give the money, but it is impossible to use the credit card, corporation card. So we first give our cash and then we reimburse that money to my company, from my company.\n\n[Tutor] Alright. Now we're going down to the next question. Some people believe that child care costs incurred while parents are away for business should be reimbursed. What do you think?\n\n[Student] That is a difficult question. Let me explain to you. I think...\n\n[Tutor] Oh, you understand the question?\n\n[Student] Oh, yes, I understand the question, but just my answer is a little difficult to that answer to my question, to the question. First, I... a part I agree that because sometimes, yeah, it's true. Sometimes it's a long travel in the abroad. It is impossible to meet the children. And sometimes we will pay the children care cost. But I think it is a little uncomfortable, how can I say, uncompares. It is uncompare to the without children.\n\n[Tutor] You cannot compare without the kids.\n\n[Student] Uncompare, yes, uncompare. Because some people don't have kids, yeah, and they work alone. But only that pay is to only have a kids employee, yeah, for the employees. So I mean it is a little a part of some, some part of some parties there great policy [?] in the company, but sometimes it... I forgot that word.\n\n[Tutor] Impossible.\n\n[Student] Yeah, impossible.\n\n[Tutor] Okay. All right. Let's go to question three.\n\n[Student] Okay.\n\n[Tutor] Some people take advantage of business trip expenses and spend more than they normally would. What is your opinion?\n\n[Student] Yes, it's possible because people want to use the corporation card and corporation pay. So I work at the audit team. So every March, I made a report, expensive report [?]. And many people have some used bad situation, and for example, some people use the corporation card the taxi, the taxi is the only go to the work or come back their home. But if it's just a normal go work but they use the corporation card, we, yeah, we forbid that situation. So yeah, that is problem. And another situation...\n\n[Tutor] Uh-huh.\n\n[Student] Another situation, yeah, some people go to the business trip, take the business class, another economic class, and use the class.\n\n[Tutor] Oh, they take the higher grade.\n\n[Student] Yeah.\n\n[Tutor] Oh my god.\n\n[Student] But our policy is to only give the economy class, but some people use their corporation card and they take their, yeah, economy, another, they use their not economy, how can I say, business class or first class?\n\n[Tutor] Yeah, business.\n\n[Student] Yeah, you're right. Business class.\n\n[Tutor] So first you get first class, and then you get business class, and then you get economy class.\n\n[Student] Okay, you right.\n\n[Tutor] Okay, now we're going to make some... I want you to think of some questions for this topic and tell it to me so we can discuss it.\n\n[Student] Okay, I see. So how can I?\n\n[Tutor] So maybe you want to create a question where we both can talk about it. Like, for example, you mentioned to me about some people taking business class and first class instead of economy class. What is your idea? What do you think about that situation? So I will say, for me, a ticket to go onto the plane and to go from one country to the other, I would rather go economy class, not for any other reason. It's the same as sitting in business or in economy, in first class. I know the luxury of first class and business class is different, but you're going from one place to the other, the same destination. Why pay so much money for a bigger ticket or for a higher class ticket? So I would rather just go economy and be fine. Yeah.\n\n[Student] I see.\n\n[Tutor] And you, how do you feel about that? Do you prefer economy or do you prefer business class? What do you prefer?\n\n[Student] Yeah, of course. Every people want to, yeah, business class better than economy class. But we focus on that. That card is the corporation card, not personal card. Everyone have desire. Yeah, desire used the corporation card and better, nice choice. But sometimes if I use the bad use like this, the company don't believe their employee and the system don't believe their employee. So the system is confused in our situation. So everyone don't believe their, don't trust the employee and the co-worker. It is a big problem. The pay is just a small part of the company pay, but the system believes in trust, don't trust, and concurs [?]. That is a big problem. It starts a small hole, but it is a breakdown of the house or whole system. So I think expenses of company is similar.\n\n[Tutor] Right. Okay, I just want to make a correction. I want to explain it to you. That's why I'm telling you this correction on the call. So I heard one or two times you said \"one people\" or you said \"every people.\" Okay, I want to correct you. Let's quickly talk about \"people.\" \"People\" is plural, means a lot of people. A lot of people.\n\n[Student] Person. [?]\n\n[Tutor] Yeah. When you say \"person,\" you mean singular. One person.\n\n[Student] One person.\n\n[Tutor] So when you're going to, yeah, if you're speaking about, for example, the picture, you're going to say \"one person is using the calculator and the other is writing in the notebook.\" Right? Great. One person. Say, for example, you're going to say in the company, you're going to talk about all people in the company, you're going to say \"every person in the company,\" one by one, every person. But if you want to just speak about everyone in the company, you're going to say \"the people in the company.\" So you said the person is the one person and the group of people is the people, right? [?]\n\n[Student] Yes.\n\n[Tutor] But then when you speak about, for example, \"every person needs to consider that the company card is not used,\" let me say, \"lavishly.\" So you cannot use it lavishly, right? You cannot just take the card for your own personal use. So you're going to say \"every person has to consider that they cannot just use the card when they feel like.\"\n\n[Student] Okay.\n\n[Tutor] So you're talking about every person, meaning all the people, one by one.\n\n[Student] Okay.\n\n[Tutor] Right. Good.\n\n[Student] I understand, thank you [?Joey]. Okay.\n\n[Tutor] No, you're welcome. Alright, Joey, I hope you understood today's lesson and you're happy with everything. You take care, have a lovely day. Have a special day.\n\n[Student] You take care, Bibi [?Rabbi] teacher. Thank you.\n\n[AI 피드백]\n**0. 📌 Topic**\n\nTopic: Managing and Reimbursing Business Trip Expenses\n\n---\n\n**1. 📊 오늘의 대화 요약 (Summary)**\n\n주말에 가족과 사우나(찜질방)에 다녀온 이야기로 가볍게 시작했고, 'facility' 발음을 연습했습니다. 이어서 교재 'Business Trip Experience'로 출장비를 어떻게 기록하는지(영수증 사진 → 경비 시스템 입력 → 상사 승인, 법인카드 사용) 이야기했습니다. 회사가 무엇을 **reimburse**해 주는지(캐디피·고객 자녀 생일 축하금 같은 현금 지출)도 다뤘습니다. 출장 중 육아비용 지원이 공정한지, 법인카드를 출퇴근 택시에 쓰거나 비즈니스석을 타는 문제도 감사팀 시각에서 토론했습니다. 마지막으로 튜터가 \"one people / every people → one person / every person\"을 교정해 주었습니다.\n\n---\n\n**2. 💬 유창성 업그레이드 (Fluency & Natural Flow)**\n\n**① 비교할 수 없다 → 공정하지 않다**\n- ❌ 학습자 원문 (As Said): \"But I think it is a little uncomfortable, how can I say, uncompares. It is uncompare to the without children.\"\n- ✅ 자연스러운 표현 (Natural): \"But I think it's a little unfair to people without kids.\"\n- 💎 비즈니스 표현 (Professional): \"However, it could be seen as unfair to employees who don't have children.\"\n- 💡 코칭 포인트: \"Uncompare\" isn't a word. What you really meant was \"unfair.\" That one simple word says it all, and native speakers use \"unfair to + people\" all the time.\n  → 'uncompare'는 없는 단어예요. Joey가 하고 싶었던 말은 'unfair(불공평한)'입니다. **unfair to + 사람**을 한 덩어리로 외워 두면 토론할 때 바로 꺼내 쓸 수 있어요.\n\n**② 구분하기가 더 쉽다**\n- ❌ 학습자 원문 (As Said): \"so it is more easy distinguished to my personal expenses and corporate expenses.\"\n- ✅ 자연스러운 표현 (Natural): \"so it's easier to separate my personal expenses from my business expenses.\"\n- 💎 비즈니스 표현 (Professional): \"This makes it easier to distinguish personal expenses from corporate expenses.\"\n- 💡 코칭 포인트: Short words like \"easy\" become \"easier,\" not \"more easy.\" Also, \"separate A from B\" is a handy chunk.\n  → easy처럼 짧은 말에는 more를 붙이지 않아요. 끝을 바꿔서 **easier**라고 말해요. \"A와 B를 구분하다\"는 **separate A from B / distinguish A from B**를 한 덩어리로 외우세요.\n\n**③ 작은 구멍이 집 전체를 무너뜨린다**\n- ❌ 학습자 원문 (As Said): \"It starts a small hole, but it is a breakdown of the house or whole system.\"\n- ✅ 자연스러운 표현 (Natural): \"It starts with a small crack, but it can bring down the whole house.\"\n- 💎 비즈니스 표현 (Professional): \"Small breaches of trust can eventually undermine the entire system.\"\n- 💡 코칭 포인트: Your metaphor was great! Use \"It starts with...\" and \"bring down\" to make it flow like a native speaker.\n  → 비유 자체가 아주 좋았어요! **It starts with ~(~에서 시작돼요)**와 **bring down(무너뜨리다)** 두 덩어리만 더하면 원어민처럼 매끄럽게 들립니다. 감사 보고 자리에서는 **undermine(서서히 무너뜨리다)**이 딱 맞아요.\n\n**④ \"every people\" → \"everyone / every person\"**\n- ❌ 학습자 원문 (As Said): \"Yeah, of course. Every people want to, yeah, business class better than economy class.\"\n- ✅ 자연스러운 표현 (Natural): \"Of course, everyone wants to fly business class rather than economy.\"\n- 💎 비즈니스 표현 (Professional): \"Naturally, every employee would prefer business class to economy.\"\n- 💡 코칭 포인트: \"People\" already means many. For one, say \"person.\" After \"every\" or \"everyone,\" the verb gets an -s: \"everyone wants,\" \"every person has.\"\n  → people은 이미 '여러 명'이라는 뜻이에요. 한 명은 **one person**, 모두는 **everyone / every person**이라고 해요. every와 everyone은 '한 명씩 하나하나' 짚는 느낌이라서 뒤에 오는 동사 끝에 s가 붙어요: **everyone wants / every person has**. 오늘 말한 \"One people used the calculator\", \"Everyone have desire\", \"the company don't believe\"도 같은 이유로 **One person / Everyone has / The company doesn't**라고 하면 자연스러워요.\n\n---\n\n**3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)**\n\nCategory: verb tense\n🎯 오늘의 패턴: **\"매번 하는 일\"은 지금 모양(take, make), \"이미 끝난 일\"은 지난 모양(visited, was)**. Joey는 이 둘을 자주 반대로 말해요.\n\n| ❌ 원문 (As Said) | ✅ 교정 (Corrected) | 시간 신호 |\n|---|---|---|\n| \"I took the picture in my mobile phone because it's possible to record.\" | I **take** pictures with my phone so I can keep a record. | usually (평소 습관) |\n| \"So every March, I made a report\" | So every March, I **make** a report. | every March (매년 반복) |\n| \"And Sunday I visit the sauna in Korea\" | And on Sunday, I **visited** a sauna. | 지난 일요일 (끝난 일) |\n| \"This weekend, it's normal but special because I spent time with my family.\" | This weekend **was** normal but special because I spent time with my family. | 지난 주말 (끝난 일) |\n\n📌 핵심 규칙: **usually / every ~**가 들리면 지금 모양(take, make)을 써요. **this weekend / on Sunday / yesterday**처럼 이미 지나간 때라면 지난 모양(took, visited, was)을 써요. 말하기 전에 \"이거 매번 하는 일이야, 아니면 이미 끝난 일이야?\"를 1초만 떠올리세요.\n\n🔁 따라 읽기:\n- 🗣️ \"When I'm on a business trip, I usually **take** pictures of my receipts.\"\n- 🗣️ \"Every March, I **make** an expense report for the audit team.\"\n- 🗣️ \"Last Sunday, I **visited** a sauna with my family, and we **used** the spa facility.\"\n\n---\n\n**4. 📗 어휘 확장 (Vocabulary Vault)**\n\n**1. reimburse** /ˌriːɪmˈbɜːrs/ (v.)\n- 뜻: (먼저 쓴 돈을) 돌려주다, 환급하다\n- 실전 예문: The company reimbursed me for the caddy fee.\n- ⚠️ 발음: 'rain-bows'가 아니라 '리-임-버ㄹ스'예요. 덩어리로는 **reimburse + 사람 + for + 비용**(회사가 나에게 그 비용을 돌려줌)으로 외우세요.\n\n**2. corporate card** /ˈkɔːrpərət kɑːrd/ (n.)\n- 뜻: 법인카드\n- 실전 예문: I pay for hotels and flights with my corporate card.\n- ⚠️ 오늘 \"corporation card\"라고 여러 번 말했어요. 원어민은 거의 항상 **corporate card**(또는 company card)라고 해요.\n\n**3. incur** /ɪnˈkɜːr/ (v.)\n- 뜻: (비용을) 발생시키다, 들게 하다\n- 실전 예문: We incurred extra costs because our flight was delayed.\n\n**4. receipt** /rɪˈsiːt/ (n.)\n- 뜻: 영수증\n- 실전 예문: Please attach all receipts to your expense report.\n- ⚠️ 발음: p는 소리 내지 않아요 → '리-씻'\n\n**5. facility** /fəˈsɪləti/ (n.)\n- 뜻: 시설\n- 실전 예문: The hotel has a great fitness facility for business travelers.\n\n**6. lavishly** /ˈlævɪʃli/ (adv.)\n- 뜻: 아낌없이, 펑펑 (돈을 과하게 쓰는 느낌)\n- 실전 예문: The corporate card should never be used lavishly.\n\n---\n\n**5. 📝 실전 복습 챌린지 (Practice)**\n\n**Q1. (쉬움)** 튜터에게 평소 습관을 설명하세요. → \"출장 가면 저는 보통 법인카드로 호텔비를 내요.\"\n✅ 모범 답안: When I go on a business trip, I usually pay for the hotel with my corporate card.\n\n**Q2. (중간)** 지난 출장 이야기를 하세요. → \"지난주에 고객과 골프를 쳤는데, 캐디피를 현금으로 냈고 회사가 환급해 줬어요.\"\n✅ 모범 답안: Last week, I played golf with a client. I paid the caddy fee in cash, and the company reimbursed me.\n\n**Q3. (어려움)** 감사팀 입장에서 의견을 말하세요. → \"법인카드를 펑펑 쓰는 건 작은 문제처럼 보여도, 결국 회사 전체의 신뢰를 무너뜨릴 수 있어요.\"\n✅ 모범 답안: Using the corporate card lavishly may look like a small problem, but it can bring down trust in the whole company.\n\n---\n\n**6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)**\n\n✨ **Good Job**\n> \"So we first give our cash and then we reimburse that money to my company, from my company.\"\n\n방금 배운 **reimburse**를 몇 분 만에 실제 업무 상황(고객 자녀 생일 축하금)에 넣어 말했어요. 게다가 \"to my company\"라고 말한 뒤 스스로 \"from my company\"로 고치려고 했죠. 새 단어를 듣고 끝내지 않고 **바로 써 보고 스스로 고치는 습관**이 실력을 가장 빨리 키웁니다. 👏\n(한 걸음 더: 돈을 돌려주는 쪽은 회사니까 **\"the company reimburses us\"**라고 말하면 완벽해요.)\n\n🚀 **내일의 한 문장**\n> 🗣️ \"In my company, everyone uses the corporate card only for business. By the way, what kinds of expenses do companies usually reimburse in your country?\"\n\n(**everyone uses**처럼 끝에 s를 붙이고, 새 단어 **reimburse**로 대화를 열어 보세요!)\n\n---\n\n**[성과 지표]**\n\n**🎯 유창성 점수: 6.5 / 10**\n\n**근거:**\n- 👍 **강점**: 질문마다 길고 구체적으로 답했어요(캐디피, 경조사비, 출퇴근 택시 부정 사용, 비즈니스석 사례). 감사팀 경험을 살린 \"small hole → whole system\" 비유는 수준 높은 생각을 보여 줍니다. 모르는 단어(reimburse, facility)를 바로 물어보는 적극성도 훌륭해요.\n- 🔧 **보완점**: 지난 일과 매번 하는 일의 모양이 자주 섞이고, \"one people / every people\", \"everyone have\"처럼 사람 수에 맞는 모양이 흔들렸어요. \"how can I say\"나 \"yeah\"로 말이 끊기는 순간도 있었어요. \"uncompare\"처럼 단어를 만들어 내기보다 쉬운 단어(unfair)로 바꿔 말하는 연습이 필요합니다.\n\n**📍 다음 수업 원포인트 액션 플랜:**\n> **\"말하기 전 1초 시간 체크\"**: 문장을 시작하기 전에 속으로 **\"매번 하는 일? 아니면 끝난 일?\"**만 확인하세요. 다음 수업의 목표는 지난 주말 이야기는 **was / visited / spent**로, 평소 업무 이야기는 **usually + take / make / check**로 일관되게 말하는 것입니다.\n\n위 내용을 바탕으로:\n1. 먼저 오늘 수업에서 내가 틀렸거나 어색했던 표현을 하나 골라서, 관련된 상황을 영어로 질문해줘.\n2. 내가 영어로 대답하면, 자연스러운지 확인하고 더 나은 표현이 있으면 알려줘.\n3. 특히 \"반복 실수 패턴\"에서 지적된 부분을 집중적으로 연습시켜줘.\n4. 이런 식으로 오늘 배운 표현들을 하나씩 복습하자.\n5. 한국어 설명은 필요할 때만 간단히, 대화는 최대한 영어로 진행해줘.\n\n그럼 시작하자!";
+        function startReview(){navigator.clipboard.writeText(REVIEW_PROMPT).then(()=>{showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)}).catch(()=>{const t=document.createElement('textarea');t.value=REVIEW_PROMPT;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)})}
+        function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+        function switchTab(n){document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',n==='feedback'?i===0:i===1));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active')}
+    </script>
+</body>
+</html>
