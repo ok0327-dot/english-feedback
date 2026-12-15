@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+    <title>전화영어 복습 - 2026년 12월 15일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans KR',sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.75;min-height:100vh}
+        .header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-bottom:1px solid rgba(255,255,255,.06);padding:48px 24px 40px;text-align:center}
+        .header-date{font-size:13px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .header h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:16px}
+        .header-meta{display:flex;justify-content:center;gap:24px;font-size:14px;color:#64748b}
+        .header-meta span{display:flex;align-items:center;gap:6px}
+        .cta-section{text-align:center;padding:40px 24px}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:16px;font-weight:600;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:50px;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.35)}
+        .cta-btn svg{width:20px;height:20px}
+        .cta-sub{margin-top:12px;font-size:13px;color:#64748b}
+        .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#38bdf8;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid rgba(56,189,248,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:1000}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .container{max-width:720px;margin:0 auto;padding:0 24px 80px}
+        .tabs{display:flex;gap:4px;background:#1a1a24;padding:4px;border-radius:12px;margin-bottom:32px}
+        .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:500;color:#64748b;background:0 0;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+        .tab.active{background:#262636;color:#f1f5f9}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .feedback h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .feedback h2:first-child{margin-top:0}
+        .feedback p{margin:8px 0;color:#cbd5e1}
+        .feedback .item{padding:6px 0 6px 16px;border-left:2px solid #334155;margin:6px 0;color:#cbd5e1}
+        .feedback .numbered{padding:8px 0 8px 16px;color:#cbd5e1}
+        .feedback .numbered strong{color:#38bdf8}
+        .feedback strong{color:#f1f5f9}
+        .feedback code{background:#1e293b;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#38bdf8}
+        .feedback table{width:100%;border-collapse:collapse;margin:12px 0}
+        .feedback th,.feedback td{padding:10px 14px;text-align:left;border-bottom:1px solid #262636}
+        .feedback th{color:#94a3b8;font-weight:500;font-size:13px}
+        .feedback td{color:#cbd5e1}
+        .arrow{color:#38bdf8;font-weight:700}
+        .transcript{background:#1a1a24;border-radius:12px;padding:28px;font-size:14px;line-height:2;color:#94a3b8;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Noto Sans KR',monospace}
+        .transcript .tutor{color:#38bdf8}
+        .transcript .student{color:#a78bfa}
+        @media(max-width:640px){.header{padding:32px 16px}.header h1{font-size:22px}.cta-btn{padding:14px 28px;font-size:15px}.container{padding:0 16px 60px}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-date">2026년 12월 15일</div>
+        <h1>📚 전화영어 복습</h1>
+        <div class="header-meta">
+            <span>⏱ 19분 12초</span>
+            <span>🎙 전화영어_025180304_20261215073105.m4a</span>
+        </div>
+    </div>
+    <div class="cta-section">
+        <button class="cta-btn" onclick="startReview()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Gemini에서 복습 대화 시작하기
+        </button>
+        <div class="cta-sub">클릭하면 프롬프트가 복사되고 Gemini가 열립니다</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">📋 AI 피드백</button>
+            <button class="tab" onclick="switchTab('transcript')">🎙 수업 전사</button>
+        </div>
+        <div id="tab-feedback" class="tab-content active">
+            <div class="feedback"><p><strong>0. 📌 Topic</strong></p>
+<br>
+<p>Topic: Childhood Memories and Whether Kids Today Grow Up Too Fast</p>
+<br>
+<br>
+<p><strong>1. 📊 오늘의 대화 요약 (Summary)</strong></p>
+<br>
+<p>텍사스에 사는 새 튜터 Trenton과의 첫 수업이었어요. 인사를 나누고 주말 이야기를 한 뒤, 크리스마스 계획을 이야기했어요. 튜터는 아내와 크리스마스 파티에 다녀왔고, Joey는 아들과 함께 바르셀로나·세비야로 가족 여행을 간다고 했어요.</p>
+<p>본 주제는 <strong>'My Childhood'</strong> 였어요. 스쿨버스 사진을 묘사하고, 걸어서 등교하던 기억, 벽치기 축구, 오락실과 코인 노래방(= karaoke room) 추억, 연락이 끊긴 어린 시절 친구 이야기를 했어요. 이때 튜터와 함께 <strong>"We're not in touch with each other."</strong> 라는 표현을 여러 번 따라 하며 정확하게 익혔어요.</p>
+<p>마지막에는 <strong>"요즘 아이들은 너무 빨리 자란다"</strong> 는 주제로 AI·SNS의 영향, 호주의 청소년 SNS 금지법, 적정 연령(12~16세)에 대해 의견을 나눴어요.</p>
+<br>
+<br>
+<p><strong>2. 💬 유창성 업그레이드 (Fluency & Natural Flow)</strong></p>
+<br>
+<p><strong>① 아들의 첫 장거리 여행</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "So my son is so young, so it is his first time to far away travel, so I'm really excited but a little afraid."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "My son is still young, and it's his first time traveling this far, so I'm excited but a little nervous."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "Since this will be my son's first long-distance trip, I'm looking forward to it, though I'm a bit apprehensive."</div>
+<div class="item">💡 코칭 포인트:</div>
+<p>Linking every idea with "so" makes the sentence sound like a chain with no stops. Use "and" or "since" to show the real connection. "His first time + -ing" is one chunk: "his first time traveling." Also, "afraid" sounds like real fear, while "nervous" is the light worry parents feel before a trip.</p>
+<p><span class="arrow">→</span> "so"로 계속 이으면 끝없이 이어지는 사슬처럼 들려요. "and"나 "since"로 진짜 관계를 보여 주세요. '처음으로 ~하는 거예요'는 <strong>"his first time + -ing"</strong> 한 덩어리로 외우면 돼요: his first time traveling. 또 "afraid"는 진짜 무서운 느낌이고, 여행 전 부모가 느끼는 가벼운 걱정은 "nervous"가 딱 맞아요.</p>
+<br>
+<p><strong>② 멀어진 친구 관계</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "Some friends kick their relationship, but some friends still have a relationship together."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "I've lost touch with some friends, but I'm still close with a few of them."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "Some of those friendships have faded over time, but I've stayed in contact with a few of them."</div>
+<div class="item">💡 코칭 포인트:</div>
+<p>"Kick" sounds like you ended the friendship on purpose. "Lose touch" is the natural chunk for friendships that slowly drift apart. Nobody did anything wrong. It just happened. In the same way, "I can't touch him" sounds like physical touching. Say "I can't reach him" or "I can't contact him."</p>
+<p><span class="arrow">→</span> "kick"은 일부러 관계를 차 버린 것처럼 들려요. 자연스럽게 멀어진 사이는 "lose touch"라는 덩어리로 말해요. 누구 잘못이 아니라 그냥 그렇게 된 느낌이에요. 같은 이유로 "I can't touch him"은 '그를 만질 수 없다'처럼 들려요. '연락이 안 돼요'는 <strong>"I can't reach him"</strong> 이나 <strong>"I can't contact him"</strong> 으로 말하세요.</p>
+<br>
+<p><strong>③ AI로 궁금한 걸 해결하는 아들</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "And if he have some question, and then he just asked the AI and observed some knowledge."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "Whenever he has a question, he just asks AI and picks up the answer right away."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "He turns to AI whenever he has a question, so he absorbs information much faster than we did."</div>
+<div class="item">💡 코칭 포인트:</div>
+<p>When the person is "he" or "she," add -s: "he has," "he asks." Also, "observe" (to watch) and "absorb" (to take in) sound similar, so say "absorb" clearly when you mean learning. "Whenever" is one smooth word for "every time ~ happens."</p>
+<p><span class="arrow">→</span> 주인공이 '그 아이 하나'(he)면 동사 끝에 s 소리가 붙어요: <strong>he has, he asks</strong>. "he have"는 원어민 귀에 툭 끊겨 들려요. 또 "observe"(지켜보다)와 "absorb"(흡수하다)는 소리가 비슷해요. '지식을 빨아들이다'는 <strong>ab-SORB</strong>로 또렷하게 말하거나, 편하게 "pick up"이라고 하세요. "~할 때마다"는 "whenever" 한 단어로 매끄럽게 이어져요.</p>
+<br>
+<p><strong>④ 한국과 미국 크기 비교</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "But in Korea, that is a more small country, better than the United States."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "But Korea is a much smaller country than the US, so we don't really have that kind of school bus system."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "Since Korea is much smaller than the US, school bus systems like that aren't very common."</div>
+<div class="item">💡 코칭 포인트:</div>
+<p>Short words like "small" and "easy" just take -er: "smaller," "easier." Then use "than," not "better than." "Better than" means "superior to," so it sounds like Korea is a better country.</p>
+<p><span class="arrow">→</span> small, easy처럼 짧은 단어는 앞에 more를 붙이지 않고 끝에 -er만 붙여요: <strong>smaller, easier</strong>. (오늘 "It's more easy"라고 한 것도 <strong>"It's easier"</strong> 가 자연스러워요.) 비교할 때는 <strong>"smaller than ~"</strong> 한 덩어리로 말하세요. "better than"을 넣으면 '미국보다 더 좋은 나라'처럼 들려요.</p>
+<br>
+<br>
+<p><strong>3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)</strong></p>
+<br>
+<p>Category: prepositions</p>
+<p>🎯 오늘의 패턴: 단어 뒤에 붙는 작은 연결 단어(for, over, into, with, of)를 빼먹거나 엉뚱한 걸 붙이는 습관</p>
+<br>
+<p>Joey는 오늘 "~을 위한 계획", "~동안 여행", "~에 넣다", "~에 동의하다"처럼 <strong>단어와 단어를 잇는 작은 연결 단어</strong>에서 여러 번 미끄러졌어요. 영어에서는 이 작은 단어가 빠지면 문장이 덜컹거리며 끊겨 들려요.</p>
+<br>
+<table>
+<tr><th>❌ 원문 (As Said)</th><th>✅ 교정 (Corrected)</th></tr>
+<tr><td>"Do you have some plan to Christmas?"</td><td>Do you have any plans <strong>for</strong> Christmas?</td></tr>
+<tr><td>"We will travel in Christmas, so my family will go to Spain, to Barcelona, to Sevilla."</td><td>We'll travel <strong>over</strong> Christmas. My family is going to Spain, to Barcelona and Sevilla.</td></tr>
+<tr><td>"I care, I will care my son, so yeah."</td><td>I'll <strong>take care of</strong> my son.</td></tr>
+<tr><td>"If we coin, putting coin this machine, we play the game."</td><td>If we put coins <strong>into</strong> the machine, we could play games.</td></tr>
+<tr><td>"So yeah, some part I agree that."</td><td>So yeah, I partly agree <strong>with</strong> that.</td></tr>
+</table>
+<br>
+<p>📌 핵심 규칙: 단어 하나가 아니라 <strong>짝꿍째 통으로</strong> 외우세요. <strong>plans for ~ / over Christmas / take care of ~ / put A into B / agree with ~</strong>. 연결 단어가 빠지면 원어민 귀엔 말이 중간에 툭 끊겨 들려요.</p>
+<br>
+<p>💬 칭찬 포인트: 오늘 Joey는 "I totally agree <strong>with</strong> that.", "So yes, I agree <strong>with</strong> that."처럼 정확하게 말한 순간도 여러 번 있었어요. 이미 알고 있는 덩어리이니 매번 입에서 나오도록 굳히기만 하면 됩니다! 수업 중에 튜터와 연습한 <strong>"in touch with each other"</strong> 도 같은 원리예요. with까지 한 덩어리로 기억하세요.</p>
+<br>
+<p>🔁 따라 읽기:</p>
+<div class="item">🗣️ "Do you have any plans for Christmas?"</div>
+<div class="item">🗣️ "We'll travel over Christmas, and I'll take care of my son."</div>
+<div class="item">🗣️ "I put coins into the machine and played games."</div>
+<br>
+<br>
+<p><strong>4. 📗 어휘 확장 (Vocabulary Vault)</strong></p>
+<br>
+<p><strong>1) lose touch (with)</strong> /luːz tʌtʃ/ (덩어리 표현)</p>
+<div class="item">뜻: (~와) 연락이 끊기다, 자연스럽게 멀어지다</div>
+<div class="item">실전 예문: "We lost touch with that LNG supplier after the contract ended."</div>
+<br>
+<p><strong>2) absorb</strong> /əbˈzɔːrb/ (동사)</p>
+<div class="item">뜻: (정보·지식을) 흡수하다, 빠르게 받아들이다</div>
+<div class="item">실전 예문: "The new auditor absorbed the company's processes in just two weeks."</div>
+<br>
+<p><strong>3) exposed (to)</strong> /ɪkˈspoʊzd/ (형용사)</p>
+<div class="item">뜻: (~에) 노출된, 영향을 받는</div>
+<div class="item">실전 예문: "Our energy imports are heavily exposed to exchange rate risk."</div>
+<br>
+<p><strong>4) regulation</strong> /ˌreɡjəˈleɪʃən/ (명사)</p>
+<div class="item">뜻: 규제, 규정</div>
+<div class="item">실전 예문: "The new regulation will affect how we report our import costs."</div>
+<br>
+<p><strong>5) long-distance</strong> /ˌlɔːŋ ˈdɪstəns/ (형용사)</p>
+<div class="item">뜻: 장거리의, 먼 거리의</div>
+<div class="item">실전 예문: "Long-distance shipping costs have gone up a lot this quarter."</div>
+<br>
+<br>
+<p><strong>5. 📝 실전 복습 챌린지 (Practice)</strong></p>
+<br>
+<p><strong>Q1. (쉬움)</strong> 새로 만난 튜터에게 크리스마스 계획이 있는지 물어보세요.</p>
+<p><span class="arrow">→</span> 모범 답안: <strong>"Do you have any plans for Christmas?"</strong></p>
+<br>
+<p><strong>Q2. (보통)</strong> 크리스마스 동안 가족과 스페인에 가는데, 아들이 처음으로 장거리 여행을 한다고 말해 보세요.</p>
+<p><span class="arrow">→</span> 모범 답안: <strong>"We're traveling to Spain over Christmas. It's my son's first time traveling a long distance, so I'll take good care of him."</strong></p>
+<br>
+<p><strong>Q3. (어려움)</strong> 어릴 적 가장 친한 친구와 약 10년 전에 연락이 끊겼다고 말해 보세요. 가끔 보고 싶지만 연락처를 몰라서 연락할 수 없다는 내용도 넣어 보세요.</p>
+<p><span class="arrow">→</span> 모범 답안: <strong>"I lost touch with my childhood best friend about 10 years ago. I miss him sometimes, but I can't reach him because I don't have his contact information."</strong></p>
+<br>
+<br>
+<p><strong>6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)</strong></p>
+<br>
+<p>✨ <strong>Good Job</strong></p>
+<p>> "On the left side, children are waiting for school bus, and I can see their back side, and they are carrying a backpack and a lunchbox."</p>
+<br>
+<p>사진 묘사의 정석이었어요! <strong>"On the left side"</strong> 로 위치부터 잡고 시작해서 듣는 사람이 바로 그림을 떠올릴 수 있었어요. 또 <strong>"waiting for"</strong>, <strong>"carrying a backpack"</strong> 처럼 지금 눈앞에서 벌어지는 장면을 생생하게 그렸고, 오늘의 숙제인 연결 단어(<strong>waiting for</strong>)도 정확하게 붙였어요. Joey, 이렇게 '위치 <span class="arrow">→</span> 행동 <span class="arrow">→</span> 디테일' 순서로 말하면 어떤 사진도 자신 있게 묘사할 수 있어요. 👏 (작은 팁: <strong>waiting for the school bus</strong>처럼 the를 넣으면 더 매끄러워요.)</p>
+<br>
+<p>🚀 <strong>내일의 한 문장</strong></p>
+<p>> 🗣️ "When I was a kid, I walked to school with my friends every day. Korea is much smaller than the US, so we didn't have big school buses like the ones in America."</p>
+<br>
+<br>
+<p><strong>[성과 지표]</strong></p>
+<br>
+<p><strong>🎯 유창성 점수: 6 / 10</strong></p>
+<br>
+<p><strong>근거:</strong></p>
+<div class="item">👍 <strong>대화를 이어 가는 힘</strong>: "How about you?", "What kind of game do you play?"처럼 질문을 되돌려, 첫 수업인데도 자연스럽게 주고받았어요.</div>
+<div class="item">👍 <strong>의견 말하기</strong>: SNS 금지 연령 같은 어려운 주제에서도 멈추지 않고 이유(초등학교 졸업 나이 12세, 중학교 졸업 나이 15세)를 들어 자기 생각을 끝까지 말했어요.</div>
+<div class="item">👍 <strong>적극적인 확인</strong>: 모르는 표현이 나오면 "Teacher, slow please."로 바로 요청하고, "We are not in touch with each other."를 정확히 말할 때까지 따라 했어요. 아주 좋은 학습 태도예요.</div>
+<div class="item">🔧 <strong>보완점</strong>: 문장을 "so"로 길게 이어 붙이고, 연결 단어(for/with/into)가 자주 빠져서 듣는 사람이 의미를 짐작해야 하는 순간이 많았어요. 또 "Do you took ~?"(<span class="arrow">→</span> <strong>Did you take ~?</strong>), "he have"(<span class="arrow">→</span> <strong>he has</strong>)처럼 동사 모양이 흔들리는 부분도 있었어요.</div>
+<br>
+<p><strong>🎯 다음 수업 원포인트 액션 플랜:</strong></p>
+<p>👉 <strong>"짝꿍 덩어리 3개"만 입에 붙이기</strong>: <strong>plans for / take care of / agree with</strong></p>
+<p>수업 전에 이 세 덩어리로 문장을 하나씩 만들어 소리 내어 3번씩 말해 보세요. 수업 중에 하나라도 자연스럽게 써 보는 게 목표입니다!</p></div>
+        </div>
+        <div id="tab-transcript" class="tab-content">
+            <div class="transcript"><span class="student">[Student]</span> Hello, good morning teacher.
+
+<span class="tutor">[Tutor]</span> Hi. Hello, how are you?
+
+<span class="student">[Student]</span> I&#x27;m good. How are you today?
+
+<span class="tutor">[Tutor]</span> I&#x27;m doing very well, thank you.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Did you have a good weekend?
+
+<span class="student">[Student]</span> Yes, of course. Yes. Maybe today is the Tuesday morning, so it is two days ago. Yeah, I met my family, so it&#x27;s a great time. I had a great time. How about you? Maybe...
+
+<span class="tutor">[Tutor]</span> Yeah, glad to hear it. I did. I went to a Christmas party with my wife.
+
+<span class="student">[Student]</span> Oh.
+
+<span class="tutor">[Tutor]</span> And I think it&#x27;s Tuesday morning there in South Korea, but it&#x27;s actually still Monday here.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> In the United States.
+
+<span class="student">[Student]</span> Understand. How about the press? [?]
+
+<span class="tutor">[Tutor]</span> Yeah, why don&#x27;t I start? This is our first class together, right?
+
+<span class="student">[Student]</span> Oh, yeah. Nice to meet you, teacher. My name is Joey.
+
+<span class="tutor">[Tutor]</span> Nice to meet you, Joey. My name is Trenton. I live in Texas in the United States. I&#x27;ve been teaching English for more than six years now. And I specialize in conversational and business English. It&#x27;s very nice meeting you, and I&#x27;ll be teaching your class for today.
+
+<span class="student">[Student]</span> Your name is Trenton, right?
+
+<span class="tutor">[Tutor]</span> Trenton.
+
+<span class="student">[Student]</span> Trenton. Slow [?Zero], please. [?]
+
+<span class="tutor">[Tutor]</span> Trenton. [?]
+
+<span class="student">[Student]</span> Trenton. [?]
+
+<span class="tutor">[Tutor]</span> Trenton. [?]
+
+<span class="student">[Student]</span> Trenton. Trenton. [?]
+
+<span class="tutor">[Tutor]</span> T-R-E-N-T-O-N. Trenton.
+
+<span class="student">[Student]</span> Okay, I see.
+
+<span class="tutor">[Tutor]</span> T-R-E-N-T-O-N. Trenton. Yeah, it is a little difficult for Koreans. [?]
+
+<span class="student">[Student]</span> Sorry. Oh, no, it&#x27;s a nice name.
+
+<span class="tutor">[Tutor]</span> Thank you.
+
+<span class="student">[Student]</span> Okay. How was your... Do you have some plan to Christmas?
+
+<span class="tutor">[Tutor]</span> Yeah, so my wife and I went to a Christmas party together.
+
+<span class="student">[Student]</span> Ah, yeah. So just you set up the plan in the weekend, right?
+
+<span class="tutor">[Tutor]</span> Yeah, yeah, it was really nice. We had a great time together. Are you doing anything for Christmas?
+
+<span class="student">[Student]</span> For Christmas? We will travel in Christmas, so my family will go to Spain, to Barcelona, to Sevilla. So my son is so young, so it is his first time to far away travel, so I&#x27;m really excited but a little afraid. I care, I will care my son, so yeah.
+
+<span class="tutor">[Tutor]</span> Instead of saying here &quot;it is the first time to travel to far away travel,&quot; you could say &quot;it&#x27;s his first time traveling a long distance.&quot;
+
+<span class="student">[Student]</span> Long distance travel. Okay, it&#x27;s better. Long distance travel.
+
+<span class="tutor">[Tutor]</span> Anyways, why don&#x27;t we get started with our topic for today? Do you have the topic ready?
+
+<span class="student">[Student]</span> Ah, yes. How about the daily topic? That topic is my childhood, right?
+
+<span class="tutor">[Tutor]</span> Yeah, childhood.
+
+<span class="student">[Student]</span> Childhood, yeah, my childhood.
+
+<span class="tutor">[Tutor]</span> Okay. So first here, I want you to describe the picture for me.
+
+<span class="student">[Student]</span> Okay, no problem. I can see the picture, and this is the waiting bus, yellow bus, yellow school bus. On the left side, children are waiting for school bus, and I can see their back side, and they are carrying a backpack and a lunchbox. And the right side, the yellow bus is arriving in the road. So I think they are prepared go to the school, and they&#x27;re line up. And yeah, it is morning scene in the road in the downtown.
+
+<span class="tutor">[Tutor]</span> Yeah, exactly.
+
+<span class="student">[Student]</span> Yes, yes.
+
+<span class="tutor">[Tutor]</span> Instead of saying here &quot;they are prepare go to the school,&quot; say &quot;they are preparing to go to school.&quot;
+
+<span class="student">[Student]</span> They are preparing go to school.
+
+<span class="tutor">[Tutor]</span> Yes. Okay, great. How did you go to school when you were in elementary school?
+
+<span class="student">[Student]</span> Oh, that is so long time ago. Yes, I went to school just to go to the school, just to walk [?work]. Maybe my home and school distance is almost five or six kilometers, so it took 30 minutes. So usually I go to the school with my friends. My friends also live next door to my home, so usually we just go together, just talk together. So yeah, that is so enjoyable for my childhood.
+
+<span class="tutor">[Tutor]</span> Nice. Sounds very nice. I&#x27;m glad that you [?they] had a good time.
+
+<span class="student">[Student]</span> How about you? Do you took the school bus? Because USA have so many school bus this time, so how about your...
+
+<span class="tutor">[Tutor]</span> Yeah, so the United States has a very good public transportation system for getting to and from school for, like, elementary schoolers, middle schoolers, and high schoolers. And so if you&#x27;re in elementary, middle, or high school, a school bus will actually come to your house and pick you up.
+
+<span class="student">[Student]</span> Oh, that&#x27;s a nice system. How about you? Do you use the school bus system or just to walk?
+
+<span class="tutor">[Tutor]</span> Yeah, I did. When I was a kid, I rode the school bus almost every day to get to school.
+
+<span class="student">[Student]</span> Oh, I see. Understand.
+
+<span class="tutor">[Tutor]</span> Yeah, I think it was by far the most convenient way to travel.
+
+<span class="student">[Student]</span> Yeah, that&#x27;s a convenient system. But in Korea, that is a more small country, better than the United States. So usually we don&#x27;t have that bus system. Just use the personality or just a small car. [?] Use the school. That is more small.
+
+<span class="tutor">[Tutor]</span> I see.
+
+<span class="student">[Student]</span> Better than, yeah, USA bus.
+
+<span class="tutor">[Tutor]</span> Mm. Okay, and describe one of your favorite childhood moments and what makes it memorable.
+
+<span class="student">[Student]</span> Oh, I see. When I was young, I played soccer with my friend in the playground, and we just hit the ball to the wall [?well] and return the ball and hit the wall [?well], just to do that exercise, and play the one or two hour. And sometimes we will go to the electronic game room. If we coin, putting coin this machine, we play the game. And sometimes we will go to the singing room. That is the part to sing in the room. It is coin room, coin singing room. So if I put in...
+
+<span class="tutor">[Tutor]</span> Karaoke room, you mean?
+
+<span class="student">[Student]</span> Uh-huh, yeah. More, it&#x27;s a coin singing room.
+
+<span class="tutor">[Tutor]</span> Do you mean karaoke room? I see, I see. Okay, okay.
+
+<span class="student">[Student]</span> It is similar, yes. If I see, put in the coin, we can see, we can sing in this room. So just we do the play. Yeah, my childhood. How about...
+
+<span class="tutor">[Tutor]</span> Interesting. Yeah, I think we don&#x27;t have rooms like that, but I guess some of my favorite childhood moments were just spending time with my friends and family. That&#x27;s kind of what I remember the most, I guess. Like playing fun games with my friends, hanging out with my family.
+
+<span class="student">[Student]</span> What kind of game? That is arcade or some just directory? [?] What kind of game do you play?
+
+<span class="tutor">[Tutor]</span> Yeah, so when I was younger, we would often play video games. So I had an Xbox 360, and my friends also had Xboxes.
+
+<span class="student">[Student]</span> Xbox.
+
+<span class="tutor">[Tutor]</span> And we would all play together online.
+
+<span class="student">[Student]</span> Yes, I understand. I guess your age. I can guess your age.
+
+<span class="tutor">[Tutor]</span> Okay, good.
+
+<span class="student">[Student]</span> Maybe I about 29 now?
+
+<span class="tutor">[Tutor]</span> 29. Yeah, that&#x27;s [?that] my age now.
+
+<span class="student">[Student]</span> Ah, yes. You so young.
+
+<span class="tutor">[Tutor]</span> Maybe, but I don&#x27;t know. I feel like I&#x27;m almost 30.
+
+<span class="student">[Student]</span> Yeah, that&#x27;s great age. Yeah, that is so young and like the summer, great age. So, yeah.
+
+<span class="tutor">[Tutor]</span> Okay, by the way. So who was your best friend growing up, and how did you spend time together?
+
+<span class="student">[Student]</span> I remember a few of my friends, and that was a long time ago. Some friends kick their relationship, but some friends still have a relationship together. [?] And I remember before I said I played soccer in the playground. We have a group, and this day we touch in the, sometime we touch together. And before I said I go to the school with my friend, and that my neighborhood children&#x27;s friends is, it&#x27;s disconnect my relationship because we have some problem together. So sometimes I miss that friend, but I can&#x27;t touch him because I don&#x27;t know about their contact number or some information. So yeah.
+
+<span class="tutor">[Tutor]</span> I see.
+
+<span class="student">[Student]</span> Yeah, yeah.
+
+<span class="tutor">[Tutor]</span> Is he on social media?
+
+<span class="student">[Student]</span> No, maybe this disconnect our relationship is almost 10 years ago. So we don&#x27;t have them. Yeah, information, the phone number or SNS ID or something. Because yeah, if we grow up, when I was a childrenhood, our family is similar. We are grow up and have a different job, and some people make a big money and some people just still poor. And that game is a little difficult [?] because we don&#x27;t think the same, we think different. Our relationship is far away and disconnect. Nowadays we don&#x27;t have touch together.
+
+<span class="tutor">[Tutor]</span> Is that the thing? [?] We don&#x27;t have a touch together? Yeah. We aren&#x27;t in touch with each other.
+
+<span class="student">[Student]</span> Teacher, slow please.
+
+<span class="tutor">[Tutor]</span> Yeah, we aren&#x27;t in touch with each other.
+
+<span class="student">[Student]</span> We are touch in. Aren&#x27;t.
+
+<span class="tutor">[Tutor]</span> So aren&#x27;t means [?meaning] are not.
+
+<span class="student">[Student]</span> We are touch in. Aren&#x27;t. So are and aren&#x27;t. We are touching and aren&#x27;t together, right?
+
+<span class="tutor">[Tutor]</span> Yeah, we&#x27;re not in touch with each other.
+
+<span class="student">[Student]</span> Oh, yes, we are not touching and aren&#x27;t together. It&#x27;s more easy. We are not touching and together.
+
+<span class="tutor">[Tutor]</span> We&#x27;re not in touch with each other. With.
+
+<span class="student">[Student]</span> With. We are not in touch with together, right?
+
+<span class="tutor">[Tutor]</span> We are not in touch.
+
+<span class="student">[Student]</span> We are not in touch. [?]
+
+<span class="tutor">[Tutor]</span> It&#x27;s not together, it&#x27;s each other.
+
+<span class="student">[Student]</span> Each other.
+
+<span class="tutor">[Tutor]</span> Yes.
+
+<span class="student">[Student]</span> We are not in touch. We are not in touch with each other.
+
+<span class="tutor">[Tutor]</span> Yes, that&#x27;s correct.
+
+<span class="student">[Student]</span> Okay, understand.
+
+<span class="tutor">[Tutor]</span> Good. Some people think that children these days are growing up too quickly. What is your opinion and why?
+
+<span class="student">[Student]</span> I totally agree with that. I have a son, and he is 10 years old. And if he have some question, and then he just asked the AI and observed some knowledge. [?] And usually the young children, now young children used AI, and they also used the SNS, so they observe fast the knowledge. [?] And nowadays they eat the rod and good nutrients, have a good nutrients, so proteins, spasms, etc. [?] So they also grow up physically too fast. Yeah, I agree with that. How about your opinion?
+
+<span class="tutor">[Tutor]</span> Yeah, I mean, I think it depends on the children, but I do think there are issues with children that are being exposed to things that they shouldn&#x27;t be at too young of an age on things like social media. I would definitely agree with that.
+
+<span class="student">[Student]</span> Okay, I see.
+
+<span class="tutor">[Tutor]</span> Okay. I know in Australia, they recently passed kind of like a social media ban for younger people. How do you feel about that kind of thing?
+
+<span class="student">[Student]</span> Yes, it&#x27;s possible. And these days our government also prepare the ban of their SNS to use the children. So yeah, some part I agree that. And SNS usually add the include so many violence advertisement. [?] So that affect their bad effect to their children. So and also the SNS addict to the children. They don&#x27;t kick the, uh, [?] they used SNS and they hold phone whole, whole days, they hold their phones. So yes, I agree with that. And yeah, we have to prepare that government policy.
+
+<span class="tutor">[Tutor]</span> Okay. So what do you think should be the age? I think the UK is about to do it and set the age to like 16 or something.
+
+<span class="student">[Student]</span> 16. Yeah, I agree with that. Just I think in Korea, if we graduate age in elementary school, that age is 12. So over 12, or in the middle school student graduate age is 15, so it is out of age is 15. Just I guess, I don&#x27;t, I&#x27;m not sure. 15 or 12 it is. Yeah, they can&#x27;t control, they don&#x27;t control themselves. So yeah, I guess.
+
+<span class="tutor">[Tutor]</span> Yeah, I mean, I guess I&#x27;m not totally sure either what exactly the best age is. I do know that I think maybe, like, below 12 is definitely too young.
+
+<span class="student">[Student]</span> Okay, I see.
+
+<span class="tutor">[Tutor]</span> I think maybe it could be a little bit up to the parents, in my personal opinion.
+
+<span class="student">[Student]</span> Oh, yes. Yeah, that&#x27;s great opinions. Yes, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> And anyway, some people in Australia that aren&#x27;t happy with the ban kind of make this argument where they say they believe it should be up entirely to the parents and not really, yeah, up to... Does that make sense?
+
+<span class="student">[Student]</span> Yes.
+
+<span class="tutor">[Tutor]</span> Not really up to the government.
+
+<span class="student">[Student]</span> Yes, understand. But these days the children also use the AI, so that is also possible to contact SNS or some addictive games. So it&#x27;s also a problem in Korea.
+
+<span class="tutor">[Tutor]</span> Yeah, absolutely. Okay, we are starting to run out of time, so I want you to go ahead and review what we went over, prepare for the next class. And yeah, do you have any questions about today?
+
+<span class="student">[Student]</span> Oh, no. Thank you for your class, teacher. Yeah, have a nice day.
+
+<span class="tutor">[Tutor]</span> All right, well, it was very nice to meet you.
+
+<span class="student">[Student]</span> Okay, you, me too. Have a special day.
+
+<span class="tutor">[Tutor]</span> Okay, thank you. See you. Bye.
+
+<span class="student">[Student]</span> Thank you.</div>
+        </div>
+    </div>
+    <div class="toast" id="toast">✅ 프롬프트가 복사되었습니다!</div>
+    <script>
+        const REVIEW_PROMPT="너는 나의 영어 회화 복습 파트너야. 오늘 내 전화영어 수업 내용을 기반으로 대화하면서 복습을 도와줘.\n\n[오늘 수업 전사 내용]\n[Student] Hello, good morning teacher.\n\n[Tutor] Hi. Hello, how are you?\n\n[Student] I'm good. How are you today?\n\n[Tutor] I'm doing very well, thank you.\n\n[Student] Okay.\n\n[Tutor] Did you have a good weekend?\n\n[Student] Yes, of course. Yes. Maybe today is the Tuesday morning, so it is two days ago. Yeah, I met my family, so it's a great time. I had a great time. How about you? Maybe...\n\n[Tutor] Yeah, glad to hear it. I did. I went to a Christmas party with my wife.\n\n[Student] Oh.\n\n[Tutor] And I think it's Tuesday morning there in South Korea, but it's actually still Monday here.\n\n[Student] Yeah, you're right.\n\n[Tutor] In the United States.\n\n[Student] Understand. How about the press? [?]\n\n[Tutor] Yeah, why don't I start? This is our first class together, right?\n\n[Student] Oh, yeah. Nice to meet you, teacher. My name is Joey.\n\n[Tutor] Nice to meet you, Joey. My name is Trenton. I live in Texas in the United States. I've been teaching English for more than six years now. And I specialize in conversational and business English. It's very nice meeting you, and I'll be teaching your class for today.\n\n[Student] Your name is Trenton, right?\n\n[Tutor] Trenton.\n\n[Student] Trenton. Slow [?Zero], please. [?]\n\n[Tutor] Trenton. [?]\n\n[Student] Trenton. [?]\n\n[Tutor] Trenton. [?]\n\n[Student] Trenton. Trenton. [?]\n\n[Tutor] T-R-E-N-T-O-N. Trenton.\n\n[Student] Okay, I see.\n\n[Tutor] T-R-E-N-T-O-N. Trenton. Yeah, it is a little difficult for Koreans. [?]\n\n[Student] Sorry. Oh, no, it's a nice name.\n\n[Tutor] Thank you.\n\n[Student] Okay. How was your... Do you have some plan to Christmas?\n\n[Tutor] Yeah, so my wife and I went to a Christmas party together.\n\n[Student] Ah, yeah. So just you set up the plan in the weekend, right?\n\n[Tutor] Yeah, yeah, it was really nice. We had a great time together. Are you doing anything for Christmas?\n\n[Student] For Christmas? We will travel in Christmas, so my family will go to Spain, to Barcelona, to Sevilla. So my son is so young, so it is his first time to far away travel, so I'm really excited but a little afraid. I care, I will care my son, so yeah.\n\n[Tutor] Instead of saying here \"it is the first time to travel to far away travel,\" you could say \"it's his first time traveling a long distance.\"\n\n[Student] Long distance travel. Okay, it's better. Long distance travel.\n\n[Tutor] Anyways, why don't we get started with our topic for today? Do you have the topic ready?\n\n[Student] Ah, yes. How about the daily topic? That topic is my childhood, right?\n\n[Tutor] Yeah, childhood.\n\n[Student] Childhood, yeah, my childhood.\n\n[Tutor] Okay. So first here, I want you to describe the picture for me.\n\n[Student] Okay, no problem. I can see the picture, and this is the waiting bus, yellow bus, yellow school bus. On the left side, children are waiting for school bus, and I can see their back side, and they are carrying a backpack and a lunchbox. And the right side, the yellow bus is arriving in the road. So I think they are prepared go to the school, and they're line up. And yeah, it is morning scene in the road in the downtown.\n\n[Tutor] Yeah, exactly.\n\n[Student] Yes, yes.\n\n[Tutor] Instead of saying here \"they are prepare go to the school,\" say \"they are preparing to go to school.\"\n\n[Student] They are preparing go to school.\n\n[Tutor] Yes. Okay, great. How did you go to school when you were in elementary school?\n\n[Student] Oh, that is so long time ago. Yes, I went to school just to go to the school, just to walk [?work]. Maybe my home and school distance is almost five or six kilometers, so it took 30 minutes. So usually I go to the school with my friends. My friends also live next door to my home, so usually we just go together, just talk together. So yeah, that is so enjoyable for my childhood.\n\n[Tutor] Nice. Sounds very nice. I'm glad that you [?they] had a good time.\n\n[Student] How about you? Do you took the school bus? Because USA have so many school bus this time, so how about your...\n\n[Tutor] Yeah, so the United States has a very good public transportation system for getting to and from school for, like, elementary schoolers, middle schoolers, and high schoolers. And so if you're in elementary, middle, or high school, a school bus will actually come to your house and pick you up.\n\n[Student] Oh, that's a nice system. How about you? Do you use the school bus system or just to walk?\n\n[Tutor] Yeah, I did. When I was a kid, I rode the school bus almost every day to get to school.\n\n[Student] Oh, I see. Understand.\n\n[Tutor] Yeah, I think it was by far the most convenient way to travel.\n\n[Student] Yeah, that's a convenient system. But in Korea, that is a more small country, better than the United States. So usually we don't have that bus system. Just use the personality or just a small car. [?] Use the school. That is more small.\n\n[Tutor] I see.\n\n[Student] Better than, yeah, USA bus.\n\n[Tutor] Mm. Okay, and describe one of your favorite childhood moments and what makes it memorable.\n\n[Student] Oh, I see. When I was young, I played soccer with my friend in the playground, and we just hit the ball to the wall [?well] and return the ball and hit the wall [?well], just to do that exercise, and play the one or two hour. And sometimes we will go to the electronic game room. If we coin, putting coin this machine, we play the game. And sometimes we will go to the singing room. That is the part to sing in the room. It is coin room, coin singing room. So if I put in...\n\n[Tutor] Karaoke room, you mean?\n\n[Student] Uh-huh, yeah. More, it's a coin singing room.\n\n[Tutor] Do you mean karaoke room? I see, I see. Okay, okay.\n\n[Student] It is similar, yes. If I see, put in the coin, we can see, we can sing in this room. So just we do the play. Yeah, my childhood. How about...\n\n[Tutor] Interesting. Yeah, I think we don't have rooms like that, but I guess some of my favorite childhood moments were just spending time with my friends and family. That's kind of what I remember the most, I guess. Like playing fun games with my friends, hanging out with my family.\n\n[Student] What kind of game? That is arcade or some just directory? [?] What kind of game do you play?\n\n[Tutor] Yeah, so when I was younger, we would often play video games. So I had an Xbox 360, and my friends also had Xboxes.\n\n[Student] Xbox.\n\n[Tutor] And we would all play together online.\n\n[Student] Yes, I understand. I guess your age. I can guess your age.\n\n[Tutor] Okay, good.\n\n[Student] Maybe I about 29 now?\n\n[Tutor] 29. Yeah, that's [?that] my age now.\n\n[Student] Ah, yes. You so young.\n\n[Tutor] Maybe, but I don't know. I feel like I'm almost 30.\n\n[Student] Yeah, that's great age. Yeah, that is so young and like the summer, great age. So, yeah.\n\n[Tutor] Okay, by the way. So who was your best friend growing up, and how did you spend time together?\n\n[Student] I remember a few of my friends, and that was a long time ago. Some friends kick their relationship, but some friends still have a relationship together. [?] And I remember before I said I played soccer in the playground. We have a group, and this day we touch in the, sometime we touch together. And before I said I go to the school with my friend, and that my neighborhood children's friends is, it's disconnect my relationship because we have some problem together. So sometimes I miss that friend, but I can't touch him because I don't know about their contact number or some information. So yeah.\n\n[Tutor] I see.\n\n[Student] Yeah, yeah.\n\n[Tutor] Is he on social media?\n\n[Student] No, maybe this disconnect our relationship is almost 10 years ago. So we don't have them. Yeah, information, the phone number or SNS ID or something. Because yeah, if we grow up, when I was a childrenhood, our family is similar. We are grow up and have a different job, and some people make a big money and some people just still poor. And that game is a little difficult [?] because we don't think the same, we think different. Our relationship is far away and disconnect. Nowadays we don't have touch together.\n\n[Tutor] Is that the thing? [?] We don't have a touch together? Yeah. We aren't in touch with each other.\n\n[Student] Teacher, slow please.\n\n[Tutor] Yeah, we aren't in touch with each other.\n\n[Student] We are touch in. Aren't.\n\n[Tutor] So aren't means [?meaning] are not.\n\n[Student] We are touch in. Aren't. So are and aren't. We are touching and aren't together, right?\n\n[Tutor] Yeah, we're not in touch with each other.\n\n[Student] Oh, yes, we are not touching and aren't together. It's more easy. We are not touching and together.\n\n[Tutor] We're not in touch with each other. With.\n\n[Student] With. We are not in touch with together, right?\n\n[Tutor] We are not in touch.\n\n[Student] We are not in touch. [?]\n\n[Tutor] It's not together, it's each other.\n\n[Student] Each other.\n\n[Tutor] Yes.\n\n[Student] We are not in touch. We are not in touch with each other.\n\n[Tutor] Yes, that's correct.\n\n[Student] Okay, understand.\n\n[Tutor] Good. Some people think that children these days are growing up too quickly. What is your opinion and why?\n\n[Student] I totally agree with that. I have a son, and he is 10 years old. And if he have some question, and then he just asked the AI and observed some knowledge. [?] And usually the young children, now young children used AI, and they also used the SNS, so they observe fast the knowledge. [?] And nowadays they eat the rod and good nutrients, have a good nutrients, so proteins, spasms, etc. [?] So they also grow up physically too fast. Yeah, I agree with that. How about your opinion?\n\n[Tutor] Yeah, I mean, I think it depends on the children, but I do think there are issues with children that are being exposed to things that they shouldn't be at too young of an age on things like social media. I would definitely agree with that.\n\n[Student] Okay, I see.\n\n[Tutor] Okay. I know in Australia, they recently passed kind of like a social media ban for younger people. How do you feel about that kind of thing?\n\n[Student] Yes, it's possible. And these days our government also prepare the ban of their SNS to use the children. So yeah, some part I agree that. And SNS usually add the include so many violence advertisement. [?] So that affect their bad effect to their children. So and also the SNS addict to the children. They don't kick the, uh, [?] they used SNS and they hold phone whole, whole days, they hold their phones. So yes, I agree with that. And yeah, we have to prepare that government policy.\n\n[Tutor] Okay. So what do you think should be the age? I think the UK is about to do it and set the age to like 16 or something.\n\n[Student] 16. Yeah, I agree with that. Just I think in Korea, if we graduate age in elementary school, that age is 12. So over 12, or in the middle school student graduate age is 15, so it is out of age is 15. Just I guess, I don't, I'm not sure. 15 or 12 it is. Yeah, they can't control, they don't control themselves. So yeah, I guess.\n\n[Tutor] Yeah, I mean, I guess I'm not totally sure either what exactly the best age is. I do know that I think maybe, like, below 12 is definitely too young.\n\n[Student] Okay, I see.\n\n[Tutor] I think maybe it could be a little bit up to the parents, in my personal opinion.\n\n[Student] Oh, yes. Yeah, that's great opinions. Yes, you're right.\n\n[Tutor] And anyway, some people in Australia that aren't happy with the ban kind of make this argument where they say they believe it should be up entirely to the parents and not really, yeah, up to... Does that make sense?\n\n[Student] Yes.\n\n[Tutor] Not really up to the government.\n\n[Student] Yes, understand. But these days the children also use the AI, so that is also possible to contact SNS or some addictive games. So it's also a problem in Korea.\n\n[Tutor] Yeah, absolutely. Okay, we are starting to run out of time, so I want you to go ahead and review what we went over, prepare for the next class. And yeah, do you have any questions about today?\n\n[Student] Oh, no. Thank you for your class, teacher. Yeah, have a nice day.\n\n[Tutor] All right, well, it was very nice to meet you.\n\n[Student] Okay, you, me too. Have a special day.\n\n[Tutor] Okay, thank you. See you. Bye.\n\n[Student] Thank you.\n\n[AI 피드백]\n**0. 📌 Topic**\n\nTopic: Childhood Memories and Whether Kids Today Grow Up Too Fast\n\n---\n\n**1. 📊 오늘의 대화 요약 (Summary)**\n\n텍사스에 사는 새 튜터 Trenton과의 첫 수업이었어요. 인사를 나누고 주말 이야기를 한 뒤, 크리스마스 계획을 이야기했어요. 튜터는 아내와 크리스마스 파티에 다녀왔고, Joey는 아들과 함께 바르셀로나·세비야로 가족 여행을 간다고 했어요.\n본 주제는 **'My Childhood'** 였어요. 스쿨버스 사진을 묘사하고, 걸어서 등교하던 기억, 벽치기 축구, 오락실과 코인 노래방(= karaoke room) 추억, 연락이 끊긴 어린 시절 친구 이야기를 했어요. 이때 튜터와 함께 **\"We're not in touch with each other.\"** 라는 표현을 여러 번 따라 하며 정확하게 익혔어요.\n마지막에는 **\"요즘 아이들은 너무 빨리 자란다\"** 는 주제로 AI·SNS의 영향, 호주의 청소년 SNS 금지법, 적정 연령(12~16세)에 대해 의견을 나눴어요.\n\n---\n\n**2. 💬 유창성 업그레이드 (Fluency & Natural Flow)**\n\n**① 아들의 첫 장거리 여행**\n- ❌ 학습자 원문 (As Said): \"So my son is so young, so it is his first time to far away travel, so I'm really excited but a little afraid.\"\n- ✅ 자연스러운 표현 (Natural): \"My son is still young, and it's his first time traveling this far, so I'm excited but a little nervous.\"\n- 💎 비즈니스 표현 (Professional): \"Since this will be my son's first long-distance trip, I'm looking forward to it, though I'm a bit apprehensive.\"\n- 💡 코칭 포인트:\n  Linking every idea with \"so\" makes the sentence sound like a chain with no stops. Use \"and\" or \"since\" to show the real connection. \"His first time + -ing\" is one chunk: \"his first time traveling.\" Also, \"afraid\" sounds like real fear, while \"nervous\" is the light worry parents feel before a trip.\n  → \"so\"로 계속 이으면 끝없이 이어지는 사슬처럼 들려요. \"and\"나 \"since\"로 진짜 관계를 보여 주세요. '처음으로 ~하는 거예요'는 **\"his first time + -ing\"** 한 덩어리로 외우면 돼요: his first time traveling. 또 \"afraid\"는 진짜 무서운 느낌이고, 여행 전 부모가 느끼는 가벼운 걱정은 \"nervous\"가 딱 맞아요.\n\n**② 멀어진 친구 관계**\n- ❌ 학습자 원문 (As Said): \"Some friends kick their relationship, but some friends still have a relationship together.\"\n- ✅ 자연스러운 표현 (Natural): \"I've lost touch with some friends, but I'm still close with a few of them.\"\n- 💎 비즈니스 표현 (Professional): \"Some of those friendships have faded over time, but I've stayed in contact with a few of them.\"\n- 💡 코칭 포인트:\n  \"Kick\" sounds like you ended the friendship on purpose. \"Lose touch\" is the natural chunk for friendships that slowly drift apart. Nobody did anything wrong. It just happened. In the same way, \"I can't touch him\" sounds like physical touching. Say \"I can't reach him\" or \"I can't contact him.\"\n  → \"kick\"은 일부러 관계를 차 버린 것처럼 들려요. 자연스럽게 멀어진 사이는 \"lose touch\"라는 덩어리로 말해요. 누구 잘못이 아니라 그냥 그렇게 된 느낌이에요. 같은 이유로 \"I can't touch him\"은 '그를 만질 수 없다'처럼 들려요. '연락이 안 돼요'는 **\"I can't reach him\"** 이나 **\"I can't contact him\"** 으로 말하세요.\n\n**③ AI로 궁금한 걸 해결하는 아들**\n- ❌ 학습자 원문 (As Said): \"And if he have some question, and then he just asked the AI and observed some knowledge.\"\n- ✅ 자연스러운 표현 (Natural): \"Whenever he has a question, he just asks AI and picks up the answer right away.\"\n- 💎 비즈니스 표현 (Professional): \"He turns to AI whenever he has a question, so he absorbs information much faster than we did.\"\n- 💡 코칭 포인트:\n  When the person is \"he\" or \"she,\" add -s: \"he has,\" \"he asks.\" Also, \"observe\" (to watch) and \"absorb\" (to take in) sound similar, so say \"absorb\" clearly when you mean learning. \"Whenever\" is one smooth word for \"every time ~ happens.\"\n  → 주인공이 '그 아이 하나'(he)면 동사 끝에 s 소리가 붙어요: **he has, he asks**. \"he have\"는 원어민 귀에 툭 끊겨 들려요. 또 \"observe\"(지켜보다)와 \"absorb\"(흡수하다)는 소리가 비슷해요. '지식을 빨아들이다'는 **ab-SORB**로 또렷하게 말하거나, 편하게 \"pick up\"이라고 하세요. \"~할 때마다\"는 \"whenever\" 한 단어로 매끄럽게 이어져요.\n\n**④ 한국과 미국 크기 비교**\n- ❌ 학습자 원문 (As Said): \"But in Korea, that is a more small country, better than the United States.\"\n- ✅ 자연스러운 표현 (Natural): \"But Korea is a much smaller country than the US, so we don't really have that kind of school bus system.\"\n- 💎 비즈니스 표현 (Professional): \"Since Korea is much smaller than the US, school bus systems like that aren't very common.\"\n- 💡 코칭 포인트:\n  Short words like \"small\" and \"easy\" just take -er: \"smaller,\" \"easier.\" Then use \"than,\" not \"better than.\" \"Better than\" means \"superior to,\" so it sounds like Korea is a better country.\n  → small, easy처럼 짧은 단어는 앞에 more를 붙이지 않고 끝에 -er만 붙여요: **smaller, easier**. (오늘 \"It's more easy\"라고 한 것도 **\"It's easier\"** 가 자연스러워요.) 비교할 때는 **\"smaller than ~\"** 한 덩어리로 말하세요. \"better than\"을 넣으면 '미국보다 더 좋은 나라'처럼 들려요.\n\n---\n\n**3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)**\n\nCategory: prepositions\n🎯 오늘의 패턴: 단어 뒤에 붙는 작은 연결 단어(for, over, into, with, of)를 빼먹거나 엉뚱한 걸 붙이는 습관\n\nJoey는 오늘 \"~을 위한 계획\", \"~동안 여행\", \"~에 넣다\", \"~에 동의하다\"처럼 **단어와 단어를 잇는 작은 연결 단어**에서 여러 번 미끄러졌어요. 영어에서는 이 작은 단어가 빠지면 문장이 덜컹거리며 끊겨 들려요.\n\n| ❌ 원문 (As Said) | ✅ 교정 (Corrected) |\n|---|---|\n| \"Do you have some plan to Christmas?\" | Do you have any plans **for** Christmas? |\n| \"We will travel in Christmas, so my family will go to Spain, to Barcelona, to Sevilla.\" | We'll travel **over** Christmas. My family is going to Spain, to Barcelona and Sevilla. |\n| \"I care, I will care my son, so yeah.\" | I'll **take care of** my son. |\n| \"If we coin, putting coin this machine, we play the game.\" | If we put coins **into** the machine, we could play games. |\n| \"So yeah, some part I agree that.\" | So yeah, I partly agree **with** that. |\n\n📌 핵심 규칙: 단어 하나가 아니라 **짝꿍째 통으로** 외우세요. **plans for ~ / over Christmas / take care of ~ / put A into B / agree with ~**. 연결 단어가 빠지면 원어민 귀엔 말이 중간에 툭 끊겨 들려요.\n\n💬 칭찬 포인트: 오늘 Joey는 \"I totally agree **with** that.\", \"So yes, I agree **with** that.\"처럼 정확하게 말한 순간도 여러 번 있었어요. 이미 알고 있는 덩어리이니 매번 입에서 나오도록 굳히기만 하면 됩니다! 수업 중에 튜터와 연습한 **\"in touch with each other\"** 도 같은 원리예요. with까지 한 덩어리로 기억하세요.\n\n🔁 따라 읽기:\n- 🗣️ \"Do you have any plans for Christmas?\"\n- 🗣️ \"We'll travel over Christmas, and I'll take care of my son.\"\n- 🗣️ \"I put coins into the machine and played games.\"\n\n---\n\n**4. 📗 어휘 확장 (Vocabulary Vault)**\n\n**1) lose touch (with)** /luːz tʌtʃ/ (덩어리 표현)\n- 뜻: (~와) 연락이 끊기다, 자연스럽게 멀어지다\n- 실전 예문: \"We lost touch with that LNG supplier after the contract ended.\"\n\n**2) absorb** /əbˈzɔːrb/ (동사)\n- 뜻: (정보·지식을) 흡수하다, 빠르게 받아들이다\n- 실전 예문: \"The new auditor absorbed the company's processes in just two weeks.\"\n\n**3) exposed (to)** /ɪkˈspoʊzd/ (형용사)\n- 뜻: (~에) 노출된, 영향을 받는\n- 실전 예문: \"Our energy imports are heavily exposed to exchange rate risk.\"\n\n**4) regulation** /ˌreɡjəˈleɪʃən/ (명사)\n- 뜻: 규제, 규정\n- 실전 예문: \"The new regulation will affect how we report our import costs.\"\n\n**5) long-distance** /ˌlɔːŋ ˈdɪstəns/ (형용사)\n- 뜻: 장거리의, 먼 거리의\n- 실전 예문: \"Long-distance shipping costs have gone up a lot this quarter.\"\n\n---\n\n**5. 📝 실전 복습 챌린지 (Practice)**\n\n**Q1. (쉬움)** 새로 만난 튜터에게 크리스마스 계획이 있는지 물어보세요.\n→ 모범 답안: **\"Do you have any plans for Christmas?\"**\n\n**Q2. (보통)** 크리스마스 동안 가족과 스페인에 가는데, 아들이 처음으로 장거리 여행을 한다고 말해 보세요.\n→ 모범 답안: **\"We're traveling to Spain over Christmas. It's my son's first time traveling a long distance, so I'll take good care of him.\"**\n\n**Q3. (어려움)** 어릴 적 가장 친한 친구와 약 10년 전에 연락이 끊겼다고 말해 보세요. 가끔 보고 싶지만 연락처를 몰라서 연락할 수 없다는 내용도 넣어 보세요.\n→ 모범 답안: **\"I lost touch with my childhood best friend about 10 years ago. I miss him sometimes, but I can't reach him because I don't have his contact information.\"**\n\n---\n\n**6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)**\n\n✨ **Good Job**\n> \"On the left side, children are waiting for school bus, and I can see their back side, and they are carrying a backpack and a lunchbox.\"\n\n사진 묘사의 정석이었어요! **\"On the left side\"** 로 위치부터 잡고 시작해서 듣는 사람이 바로 그림을 떠올릴 수 있었어요. 또 **\"waiting for\"**, **\"carrying a backpack\"** 처럼 지금 눈앞에서 벌어지는 장면을 생생하게 그렸고, 오늘의 숙제인 연결 단어(**waiting for**)도 정확하게 붙였어요. Joey, 이렇게 '위치 → 행동 → 디테일' 순서로 말하면 어떤 사진도 자신 있게 묘사할 수 있어요. 👏 (작은 팁: **waiting for the school bus**처럼 the를 넣으면 더 매끄러워요.)\n\n🚀 **내일의 한 문장**\n> 🗣️ \"When I was a kid, I walked to school with my friends every day. Korea is much smaller than the US, so we didn't have big school buses like the ones in America.\"\n\n---\n\n**[성과 지표]**\n\n**🎯 유창성 점수: 6 / 10**\n\n**근거:**\n- 👍 **대화를 이어 가는 힘**: \"How about you?\", \"What kind of game do you play?\"처럼 질문을 되돌려, 첫 수업인데도 자연스럽게 주고받았어요.\n- 👍 **의견 말하기**: SNS 금지 연령 같은 어려운 주제에서도 멈추지 않고 이유(초등학교 졸업 나이 12세, 중학교 졸업 나이 15세)를 들어 자기 생각을 끝까지 말했어요.\n- 👍 **적극적인 확인**: 모르는 표현이 나오면 \"Teacher, slow please.\"로 바로 요청하고, \"We are not in touch with each other.\"를 정확히 말할 때까지 따라 했어요. 아주 좋은 학습 태도예요.\n- 🔧 **보완점**: 문장을 \"so\"로 길게 이어 붙이고, 연결 단어(for/with/into)가 자주 빠져서 듣는 사람이 의미를 짐작해야 하는 순간이 많았어요. 또 \"Do you took ~?\"(→ **Did you take ~?**), \"he have\"(→ **he has**)처럼 동사 모양이 흔들리는 부분도 있었어요.\n\n**🎯 다음 수업 원포인트 액션 플랜:**\n👉 **\"짝꿍 덩어리 3개\"만 입에 붙이기**: **plans for / take care of / agree with**\n수업 전에 이 세 덩어리로 문장을 하나씩 만들어 소리 내어 3번씩 말해 보세요. 수업 중에 하나라도 자연스럽게 써 보는 게 목표입니다!\n\n위 내용을 바탕으로:\n1. 먼저 오늘 수업에서 내가 틀렸거나 어색했던 표현을 하나 골라서, 관련된 상황을 영어로 질문해줘.\n2. 내가 영어로 대답하면, 자연스러운지 확인하고 더 나은 표현이 있으면 알려줘.\n3. 특히 \"반복 실수 패턴\"에서 지적된 부분을 집중적으로 연습시켜줘.\n4. 이런 식으로 오늘 배운 표현들을 하나씩 복습하자.\n5. 한국어 설명은 필요할 때만 간단히, 대화는 최대한 영어로 진행해줘.\n\n그럼 시작하자!";
+        function startReview(){navigator.clipboard.writeText(REVIEW_PROMPT).then(()=>{showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)}).catch(()=>{const t=document.createElement('textarea');t.value=REVIEW_PROMPT;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)})}
+        function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+        function switchTab(n){document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',n==='feedback'?i===0:i===1));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active')}
+    </script>
+</body>
+</html>
