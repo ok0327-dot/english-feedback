@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+    <title>전화영어 복습 - 2026년 12월 16일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans KR',sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.75;min-height:100vh}
+        .header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-bottom:1px solid rgba(255,255,255,.06);padding:48px 24px 40px;text-align:center}
+        .header-date{font-size:13px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .header h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:16px}
+        .header-meta{display:flex;justify-content:center;gap:24px;font-size:14px;color:#64748b}
+        .header-meta span{display:flex;align-items:center;gap:6px}
+        .cta-section{text-align:center;padding:40px 24px}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:16px;font-weight:600;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:50px;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.35)}
+        .cta-btn svg{width:20px;height:20px}
+        .cta-sub{margin-top:12px;font-size:13px;color:#64748b}
+        .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#38bdf8;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid rgba(56,189,248,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:1000}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .container{max-width:720px;margin:0 auto;padding:0 24px 80px}
+        .tabs{display:flex;gap:4px;background:#1a1a24;padding:4px;border-radius:12px;margin-bottom:32px}
+        .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:500;color:#64748b;background:0 0;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+        .tab.active{background:#262636;color:#f1f5f9}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .feedback h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .feedback h2:first-child{margin-top:0}
+        .feedback p{margin:8px 0;color:#cbd5e1}
+        .feedback .item{padding:6px 0 6px 16px;border-left:2px solid #334155;margin:6px 0;color:#cbd5e1}
+        .feedback .numbered{padding:8px 0 8px 16px;color:#cbd5e1}
+        .feedback .numbered strong{color:#38bdf8}
+        .feedback strong{color:#f1f5f9}
+        .feedback code{background:#1e293b;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#38bdf8}
+        .feedback table{width:100%;border-collapse:collapse;margin:12px 0}
+        .feedback th,.feedback td{padding:10px 14px;text-align:left;border-bottom:1px solid #262636}
+        .feedback th{color:#94a3b8;font-weight:500;font-size:13px}
+        .feedback td{color:#cbd5e1}
+        .arrow{color:#38bdf8;font-weight:700}
+        .transcript{background:#1a1a24;border-radius:12px;padding:28px;font-size:14px;line-height:2;color:#94a3b8;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Noto Sans KR',monospace}
+        .transcript .tutor{color:#38bdf8}
+        .transcript .student{color:#a78bfa}
+        @media(max-width:640px){.header{padding:32px 16px}.header h1{font-size:22px}.cta-btn{padding:14px 28px;font-size:15px}.container{padding:0 16px 60px}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-date">2026년 12월 16일</div>
+        <h1>📚 전화영어 복습</h1>
+        <div class="header-meta">
+            <span>⏱ 19분 11초</span>
+            <span>🎙 전화영어_025180304_20261216073124.m4a</span>
+        </div>
+    </div>
+    <div class="cta-section">
+        <button class="cta-btn" onclick="startReview()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Gemini에서 복습 대화 시작하기
+        </button>
+        <div class="cta-sub">클릭하면 프롬프트가 복사되고 Gemini가 열립니다</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">📋 AI 피드백</button>
+            <button class="tab" onclick="switchTab('transcript')">🎙 수업 전사</button>
+        </div>
+        <div id="tab-feedback" class="tab-content active">
+            <div class="feedback"><p><strong>0. 📌 Topic</strong></p>
+<br>
+<p>Topic: Writing Business Trip Reports & Running to Recharge</p>
+<br>
+<br>
+<p><strong>1. 📊 오늘의 대화 요약 (Summary)</strong></p>
+<br>
+<p>호주 멜버른에 사는 Paul 튜터와 처음 수업했어요. 가족과 갈 스페인 여행 준비와 남반구의 '여름 크리스마스' 분위기로 가볍게 시작했어요.</p>
+<p>본 수업은 Daily Topic <strong>'Business Trip Reports'</strong>였어요. Joey의 싱가포르 감사 출장 경험을 바탕으로 출장 보고서에 들어갈 내용, 보고서의 목적, 출장 후 법인카드 비용 입력까지 이야기했어요.</p>
+<p>마지막 프리토킹 주제는 'Learning(배움)'이었어요. 그런데 대화가 'Running(달리기)'으로 넘어가면서 주말 러닝(4km/20~25분)과 수영·요가로 몸과 마음을 리셋하는 이야기를 나눴어요.</p>
+<br>
+<br>
+<p><strong>2. 💬 유창성 업그레이드 (Fluency & Natural Flow)</strong></p>
+<br>
+<p><strong>① 크리스마스 분위기 묻기</strong></p>
+<div class="item">❌ <strong>As Said</strong>: "How about mood in your country in Christmas?"</div>
+<div class="item">✅ <strong>Natural</strong>: "What's the mood like in your country at Christmas?"</div>
+<div class="item">💎 <strong>Professional</strong>: "What's the atmosphere like in Australia during the holiday season?"</div>
+<div class="item">💡 <strong>코칭 포인트</strong>:</div>
+<p>"What's ___ like?" is the go-to chunk for asking how something feels. "How about ~?" sounds like you're suggesting something, so Paul said "Sorry?" and "Mood?" to check what you meant.</p>
+<p><span class="arrow">→</span> "What's ___ like?"는 '~는 어때요?'라고 분위기나 느낌을 물을 때 통째로 쓰는 덩어리예요. "How about ~?"는 원어민 귀에 '~하는 건 어때?' 같은 제안으로 들려요. 그래서 Paul이 "Sorry?", "Mood?"라고 되물었어요. 크리스마스 같은 날짜에는 in이 아니라 <strong>at Christmas</strong>로 짝지어 말해요.</p>
+<br>
+<p><strong>② 호주에 가 보고 싶다는 말</strong></p>
+<div class="item">❌ <strong>As Said</strong>: "Someday I will travel that place, Australia, because every December I have some vacation from my company, but every winter is cold, so someday I will go to this, yeah, your country."</div>
+<div class="item">✅ <strong>Natural</strong>: "I'd love to visit Australia someday. I always get time off in December, and it's freezing here, so it'd be perfect."</div>
+<div class="item">💎 <strong>Professional</strong>: "I'm hoping to visit Australia one day. I usually have time off in December, so escaping the Korean winter would be ideal."</div>
+<div class="item">💡 <strong>코칭 포인트</strong>:</div>
+<p>"I'd love to ~" sounds warm and wishful, while "I will ~" sounds like a fixed plan. Also, "travel that place" needs "to" — or just say "visit Australia." Splitting one long sentence into two or three short ones makes you much easier to follow.</p>
+<p><span class="arrow">→</span> "I'd love to ~"에는 '꼭 해 보고 싶어요'라는 설렘이 담겨 있어요. "I will ~"은 이미 날짜까지 정해진 계획처럼 들려요. "travel that place"는 to가 빠져 어색하게 들리니 <strong>visit + 장소</strong> 한 덩어리로 말하면 깔끔해요. 긴 한 문장을 짧은 두세 문장으로 끊으면 듣는 사람이 훨씬 따라오기 쉬워요.</p>
+<br>
+<p><strong>③ 정보 공유가 동료에게 도움이 된다는 말</strong></p>
+<div class="item">❌ <strong>As Said</strong>: "So if I share some situation or result, that is good impact to the decision to our co-worker, our boss."</div>
+<div class="item">✅ <strong>Natural</strong>: "If I share what happened and the results, it really helps my coworkers and my boss make decisions."</div>
+<div class="item">💎 <strong>Professional</strong>: "Sharing the outcomes helps my colleagues and management make better-informed decisions."</div>
+<div class="item">💡 <strong>코칭 포인트</strong>:</div>
+<p>"It helps (someone) make decisions" is a simple, natural chunk. "Good impact to ~" isn't a phrase native speakers use.</p>
+<p><span class="arrow">→</span> "It helps + 사람 + make decisions"(~가 결정하는 데 도움이 돼요)는 쉽고 자연스러운 덩어리예요. "good impact to ~"는 원어민이 쓰지 않는 조합이에요. 이 덩어리를 통째로 바꿔서 입에 붙여 두세요.</p>
+<br>
+<p><strong>④ 사는 도시 묻기</strong></p>
+<div class="item">❌ <strong>As Said</strong>: "Which city do you live?"</div>
+<div class="item">✅ <strong>Natural</strong>: "Which city do you live in?"</div>
+<div class="item">💎 <strong>Professional</strong>: "Which part of Australia are you based in?"</div>
+<div class="item">💡 <strong>코칭 포인트</strong>:</div>
+<p>"Live in + place" is one chunk, so when you ask "which city," the "in" moves to the end. Without it, the question sounds cut off.</p>
+<p><span class="arrow">→</span> "live in + 도시"는 한 덩어리예요. 그래서 "어느 도시?"라고 물을 때도 in이 문장 맨 끝에 따라붙어요: Which city do you live <strong>in</strong>? in이 빠지면 말이 중간에 툭 끊긴 것처럼 들려요.</p>
+<br>
+<br>
+<p><strong>3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)</strong></p>
+<br>
+<p>Category: auxiliary verbs (unnecessary "I'm" before an action verb)</p>
+<p>🎯 오늘의 패턴: 내가 평소에 '하는' 일을 말할 때 <strong>I'm을 빼고 I + 동작</strong>으로 바로 말하기</p>
+<br>
+<p>Joey는 동작 앞에 "I'm"을 습관처럼 붙였어요. 한국어로 "저는~" 하고 말을 여는 느낌을 그대로 옮기다 보니 생긴 버릇이에요. 원어민 귀에는 "I'm go"가 '나는 ~이다 + 가다'처럼 두 말이 부딪쳐 어색하게 들려요.</p>
+<br>
+<table>
+<tr><th>❌ 원문 (As Said)</th><th>✅ 교정 (Corrected)</th></tr>
+<tr><td>"...meantime I'm just go out and run in the near park or some area..."</td><td>"...then I just go out and run in a nearby park."</td></tr>
+<tr><td>"...but I'm turn off that every thinking..."</td><td>"...but I turn off all those thoughts..."</td></tr>
+<tr><td>"I'm select yoga or swimming and running..."</td><td>"I pick yoga, swimming, or running..."</td></tr>
+</table>
+<br>
+<p>📌 <strong>핵심 규칙</strong>: "나는 ~해요"는 <strong>I + go / run / pick</strong>처럼 I 바로 뒤에 동작을 붙이면 끝! I'm은 "I'm tired", "I'm busy"처럼 <strong>내 상태</strong>를 말할 때 써요. 또 "I'm running now"처럼 <strong>지금 한창 하고 있는 중(-ing)</strong>일 때도 써요.</p>
+<br>
+<p>🔁 <strong>따라 읽기</strong></p>
+<div class="item">🗣️ "When I feel heavy, I just go out and run in a nearby park."</div>
+<div class="item">🗣️ "When I run, I turn off all those thoughts."</div>
+<div class="item">🗣️ "On weekends, I pick one thing: yoga, swimming, or running."</div>
+<br>
+<br>
+<p><strong>4. 📗 어휘 확장 (Vocabulary Vault)</strong></p>
+<br>
+<div class="numbered"><strong>1.</strong> <strong>itinerary</strong> /aɪˈtɪnəˌreri/ (n.)</div>
+<div class="item">뜻: 여행 일정표, 출장 일정</div>
+<div class="item">실전 예문: *I attached the itinerary for the Singapore audit to the report.*</div>
+<br>
+<div class="numbered"><strong>2.</strong> <strong>expense report</strong> /ɪkˈspens rɪˌpɔːrt/ (n.)</div>
+<div class="item">뜻: 비용 정산 보고서</div>
+<div class="item">실전 예문: *I submit my expense report as soon as I get back.*</div>
+<br>
+<div class="numbered"><strong>3.</strong> <strong>reimbursement</strong> /ˌriːɪmˈbɜːrsmənt/ (n.)</div>
+<div class="item">뜻: (비용) 환급, 정산</div>
+<div class="item">실전 예문: *Taxi fares are eligible for reimbursement.*</div>
+<br>
+<div class="numbered"><strong>4.</strong> <strong>findings</strong> /ˈfaɪndɪŋz/ (n.)</div>
+<div class="item">뜻: (감사·조사의) 결과, 발견 사항</div>
+<div class="item">실전 예문: *I shared the key findings with my team on Monday.*</div>
+<br>
+<div class="numbered"><strong>5.</strong> <strong>debrief</strong> /diːˈbriːf/ (v.)</div>
+<div class="item">뜻: (출장·업무 후) 결과를 보고하다, 공유하다</div>
+<div class="item">실전 예문: *My boss always debriefs us after a business trip.*</div>
+<br>
+<br>
+<p><strong>5. 📝 실전 복습 챌린지 (Practice)</strong></p>
+<br>
+<p><strong>Q1. (쉬움)</strong> 튜터에게 주말 습관을 말하는 상황이에요.</p>
+<p>"저는 주말마다 공원에 가서 달려요."</p>
+<p>> ✅ 모범 답안: *I go to the park and run every weekend.*</p>
+<p>> (I'm 없이 I + go!)</p>
+<br>
+<p><strong>Q2. (보통)</strong> 새 튜터에게 그 나라의 연말 분위기를 묻고 싶어요.</p>
+<p>"요즘 당신 도시는 연말 분위기가 어때요?"</p>
+<p>> ✅ 모범 답안: *What's the mood like in your city these days, with the holidays coming up?*</p>
+<br>
+<p><strong>Q3. (어려움)</strong> 회의에서 출장 보고서가 왜 중요한지 설명하는 상황이에요.</p>
+<p>"출장이 끝나면 저는 결과를 시스템에 기록해요. 그게 팀장님과 동료들이 더 나은 결정을 내리는 데 도움이 되거든요."</p>
+<p>> ✅ 모범 답안: *After a business trip, I record the findings in our system. It helps my boss and coworkers make better decisions.*</p>
+<br>
+<br>
+<p><strong>6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)</strong></p>
+<br>
+<p>✨ <strong>Good Job</strong></p>
+<p>> "Because usually the team has the same goal."</p>
+<br>
+<p>군더더기 없이 짧고 정확한 문장이에요. 'the team'은 팀 하나니까 has로 짝을 맞춘 것도 완벽해요. 게다가 "왜 보고서를 공유해야 하는가"에 대한 핵심 이유를 한 줄로 딱 짚었어요. Joey, 긴 문장보다 <strong>이렇게 짧게 끊어 말할 때 훨씬 또렷하게 전달돼요.</strong> 이 감각을 계속 살려 보세요!</p>
+<br>
+<p>🚀 <strong>내일의 한 문장</strong></p>
+<p>> 🗣️ *"I'm going to Spain with my family soon! By the way, what's the mood like in your city these days?"*</p>
+<br>
+<p>(오늘 배운 "What's ___ like?"를 써서 대화를 자연스럽게 여는 문장이에요.)</p>
+<br>
+<br>
+<p><strong>[성과 지표]</strong></p>
+<br>
+<p>📈 <strong>유창성 점수: 6 / 10</strong></p>
+<br>
+<p><strong>근거</strong></p>
+<div class="item">👍 출장 보고서 질문마다 끊지 않고 길게 답했어요. 감사 업무, 싱가포르 출장, 법인카드 비용 입력처럼 실제 경험을 구체적으로 풀어낸 점이 강점이에요.</div>
+<div class="item">👍 "How about you?", "Do you live in Australia?"처럼 튜터에게 먼저 되묻는 대화 주도력이 좋았어요.</div>
+<div class="item">👍 질문을 못 알아들었을 때 "I don't follow your question.", "What do you mean by important?"로 바로 되물었어요. 원어민도 그대로 쓰는 아주 좋은 확인 표현이에요!</div>
+<div class="item">👎 한 문장에 생각을 여러 개 이어 붙이다 보니 뜻이 흐려지는 순간이 있었어요. 튜터가 "you mean to check the report or to write a report?"라고 확인해야 했던 장면이 그 예예요.</div>
+<div class="item">👎 'learning(배움)'과 'running(달리기)'이 귀에 비슷하게 들려서, 배움에 대한 질문에 달리기 이야기로 답했어요. 두 단어는 첫소리만 달라요. learning은 혀끝을 윗니 뒤에 대고 시작하고, running은 혀를 어디에도 대지 않고 둥글게 말아 시작해요.</div>
+<br>
+<p>🎯 <strong>다음 수업 원포인트 액션 플랜</strong></p>
+<p>> <strong>"한 문장 = 한 생각" + "I 다음엔 바로 동작"</strong></p>
+<p>> 답할 때 문장이 길어진다 싶으면 *"So..."*, *"And then..."*으로 끊어 가세요. 평소 습관은 <strong>I go / I run / I pick</strong>처럼 I'm 없이 말하는 걸 의식해 보세요.</p>
+<p>> 단어가 헷갈리면 🗣️ *"Sorry, did you say learning or running?"*처럼 두 단어를 나란히 놓고 확인해 보세요!</p></div>
+        </div>
+        <div id="tab-transcript" class="tab-content">
+            <div class="transcript"><span class="student">[Student]</span> Hello, hello teacher. Good evening.
+
+<span class="tutor">[Tutor]</span> Hello, hi. My name is Paul. How are you?
+
+<span class="student">[Student]</span> Hi, Paul. You&#x27;re right, Paul? [?]
+
+<span class="tutor">[Tutor]</span> Yes, that&#x27;s right.
+
+<span class="student">[Student]</span> Nice to meet you, Paul. My name is Joey.
+
+<span class="tutor">[Tutor]</span> Yeah, okay. Nice to meet you, Joey. So, yeah, as I said, I&#x27;m your teacher for one lesson today. So, just to get started, how is your... how is your day looking? Do you have a busy day today? Do you have a lot of things to do? Will you be busy, or what are your plans for today?
+
+<span class="student">[Student]</span> Today&#x27;s plan?
+
+<span class="tutor">[Tutor]</span> Yeah.
+
+<span class="student">[Student]</span> Today&#x27;s plan, yeah. This is Sunday. I will go to travel with my family to Spain, so yeah. So we prepared something like the reservation and printed tickets and checked some items. Yeah, so this week we prepared that and we made a plan with my family. That&#x27;s my plan in this weekend. How about you? How about your Christmas season and last week on the December?
+
+<span class="tutor">[Tutor]</span> Yeah. Yeah. We have a Christmas party with all my family.
+
+<span class="student">[Student]</span> Yeah. Great.
+
+<span class="tutor">[Tutor]</span> Yes. It&#x27;s really good.
+
+<span class="student">[Student]</span> Yeah. [?]
+
+<span class="tutor">[Tutor]</span> So that&#x27;s on Christmas Day on Sunday, Saturday week, I think.
+
+<span class="student">[Student]</span> I see. Yeah. So, yeah. How about mood in your country in Christmas?
+
+<span class="tutor">[Tutor]</span> Sorry?
+
+<span class="student">[Student]</span> How about mood in your country in Christmas?
+
+<span class="tutor">[Tutor]</span> Mood?
+
+<span class="student">[Student]</span> Yes. In the snow or some gathering people on the street. How about your country mood or something?
+
+<span class="tutor">[Tutor]</span> I think, yeah, no, it&#x27;s summer here. So I think the mood is always good. Everybody&#x27;s happy. Yeah, it&#x27;s nice weather. So it&#x27;s, yeah.
+
+<span class="student">[Student]</span> Okay, I see. What&#x27;s the weather today, this December, in your country?
+
+<span class="tutor">[Tutor]</span> Yeah, so it&#x27;s summer here now. So I live in Australia, so it&#x27;s the opposite season.
+
+<span class="student">[Student]</span> Yes. Is it Australia? Summer [?Some are] here now?
+
+<span class="tutor">[Tutor]</span> Yes. So it&#x27;s like maybe 20 degrees.
+
+<span class="student">[Student]</span> That&#x27;s so great.
+
+<span class="tutor">[Tutor]</span> Yeah.
+
+<span class="student">[Student]</span> Yeah. Do you live in Australia?
+
+<span class="tutor">[Tutor]</span> Yes, that&#x27;s right. Yeah.
+
+<span class="student">[Student]</span> Wow. I understand. I live in Australia. [?]
+
+<span class="tutor">[Tutor]</span> Yeah.
+
+<span class="student">[Student]</span> Someday I will travel that place, Australia, because every December I have some vacation from my company, but every winter is cold, so someday I will go to this, yeah, your country. Okay.
+
+<span class="tutor">[Tutor]</span> Yeah, you should. Yeah, it&#x27;s good. It&#x27;s very different.
+
+<span class="student">[Student]</span> Which city do you live?
+
+<span class="tutor">[Tutor]</span> I live in Melbourne.
+
+<span class="student">[Student]</span> Melbourne.
+
+<span class="tutor">[Tutor]</span> Melbourne.
+
+<span class="student">[Student]</span> Melbourne. [?]
+
+<span class="tutor">[Tutor]</span> Melbourne. Melbourne and Sydney, the two biggest cities. I live in Melbourne.
+
+<span class="student">[Student]</span> Ah, it is the south area in Australia?
+
+<span class="tutor">[Tutor]</span> Yeah.
+
+<span class="student">[Student]</span> It is located in the south area?
+
+<span class="tutor">[Tutor]</span> Yeah.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Yeah.
+
+<span class="student">[Student]</span> I see. Great.
+
+<span class="tutor">[Tutor]</span> It&#x27;s a big city.
+
+<span class="student">[Student]</span> It&#x27;s a big city. Yeah, that is a big country and big city.
+
+<span class="tutor">[Tutor]</span> You&#x27;re right. Yeah. Well, let&#x27;s get started on the lesson.
+
+<span class="student">[Student]</span> Uh-huh.
+
+<span class="tutor">[Tutor]</span> What do you normally do for your lesson? Do you do the daily topic today?
+
+<span class="student">[Student]</span> Oh, yeah. It&#x27;s possible to do daily topic, yes. The topic is business trip reports.
+
+<span class="tutor">[Tutor]</span> Yeah, that&#x27;s right. Yeah, all right. Cool. So look at the picture then and talk about it. What is shown in the picture?
+
+<span class="student">[Student]</span> Okay. I can see in this picture so many several business items such as pens [?pants], a notebook, a laptop, a passport and keyboard and key, yeah, and some paper. Yeah, everything is through this item. [?] So some guys prepare the business trip and before the departure they prepare their item. Yeah, it&#x27;s all.
+
+<span class="tutor">[Tutor]</span> Yeah, yeah, yeah, all right, all right. So what about question number two?
+
+<span class="student">[Student]</span> Okay, okay. Can read that? [?]
+
+<span class="tutor">[Tutor]</span> Yes, please.
+
+<span class="student">[Student]</span> Have you ever written a business trip report? Who did you submit it to? Yeah, because I work at audit team, so usually I audit another corporation. So last year I visited Singapore and I checked that company, and usually I check and after come back I&#x27;ve written a business report, business trip report. And usually before the departure my boss is the summit that trip, the business trip. [?] And usually every business trip have a purpose, so we report that purpose and when, why and who I met. Yeah, record that report, business report. Okay, it&#x27;s all.
+
+<span class="tutor">[Tutor]</span> Yeah, all right. Well done, good one. So all right, so on to the next question.
+
+<span class="student">[Student]</span> Okay. What should you include in a business trip report? Give details. Before I said that is a lot of the include something like such as who I met, when I go and when I departure and when I stay period and how long stayed as city, and and more more detail. Yeah, every trip has a purpose, the trip. So usually it is important to why, why I go there, the audit or some check the system, etc. Yeah.
+
+<span class="tutor">[Tutor]</span> Yeah, yeah, all right. Good, good. And right, and then anything else [?this]?
+
+<span class="student">[Student]</span> That&#x27;s it.
+
+<span class="tutor">[Tutor]</span> All right, so on to section two, question number one.
+
+<span class="student">[Student]</span> Okay. To continue? [?] Okay. What do you think is the purpose of business trip report? What are they useful? [?] Yeah, we before the departure or come back to business trip, we will put in our system. That system includes so many things like the shared information and make a decision and plan. Yeah, usually we record that information, the result, and maybe many... Many boards have to some decision for company. So before the decision, they check their environment in some area. So it is important to check the member&#x27;s business report result.
+
+<span class="tutor">[Tutor]</span> Okay.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> The member... you mean to check the report or to write a report?
+
+<span class="student">[Student]</span> Yes. It important to write a business report.
+
+<span class="tutor">[Tutor]</span> Yes.
+
+<span class="student">[Student]</span> How about your opinions? What do you think? The purpose of a business report.
+
+<span class="tutor">[Tutor]</span> Yeah, you document the purpose and the result of the trip [?truth].
+
+<span class="student">[Student]</span> Yeah, I think that you were right.
+
+<span class="tutor">[Tutor]</span> Okay. All right. All right. All right. So what about the next one then? Question two.
+
+<span class="student">[Student]</span> Okay. Do you think that business trip report are necessary? Who they help?
+
+<span class="tutor">[Tutor]</span> Who do they help?
+
+<span class="student">[Student]</span> I see. Yeah, it is necessary. Because we will go business trip now, but in the past, every record is the erasure. So if we don&#x27;t put in some information, if we don&#x27;t share information about the result of the business trip, everything is erased and just only recording. There is no recording. So, if we help our team or our team member share information about the business trip report, it is good impact to the result and to our co-worker. Because usually the team has the same goal. So if I share some situation or result, that is good impact to the decision to our co-worker, our boss.
+
+<span class="tutor">[Tutor]</span> Yeah, sure. All right. Yeah, good one. And what about question number three then?
+
+<span class="student">[Student]</span> Okay. Yes. What other things should you do go after returning from a business trip is playing. [?] When I get back my home, my office, finish the business trip, I put in some cost information in the system, into the system, because I used the corporation card in their destination, and I will record that business use the credit card, corporation card.
+
+<span class="tutor">[Tutor]</span> Yeah, record any uses of the credit card.
+
+<span class="student">[Student]</span> That&#x27;s right. Usually the for-care fee or train or the lunch and dinner, etc. [?] Every business trip cost input our system, and sometimes we made a report about the reserved periods and reserved who I met, etc.
+
+<span class="tutor">[Tutor]</span> Yeah, sure. But is [?there&#x27;s] there nothing else you should do after the business trip? Nothing else?
+
+<span class="student">[Student]</span> Nothing else. Yeah.
+
+<span class="tutor">[Tutor]</span> Yeah, okay.
+
+<span class="student">[Student]</span> Yeah, okay. How about you? Do you have some remember the business [?beach] trip or...
+
+<span class="tutor">[Tutor]</span> No, I don&#x27;t. I&#x27;m not sure, I just thought I&#x27;d better ask. No, there&#x27;s nothing that I can think of extra, to be honest. We still have... we still have plenty of time, so shall we... should we do some free talking? Do you want to do some free talking?
+
+<span class="student">[Student]</span> Ah, free talking. Yes.
+
+<span class="tutor">[Tutor]</span> Great.
+
+<span class="student">[Student]</span> Yes.
+
+<span class="tutor">[Tutor]</span> Good. I have, I have some topics that I can suggest. If I read out some topics, you choose one and then I can ask you some questions about it. All right.
+
+<span class="student">[Student]</span> Yeah. Only five minutes in mind, but it&#x27;s okay. [?]
+
+<span class="tutor">[Tutor]</span> Yeah. We&#x27;ve got... that&#x27;s okay. Yeah, let&#x27;s do some. Motivation, money, problems, or learning. Which one sounds good?
+
+<span class="student">[Student]</span> Motivation, money, learning, problems. Okay, everything good. How about the learning or seeming? [?]
+
+<span class="tutor">[Tutor]</span> Yeah. Learning?
+
+<span class="student">[Student]</span> It&#x27;s learning.
+
+<span class="tutor">[Tutor]</span> Learning, right?
+
+<span class="student">[Student]</span> Learning. Okay.
+
+<span class="tutor">[Tutor]</span> Yeah, learning. Okay. Did you want to do that?
+
+<span class="student">[Student]</span> Yeah, good. Yeah.
+
+<span class="tutor">[Tutor]</span> Yeah, good. All right. So how important is learning to you? How important is it?
+
+<span class="student">[Student]</span> Cotton? How was it? Cotton? [?]
+
+<span class="tutor">[Tutor]</span> Yeah. How important is learning? Yeah, how important is it? Is it important to you?
+
+<span class="student">[Student]</span> I don&#x27;t follow your question. So how often? How often learning? Right?
+
+<span class="tutor">[Tutor]</span> No. No, no, no. How important?
+
+<span class="student">[Student]</span> Important? What do you mean by important?
+
+<span class="tutor">[Tutor]</span> Is it really important? Important. Is it really important? Not important?
+
+<span class="student">[Student]</span> Yeah, understand. I&#x27;m running through every weekend or twice one time. Because if I... my body condition is a little bad and I feel that my body is a little heavy, and meantime I&#x27;m just go out and run in the near park or some area, and yeah, yeah. And then my body condition is really bad and I had too much thinking in my head, but I&#x27;m turn off that every thinking, only focus on the important things during the running. So I enjoy the running and swimming. Yeah, that is good a path to my body and my mind. Do you like the running?
+
+<span class="tutor">[Tutor]</span> Yeah, uh-huh. Yes, I do like... yes, I do like running, yes. Although my knee is not very good. But how far... How far do you go running?
+
+<span class="student">[Student]</span> How far?
+
+<span class="tutor">[Tutor]</span> How far?
+
+<span class="student">[Student]</span> How far? How far? I run 4km or 3km. It is a little short, but adapt to my body condition. If I run more...
+
+<span class="tutor">[Tutor]</span> Oh, yes.
+
+<span class="student">[Student]</span> Go on, teacher [?Tito]. [?]
+
+<span class="tutor">[Tutor]</span> How long does it take you to run 4km?
+
+<span class="student">[Student]</span> Maybe it is 4km and 4km take 20 minutes, 25 minutes.
+
+<span class="tutor">[Tutor]</span> 20 minutes. Yeah, not bad.
+
+<span class="student">[Student]</span> Not low. Just adopt my back. [?]
+
+<span class="tutor">[Tutor]</span> Yeah, that&#x27;s pretty fast. Yeah, good.
+
+<span class="student">[Student]</span> Not fast, that is normal and slow, but it is adoptable.
+
+<span class="tutor">[Tutor]</span> It&#x27;s faster than me.
+
+<span class="student">[Student]</span> Oh. How about you? How often do you run in your career? [?]
+
+<span class="tutor">[Tutor]</span> Only once every week, once every two weeks. Because I have knee problems, so I can&#x27;t run too much.
+
+<span class="student">[Student]</span> Ah, I see.
+
+<span class="tutor">[Tutor]</span> Uh-huh. Yeah, so I maybe take 30 minutes.
+
+<span class="student">[Student]</span> 30 minutes. Similar.
+
+<span class="tutor">[Tutor]</span> Yeah, for 4 kilometres. A bit longer.
+
+<span class="student">[Student]</span> What&#x27;s the benefit to the running in your life?
+
+<span class="tutor">[Tutor]</span> I think it&#x27;s very calming and relaxing.
+
+<span class="student">[Student]</span> Relaxing. Yeah.
+
+<span class="tutor">[Tutor]</span> Yeah. Yeah, yeah. And how often do you go swimming?
+
+<span class="student">[Student]</span> Yeah, before I said, maybe one or twice per week, just one time per week. It is another round. [?] Usually that is weekends. I&#x27;m select yoga or swimming and running and select them and just do one thing.
+
+<span class="tutor">[Tutor]</span> Hmm, oh okay. You just do one of them.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> Okay. Yeah, cool. All right, good. We&#x27;ve run out of time. Let&#x27;s finish there then. So you have a good day, and nice to meet you, and hopefully I&#x27;ll talk to you again soon.
+
+<span class="student">[Student]</span> Okay. Thank you for class, teacher. Have a nice day, teacher.
+
+<span class="tutor">[Tutor]</span> You&#x27;re welcome. You too.
+
+<span class="student">[Student]</span> Thank you. Bye bye.
+
+<span class="tutor">[Tutor]</span> Bye bye.</div>
+        </div>
+    </div>
+    <div class="toast" id="toast">✅ 프롬프트가 복사되었습니다!</div>
+    <script>
+        const REVIEW_PROMPT="너는 나의 영어 회화 복습 파트너야. 오늘 내 전화영어 수업 내용을 기반으로 대화하면서 복습을 도와줘.\n\n[오늘 수업 전사 내용]\n[Student] Hello, hello teacher. Good evening.\n\n[Tutor] Hello, hi. My name is Paul. How are you?\n\n[Student] Hi, Paul. You're right, Paul? [?]\n\n[Tutor] Yes, that's right.\n\n[Student] Nice to meet you, Paul. My name is Joey.\n\n[Tutor] Yeah, okay. Nice to meet you, Joey. So, yeah, as I said, I'm your teacher for one lesson today. So, just to get started, how is your... how is your day looking? Do you have a busy day today? Do you have a lot of things to do? Will you be busy, or what are your plans for today?\n\n[Student] Today's plan?\n\n[Tutor] Yeah.\n\n[Student] Today's plan, yeah. This is Sunday. I will go to travel with my family to Spain, so yeah. So we prepared something like the reservation and printed tickets and checked some items. Yeah, so this week we prepared that and we made a plan with my family. That's my plan in this weekend. How about you? How about your Christmas season and last week on the December?\n\n[Tutor] Yeah. Yeah. We have a Christmas party with all my family.\n\n[Student] Yeah. Great.\n\n[Tutor] Yes. It's really good.\n\n[Student] Yeah. [?]\n\n[Tutor] So that's on Christmas Day on Sunday, Saturday week, I think.\n\n[Student] I see. Yeah. So, yeah. How about mood in your country in Christmas?\n\n[Tutor] Sorry?\n\n[Student] How about mood in your country in Christmas?\n\n[Tutor] Mood?\n\n[Student] Yes. In the snow or some gathering people on the street. How about your country mood or something?\n\n[Tutor] I think, yeah, no, it's summer here. So I think the mood is always good. Everybody's happy. Yeah, it's nice weather. So it's, yeah.\n\n[Student] Okay, I see. What's the weather today, this December, in your country?\n\n[Tutor] Yeah, so it's summer here now. So I live in Australia, so it's the opposite season.\n\n[Student] Yes. Is it Australia? Summer [?Some are] here now?\n\n[Tutor] Yes. So it's like maybe 20 degrees.\n\n[Student] That's so great.\n\n[Tutor] Yeah.\n\n[Student] Yeah. Do you live in Australia?\n\n[Tutor] Yes, that's right. Yeah.\n\n[Student] Wow. I understand. I live in Australia. [?]\n\n[Tutor] Yeah.\n\n[Student] Someday I will travel that place, Australia, because every December I have some vacation from my company, but every winter is cold, so someday I will go to this, yeah, your country. Okay.\n\n[Tutor] Yeah, you should. Yeah, it's good. It's very different.\n\n[Student] Which city do you live?\n\n[Tutor] I live in Melbourne.\n\n[Student] Melbourne.\n\n[Tutor] Melbourne.\n\n[Student] Melbourne. [?]\n\n[Tutor] Melbourne. Melbourne and Sydney, the two biggest cities. I live in Melbourne.\n\n[Student] Ah, it is the south area in Australia?\n\n[Tutor] Yeah.\n\n[Student] It is located in the south area?\n\n[Tutor] Yeah.\n\n[Student] Okay.\n\n[Tutor] Yeah.\n\n[Student] I see. Great.\n\n[Tutor] It's a big city.\n\n[Student] It's a big city. Yeah, that is a big country and big city.\n\n[Tutor] You're right. Yeah. Well, let's get started on the lesson.\n\n[Student] Uh-huh.\n\n[Tutor] What do you normally do for your lesson? Do you do the daily topic today?\n\n[Student] Oh, yeah. It's possible to do daily topic, yes. The topic is business trip reports.\n\n[Tutor] Yeah, that's right. Yeah, all right. Cool. So look at the picture then and talk about it. What is shown in the picture?\n\n[Student] Okay. I can see in this picture so many several business items such as pens [?pants], a notebook, a laptop, a passport and keyboard and key, yeah, and some paper. Yeah, everything is through this item. [?] So some guys prepare the business trip and before the departure they prepare their item. Yeah, it's all.\n\n[Tutor] Yeah, yeah, yeah, all right, all right. So what about question number two?\n\n[Student] Okay, okay. Can read that? [?]\n\n[Tutor] Yes, please.\n\n[Student] Have you ever written a business trip report? Who did you submit it to? Yeah, because I work at audit team, so usually I audit another corporation. So last year I visited Singapore and I checked that company, and usually I check and after come back I've written a business report, business trip report. And usually before the departure my boss is the summit that trip, the business trip. [?] And usually every business trip have a purpose, so we report that purpose and when, why and who I met. Yeah, record that report, business report. Okay, it's all.\n\n[Tutor] Yeah, all right. Well done, good one. So all right, so on to the next question.\n\n[Student] Okay. What should you include in a business trip report? Give details. Before I said that is a lot of the include something like such as who I met, when I go and when I departure and when I stay period and how long stayed as city, and and more more detail. Yeah, every trip has a purpose, the trip. So usually it is important to why, why I go there, the audit or some check the system, etc. Yeah.\n\n[Tutor] Yeah, yeah, all right. Good, good. And right, and then anything else [?this]?\n\n[Student] That's it.\n\n[Tutor] All right, so on to section two, question number one.\n\n[Student] Okay. To continue? [?] Okay. What do you think is the purpose of business trip report? What are they useful? [?] Yeah, we before the departure or come back to business trip, we will put in our system. That system includes so many things like the shared information and make a decision and plan. Yeah, usually we record that information, the result, and maybe many... Many boards have to some decision for company. So before the decision, they check their environment in some area. So it is important to check the member's business report result.\n\n[Tutor] Okay.\n\n[Student] Okay.\n\n[Tutor] The member... you mean to check the report or to write a report?\n\n[Student] Yes. It important to write a business report.\n\n[Tutor] Yes.\n\n[Student] How about your opinions? What do you think? The purpose of a business report.\n\n[Tutor] Yeah, you document the purpose and the result of the trip [?truth].\n\n[Student] Yeah, I think that you were right.\n\n[Tutor] Okay. All right. All right. All right. So what about the next one then? Question two.\n\n[Student] Okay. Do you think that business trip report are necessary? Who they help?\n\n[Tutor] Who do they help?\n\n[Student] I see. Yeah, it is necessary. Because we will go business trip now, but in the past, every record is the erasure. So if we don't put in some information, if we don't share information about the result of the business trip, everything is erased and just only recording. There is no recording. So, if we help our team or our team member share information about the business trip report, it is good impact to the result and to our co-worker. Because usually the team has the same goal. So if I share some situation or result, that is good impact to the decision to our co-worker, our boss.\n\n[Tutor] Yeah, sure. All right. Yeah, good one. And what about question number three then?\n\n[Student] Okay. Yes. What other things should you do go after returning from a business trip is playing. [?] When I get back my home, my office, finish the business trip, I put in some cost information in the system, into the system, because I used the corporation card in their destination, and I will record that business use the credit card, corporation card.\n\n[Tutor] Yeah, record any uses of the credit card.\n\n[Student] That's right. Usually the for-care fee or train or the lunch and dinner, etc. [?] Every business trip cost input our system, and sometimes we made a report about the reserved periods and reserved who I met, etc.\n\n[Tutor] Yeah, sure. But is [?there's] there nothing else you should do after the business trip? Nothing else?\n\n[Student] Nothing else. Yeah.\n\n[Tutor] Yeah, okay.\n\n[Student] Yeah, okay. How about you? Do you have some remember the business [?beach] trip or...\n\n[Tutor] No, I don't. I'm not sure, I just thought I'd better ask. No, there's nothing that I can think of extra, to be honest. We still have... we still have plenty of time, so shall we... should we do some free talking? Do you want to do some free talking?\n\n[Student] Ah, free talking. Yes.\n\n[Tutor] Great.\n\n[Student] Yes.\n\n[Tutor] Good. I have, I have some topics that I can suggest. If I read out some topics, you choose one and then I can ask you some questions about it. All right.\n\n[Student] Yeah. Only five minutes in mind, but it's okay. [?]\n\n[Tutor] Yeah. We've got... that's okay. Yeah, let's do some. Motivation, money, problems, or learning. Which one sounds good?\n\n[Student] Motivation, money, learning, problems. Okay, everything good. How about the learning or seeming? [?]\n\n[Tutor] Yeah. Learning?\n\n[Student] It's learning.\n\n[Tutor] Learning, right?\n\n[Student] Learning. Okay.\n\n[Tutor] Yeah, learning. Okay. Did you want to do that?\n\n[Student] Yeah, good. Yeah.\n\n[Tutor] Yeah, good. All right. So how important is learning to you? How important is it?\n\n[Student] Cotton? How was it? Cotton? [?]\n\n[Tutor] Yeah. How important is learning? Yeah, how important is it? Is it important to you?\n\n[Student] I don't follow your question. So how often? How often learning? Right?\n\n[Tutor] No. No, no, no. How important?\n\n[Student] Important? What do you mean by important?\n\n[Tutor] Is it really important? Important. Is it really important? Not important?\n\n[Student] Yeah, understand. I'm running through every weekend or twice one time. Because if I... my body condition is a little bad and I feel that my body is a little heavy, and meantime I'm just go out and run in the near park or some area, and yeah, yeah. And then my body condition is really bad and I had too much thinking in my head, but I'm turn off that every thinking, only focus on the important things during the running. So I enjoy the running and swimming. Yeah, that is good a path to my body and my mind. Do you like the running?\n\n[Tutor] Yeah, uh-huh. Yes, I do like... yes, I do like running, yes. Although my knee is not very good. But how far... How far do you go running?\n\n[Student] How far?\n\n[Tutor] How far?\n\n[Student] How far? How far? I run 4km or 3km. It is a little short, but adapt to my body condition. If I run more...\n\n[Tutor] Oh, yes.\n\n[Student] Go on, teacher [?Tito]. [?]\n\n[Tutor] How long does it take you to run 4km?\n\n[Student] Maybe it is 4km and 4km take 20 minutes, 25 minutes.\n\n[Tutor] 20 minutes. Yeah, not bad.\n\n[Student] Not low. Just adopt my back. [?]\n\n[Tutor] Yeah, that's pretty fast. Yeah, good.\n\n[Student] Not fast, that is normal and slow, but it is adoptable.\n\n[Tutor] It's faster than me.\n\n[Student] Oh. How about you? How often do you run in your career? [?]\n\n[Tutor] Only once every week, once every two weeks. Because I have knee problems, so I can't run too much.\n\n[Student] Ah, I see.\n\n[Tutor] Uh-huh. Yeah, so I maybe take 30 minutes.\n\n[Student] 30 minutes. Similar.\n\n[Tutor] Yeah, for 4 kilometres. A bit longer.\n\n[Student] What's the benefit to the running in your life?\n\n[Tutor] I think it's very calming and relaxing.\n\n[Student] Relaxing. Yeah.\n\n[Tutor] Yeah. Yeah, yeah. And how often do you go swimming?\n\n[Student] Yeah, before I said, maybe one or twice per week, just one time per week. It is another round. [?] Usually that is weekends. I'm select yoga or swimming and running and select them and just do one thing.\n\n[Tutor] Hmm, oh okay. You just do one of them.\n\n[Student] Yeah.\n\n[Tutor] Okay. Yeah, cool. All right, good. We've run out of time. Let's finish there then. So you have a good day, and nice to meet you, and hopefully I'll talk to you again soon.\n\n[Student] Okay. Thank you for class, teacher. Have a nice day, teacher.\n\n[Tutor] You're welcome. You too.\n\n[Student] Thank you. Bye bye.\n\n[Tutor] Bye bye.\n\n[AI 피드백]\n**0. 📌 Topic**\n\nTopic: Writing Business Trip Reports & Running to Recharge\n\n---\n\n**1. 📊 오늘의 대화 요약 (Summary)**\n\n호주 멜버른에 사는 Paul 튜터와 처음 수업했어요. 가족과 갈 스페인 여행 준비와 남반구의 '여름 크리스마스' 분위기로 가볍게 시작했어요.\n본 수업은 Daily Topic **'Business Trip Reports'**였어요. Joey의 싱가포르 감사 출장 경험을 바탕으로 출장 보고서에 들어갈 내용, 보고서의 목적, 출장 후 법인카드 비용 입력까지 이야기했어요.\n마지막 프리토킹 주제는 'Learning(배움)'이었어요. 그런데 대화가 'Running(달리기)'으로 넘어가면서 주말 러닝(4km/20~25분)과 수영·요가로 몸과 마음을 리셋하는 이야기를 나눴어요.\n\n---\n\n**2. 💬 유창성 업그레이드 (Fluency & Natural Flow)**\n\n**① 크리스마스 분위기 묻기**\n- ❌ **As Said**: \"How about mood in your country in Christmas?\"\n- ✅ **Natural**: \"What's the mood like in your country at Christmas?\"\n- 💎 **Professional**: \"What's the atmosphere like in Australia during the holiday season?\"\n- 💡 **코칭 포인트**:\n  \"What's ___ like?\" is the go-to chunk for asking how something feels. \"How about ~?\" sounds like you're suggesting something, so Paul said \"Sorry?\" and \"Mood?\" to check what you meant.\n  → \"What's ___ like?\"는 '~는 어때요?'라고 분위기나 느낌을 물을 때 통째로 쓰는 덩어리예요. \"How about ~?\"는 원어민 귀에 '~하는 건 어때?' 같은 제안으로 들려요. 그래서 Paul이 \"Sorry?\", \"Mood?\"라고 되물었어요. 크리스마스 같은 날짜에는 in이 아니라 **at Christmas**로 짝지어 말해요.\n\n**② 호주에 가 보고 싶다는 말**\n- ❌ **As Said**: \"Someday I will travel that place, Australia, because every December I have some vacation from my company, but every winter is cold, so someday I will go to this, yeah, your country.\"\n- ✅ **Natural**: \"I'd love to visit Australia someday. I always get time off in December, and it's freezing here, so it'd be perfect.\"\n- 💎 **Professional**: \"I'm hoping to visit Australia one day. I usually have time off in December, so escaping the Korean winter would be ideal.\"\n- 💡 **코칭 포인트**:\n  \"I'd love to ~\" sounds warm and wishful, while \"I will ~\" sounds like a fixed plan. Also, \"travel that place\" needs \"to\" — or just say \"visit Australia.\" Splitting one long sentence into two or three short ones makes you much easier to follow.\n  → \"I'd love to ~\"에는 '꼭 해 보고 싶어요'라는 설렘이 담겨 있어요. \"I will ~\"은 이미 날짜까지 정해진 계획처럼 들려요. \"travel that place\"는 to가 빠져 어색하게 들리니 **visit + 장소** 한 덩어리로 말하면 깔끔해요. 긴 한 문장을 짧은 두세 문장으로 끊으면 듣는 사람이 훨씬 따라오기 쉬워요.\n\n**③ 정보 공유가 동료에게 도움이 된다는 말**\n- ❌ **As Said**: \"So if I share some situation or result, that is good impact to the decision to our co-worker, our boss.\"\n- ✅ **Natural**: \"If I share what happened and the results, it really helps my coworkers and my boss make decisions.\"\n- 💎 **Professional**: \"Sharing the outcomes helps my colleagues and management make better-informed decisions.\"\n- 💡 **코칭 포인트**:\n  \"It helps (someone) make decisions\" is a simple, natural chunk. \"Good impact to ~\" isn't a phrase native speakers use.\n  → \"It helps + 사람 + make decisions\"(~가 결정하는 데 도움이 돼요)는 쉽고 자연스러운 덩어리예요. \"good impact to ~\"는 원어민이 쓰지 않는 조합이에요. 이 덩어리를 통째로 바꿔서 입에 붙여 두세요.\n\n**④ 사는 도시 묻기**\n- ❌ **As Said**: \"Which city do you live?\"\n- ✅ **Natural**: \"Which city do you live in?\"\n- 💎 **Professional**: \"Which part of Australia are you based in?\"\n- 💡 **코칭 포인트**:\n  \"Live in + place\" is one chunk, so when you ask \"which city,\" the \"in\" moves to the end. Without it, the question sounds cut off.\n  → \"live in + 도시\"는 한 덩어리예요. 그래서 \"어느 도시?\"라고 물을 때도 in이 문장 맨 끝에 따라붙어요: Which city do you live **in**? in이 빠지면 말이 중간에 툭 끊긴 것처럼 들려요.\n\n---\n\n**3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)**\n\nCategory: auxiliary verbs (unnecessary \"I'm\" before an action verb)\n🎯 오늘의 패턴: 내가 평소에 '하는' 일을 말할 때 **I'm을 빼고 I + 동작**으로 바로 말하기\n\nJoey는 동작 앞에 \"I'm\"을 습관처럼 붙였어요. 한국어로 \"저는~\" 하고 말을 여는 느낌을 그대로 옮기다 보니 생긴 버릇이에요. 원어민 귀에는 \"I'm go\"가 '나는 ~이다 + 가다'처럼 두 말이 부딪쳐 어색하게 들려요.\n\n| ❌ 원문 (As Said) | ✅ 교정 (Corrected) |\n|---|---|\n| \"...meantime I'm just go out and run in the near park or some area...\" | \"...then I just go out and run in a nearby park.\" |\n| \"...but I'm turn off that every thinking...\" | \"...but I turn off all those thoughts...\" |\n| \"I'm select yoga or swimming and running...\" | \"I pick yoga, swimming, or running...\" |\n\n📌 **핵심 규칙**: \"나는 ~해요\"는 **I + go / run / pick**처럼 I 바로 뒤에 동작을 붙이면 끝! I'm은 \"I'm tired\", \"I'm busy\"처럼 **내 상태**를 말할 때 써요. 또 \"I'm running now\"처럼 **지금 한창 하고 있는 중(-ing)**일 때도 써요.\n\n🔁 **따라 읽기**\n- 🗣️ \"When I feel heavy, I just go out and run in a nearby park.\"\n- 🗣️ \"When I run, I turn off all those thoughts.\"\n- 🗣️ \"On weekends, I pick one thing: yoga, swimming, or running.\"\n\n---\n\n**4. 📗 어휘 확장 (Vocabulary Vault)**\n\n1. **itinerary** /aɪˈtɪnəˌreri/ (n.)\n   - 뜻: 여행 일정표, 출장 일정\n   - 실전 예문: *I attached the itinerary for the Singapore audit to the report.*\n\n2. **expense report** /ɪkˈspens rɪˌpɔːrt/ (n.)\n   - 뜻: 비용 정산 보고서\n   - 실전 예문: *I submit my expense report as soon as I get back.*\n\n3. **reimbursement** /ˌriːɪmˈbɜːrsmənt/ (n.)\n   - 뜻: (비용) 환급, 정산\n   - 실전 예문: *Taxi fares are eligible for reimbursement.*\n\n4. **findings** /ˈfaɪndɪŋz/ (n.)\n   - 뜻: (감사·조사의) 결과, 발견 사항\n   - 실전 예문: *I shared the key findings with my team on Monday.*\n\n5. **debrief** /diːˈbriːf/ (v.)\n   - 뜻: (출장·업무 후) 결과를 보고하다, 공유하다\n   - 실전 예문: *My boss always debriefs us after a business trip.*\n\n---\n\n**5. 📝 실전 복습 챌린지 (Practice)**\n\n**Q1. (쉬움)** 튜터에게 주말 습관을 말하는 상황이에요.\n\"저는 주말마다 공원에 가서 달려요.\"\n> ✅ 모범 답안: *I go to the park and run every weekend.*\n> (I'm 없이 I + go!)\n\n**Q2. (보통)** 새 튜터에게 그 나라의 연말 분위기를 묻고 싶어요.\n\"요즘 당신 도시는 연말 분위기가 어때요?\"\n> ✅ 모범 답안: *What's the mood like in your city these days, with the holidays coming up?*\n\n**Q3. (어려움)** 회의에서 출장 보고서가 왜 중요한지 설명하는 상황이에요.\n\"출장이 끝나면 저는 결과를 시스템에 기록해요. 그게 팀장님과 동료들이 더 나은 결정을 내리는 데 도움이 되거든요.\"\n> ✅ 모범 답안: *After a business trip, I record the findings in our system. It helps my boss and coworkers make better decisions.*\n\n---\n\n**6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)**\n\n✨ **Good Job**\n> \"Because usually the team has the same goal.\"\n\n군더더기 없이 짧고 정확한 문장이에요. 'the team'은 팀 하나니까 has로 짝을 맞춘 것도 완벽해요. 게다가 \"왜 보고서를 공유해야 하는가\"에 대한 핵심 이유를 한 줄로 딱 짚었어요. Joey, 긴 문장보다 **이렇게 짧게 끊어 말할 때 훨씬 또렷하게 전달돼요.** 이 감각을 계속 살려 보세요!\n\n🚀 **내일의 한 문장**\n> 🗣️ *\"I'm going to Spain with my family soon! By the way, what's the mood like in your city these days?\"*\n\n(오늘 배운 \"What's ___ like?\"를 써서 대화를 자연스럽게 여는 문장이에요.)\n\n---\n\n**[성과 지표]**\n\n📈 **유창성 점수: 6 / 10**\n\n**근거**\n- 👍 출장 보고서 질문마다 끊지 않고 길게 답했어요. 감사 업무, 싱가포르 출장, 법인카드 비용 입력처럼 실제 경험을 구체적으로 풀어낸 점이 강점이에요.\n- 👍 \"How about you?\", \"Do you live in Australia?\"처럼 튜터에게 먼저 되묻는 대화 주도력이 좋았어요.\n- 👍 질문을 못 알아들었을 때 \"I don't follow your question.\", \"What do you mean by important?\"로 바로 되물었어요. 원어민도 그대로 쓰는 아주 좋은 확인 표현이에요!\n- 👎 한 문장에 생각을 여러 개 이어 붙이다 보니 뜻이 흐려지는 순간이 있었어요. 튜터가 \"you mean to check the report or to write a report?\"라고 확인해야 했던 장면이 그 예예요.\n- 👎 'learning(배움)'과 'running(달리기)'이 귀에 비슷하게 들려서, 배움에 대한 질문에 달리기 이야기로 답했어요. 두 단어는 첫소리만 달라요. learning은 혀끝을 윗니 뒤에 대고 시작하고, running은 혀를 어디에도 대지 않고 둥글게 말아 시작해요.\n\n🎯 **다음 수업 원포인트 액션 플랜**\n> **\"한 문장 = 한 생각\" + \"I 다음엔 바로 동작\"**\n> 답할 때 문장이 길어진다 싶으면 *\"So...\"*, *\"And then...\"*으로 끊어 가세요. 평소 습관은 **I go / I run / I pick**처럼 I'm 없이 말하는 걸 의식해 보세요.\n> 단어가 헷갈리면 🗣️ *\"Sorry, did you say learning or running?\"*처럼 두 단어를 나란히 놓고 확인해 보세요!\n\n위 내용을 바탕으로:\n1. 먼저 오늘 수업에서 내가 틀렸거나 어색했던 표현을 하나 골라서, 관련된 상황을 영어로 질문해줘.\n2. 내가 영어로 대답하면, 자연스러운지 확인하고 더 나은 표현이 있으면 알려줘.\n3. 특히 \"반복 실수 패턴\"에서 지적된 부분을 집중적으로 연습시켜줘.\n4. 이런 식으로 오늘 배운 표현들을 하나씩 복습하자.\n5. 한국어 설명은 필요할 때만 간단히, 대화는 최대한 영어로 진행해줘.\n\n그럼 시작하자!";
+        function startReview(){navigator.clipboard.writeText(REVIEW_PROMPT).then(()=>{showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)}).catch(()=>{const t=document.createElement('textarea');t.value=REVIEW_PROMPT;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)})}
+        function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+        function switchTab(n){document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',n==='feedback'?i===0:i===1));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active')}
+    </script>
+</body>
+</html>
