@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+    <title>전화영어 복습 - 2026년 12월 16일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans KR',sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.75;min-height:100vh}
+        .header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-bottom:1px solid rgba(255,255,255,.06);padding:48px 24px 40px;text-align:center}
+        .header-date{font-size:13px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .header h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:16px}
+        .header-meta{display:flex;justify-content:center;gap:24px;font-size:14px;color:#64748b}
+        .header-meta span{display:flex;align-items:center;gap:6px}
+        .cta-section{text-align:center;padding:40px 24px}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:16px;font-weight:600;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:50px;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.35)}
+        .cta-btn svg{width:20px;height:20px}
+        .cta-sub{margin-top:12px;font-size:13px;color:#64748b}
+        .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#38bdf8;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid rgba(56,189,248,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:1000}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .container{max-width:720px;margin:0 auto;padding:0 24px 80px}
+        .tabs{display:flex;gap:4px;background:#1a1a24;padding:4px;border-radius:12px;margin-bottom:32px}
+        .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:500;color:#64748b;background:0 0;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+        .tab.active{background:#262636;color:#f1f5f9}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .feedback h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .feedback h2:first-child{margin-top:0}
+        .feedback p{margin:8px 0;color:#cbd5e1}
+        .feedback .item{padding:6px 0 6px 16px;border-left:2px solid #334155;margin:6px 0;color:#cbd5e1}
+        .feedback .numbered{padding:8px 0 8px 16px;color:#cbd5e1}
+        .feedback .numbered strong{color:#38bdf8}
+        .feedback strong{color:#f1f5f9}
+        .feedback code{background:#1e293b;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#38bdf8}
+        .feedback table{width:100%;border-collapse:collapse;margin:12px 0}
+        .feedback th,.feedback td{padding:10px 14px;text-align:left;border-bottom:1px solid #262636}
+        .feedback th{color:#94a3b8;font-weight:500;font-size:13px}
+        .feedback td{color:#cbd5e1}
+        .arrow{color:#38bdf8;font-weight:700}
+        .transcript{background:#1a1a24;border-radius:12px;padding:28px;font-size:14px;line-height:2;color:#94a3b8;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Noto Sans KR',monospace}
+        .transcript .tutor{color:#38bdf8}
+        .transcript .student{color:#a78bfa}
+        @media(max-width:640px){.header{padding:32px 16px}.header h1{font-size:22px}.cta-btn{padding:14px 28px;font-size:15px}.container{padding:0 16px 60px}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-date">2026년 12월 16일</div>
+        <h1>📚 전화영어 복습</h1>
+        <div class="header-meta">
+            <span>⏱ 19분 47초</span>
+            <span>🎙 전화영어_025180304_20261216080019.m4a</span>
+        </div>
+    </div>
+    <div class="cta-section">
+        <button class="cta-btn" onclick="startReview()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Gemini에서 복습 대화 시작하기
+        </button>
+        <div class="cta-sub">클릭하면 프롬프트가 복사되고 Gemini가 열립니다</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">📋 AI 피드백</button>
+            <button class="tab" onclick="switchTab('transcript')">🎙 수업 전사</button>
+        </div>
+        <div id="tab-feedback" class="tab-content active">
+            <div class="feedback"><p><strong>0. 📌 Topic</strong></p>
+<br>
+<p>Topic: Travel Preferences, Hometowns, and Cooking at Home (Speaking Test Practice)</p>
+<br>
+<br>
+<p><strong>1. 📊 오늘의 대화 요약 (Summary)</strong></p>
+<br>
+<div class="item">밴쿠버와 한국의 겨울 날씨를 비교하며 "요즘 겨울이 예전보다 따뜻하다"는 이야기로 시작했어요.</div>
+<div class="item">교재 7쪽에서 문장 오류 고치기(He wants to know when I am leaving 등)를 한 뒤, <strong>대중교통 vs. 자가용/렌터카</strong> 중 무엇이 좋은지 intro–main–conclusion 구조로 답했어요.</div>
+<div class="item">실전 테스트 파트에서는 <strong>고향(부산, 도시 vs. 시골), 요리 실력(규동, 피자), 멜론 vs. 배, 컴퓨터 사용 습관, 야외 운동 vs. 헬스장</strong>에 대해 이야기했어요.</div>
+<br>
+<br>
+<p><strong>2. 💬 유창성 업그레이드 (Fluency & Natural Flow)</strong></p>
+<br>
+<p><strong>① 수업 일정 설명하기</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "This day I took two classes one day because next week I don't have a class because I'm traveling with my family."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "I'm taking two classes today because I'm traveling with my family next week."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "I've scheduled two sessions today since I'll be away on a family trip next week."</div>
+<div class="item">💡 코칭 포인트: "Today" already covers "this day" and "one day," so you only need to say it once. Using just one "because" also makes the reason clear and smooth.</div>
+<p><span class="arrow">→</span> "today" 한 단어에 '이날', '하루'라는 뜻이 다 들어 있어서 여러 번 말할 필요가 없어요. because도 한 번만 쓰면 이유가 훨씬 깔끔하게 들려요.</p>
+<br>
+<p><strong>② 날씨 변화 비교하기</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "Maybe I compared 10 years ago and the December is so cold but nowadays I'm just wearing my coat, not a big thin coat, not a big, not a warm coat."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "Compared to 10 years ago, December feels much milder. Back then I needed a heavy winter coat, but now a regular coat is enough."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "Compared to a decade ago, winters have become noticeably milder. I no longer need heavy outerwear in December."</div>
+<div class="item">💡 코칭 포인트: Starting with "Compared to ~" tells the listener right away that you're comparing. "Back then … but now …" is a natural chunk for showing change over time.</div>
+<p><span class="arrow">→</span> "Compared to ~"로 문장을 시작하면 비교하는 이야기라는 게 바로 전달돼요. "Back then … but now …(그땐 … 근데 지금은 …)"는 변화를 말할 때 통째로 쓰는 덩어리예요.</p>
+<br>
+<p><strong>③ 결론 내리기 (목적지에 따라 다르다)</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "So if I select that situation, I consider the destination."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "So it really depends on where I'm going."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "Ultimately, my choice depends on the destination."</div>
+<div class="item">💡 코칭 포인트: "It depends on where I'm going" is the go-to phrase for wrapping up an "A or B" answer. "Select that situation" sounds like choosing an item from a menu.</div>
+<p><span class="arrow">→</span> "It depends on where I'm going"은 'A냐 B냐' 질문에 답을 마무리할 때 자주 쓰는 표현이에요. "select that situation"은 메뉴판에서 하나 고르는 것처럼 들려서 어색해요.</p>
+<br>
+<p><strong>④ 더 좋아하는 쪽 말하기 (야외 운동 vs. 헬스장)</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "I love to playing outdoor sports better than exercise and at the gym."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "I much prefer playing outdoor sports to working out at the gym."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "Given the choice, I'd rather exercise outdoors than work out in a gym."</div>
+<div class="item">💡 코칭 포인트: Use "love to play" or "love playing," but don't mix the two. To compare two things, use the chunk "prefer A to B."</div>
+<p><span class="arrow">→</span> "love to play"(to 뒤엔 사전에 나오는 모양 그대로) 아니면 "love playing", 둘 중 하나만 쓰세요. 두 개를 섞은 "love to playing"은 원어민 귀에 걸려요. 둘을 비교할 때는 <strong>"prefer A to B"(B보다 A가 좋아)</strong> 를 한 덩어리로 외워 두면 편해요.</p>
+<br>
+<p><strong>⑤ 고향 소개하기</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "Urban city is much adopt answer because I was born to Busan, and Busan is the second city in Korea."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "'Urban city' is the better answer for me. I was born in Busan, the second-largest city in Korea."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "I'm originally from Busan, Korea's second-largest city."</div>
+<div class="item">💡 코칭 포인트: "Born in + place" is one fixed chunk. "Born to" is used for parents, as in "born to a farming family." Say "second-largest city," not "second city."</div>
+<p><span class="arrow">→</span> 태어난 장소는 <strong>"born in + 장소"</strong> 한 덩어리예요. "born to"는 '~한 부모에게서 태어났다'(born to a farming family)는 뜻이라 어색해요. "두 번째로 큰 도시"는 <strong>second-largest city</strong>라고 해요.</p>
+<br>
+<br>
+<p><strong>3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)</strong></p>
+<br>
+<p>Category: word form (noun vs. verb)</p>
+<p>🎯 오늘의 패턴: 요리하는 '사람'은 cook, 요리하는 '행동'도 cook / cooking, 빌린 차는 rental car (말의 모양 고르기)</p>
+<br>
+<p>Joey가 오늘 요리 이야기를 신나게 잘했는데, <strong>'사람·물건·행동'을 가리키는 말의 모양</strong>이 자꾸 섞였어요.</p>
+<br>
+<table>
+<tr><th>❌ 원문 (As Said)</th><th>✅ 교정 (Corrected)</th></tr>
+<tr><td>"So usually I make a cook, the traditional Korean food or the Western style food."</td><td>So usually I <strong>cook</strong> traditional Korean food or Western-style food.</td></tr>
+<tr><td>"So, yeah, I'm a good cooker."</td><td>So, yeah, I'm a good <strong>cook</strong>.</td></tr>
+<tr><td>"Are you a good cooker or bad at cooking?"</td><td>Are you a good <strong>cook</strong> or bad at cooking?</td></tr>
+<tr><td>"What is the best cook in, in your kitchen?"</td><td>What's the best <strong>dish</strong> you make in your kitchen?</td></tr>
+<tr><td>"I prefer to take my rent car because freedom, give us the freedom."</td><td>I prefer to take a <strong>rental car</strong> because it gives us freedom.</td></tr>
+</table>
+<br>
+<p>📌 <strong>핵심 규칙</strong></p>
+<div class="item">요리하는 사람 = <strong>a cook</strong>. cooker는 '밥솥·냄비'라서, "I'm a good cooker"는 원어민 귀엔 "저는 좋은 밥솥이에요"처럼 들려요!</div>
+<div class="item">'요리하다'는 cook 한 단어로 끝나요. (make a cook ❌)</div>
+<div class="item">내가 만든 음식은 <strong>dish</strong>예요.</div>
+<div class="item">빌린 차는 <strong>rental car</strong> 한 덩어리로 말해요.</div>
+<br>
+<p>🔁 <strong>따라 읽기</strong></p>
+<p>🗣️ "I'm a good cook, and gyudon is my best dish."</p>
+<p>🗣️ "What's your best dish?"</p>
+<p>🗣️ "A rental car gives us freedom."</p>
+<br>
+<br>
+<p><strong>4. 📗 어휘 확장 (Vocabulary Vault)</strong></p>
+<br>
+<p><strong>① suburb</strong> /ˈsʌbɜːrb/ (n.)</p>
+<div class="item">뜻: 교외, 도시 근교 지역</div>
+<div class="item">실전 예문: Our LNG terminal is located in a suburb outside Busan.</div>
+<br>
+<p><strong>② mild</strong> /maɪld/ (adj.)</p>
+<div class="item">뜻: (날씨가) 온화한, (정도가) 약한</div>
+<div class="item">실전 예문: A mild winter usually means lower gas demand and softer energy prices.</div>
+<br>
+<p><strong>③ rental car</strong> /ˈrentl kɑːr/ (n.)</p>
+<div class="item">뜻: 렌터카, 빌린 차</div>
+<div class="item">실전 예문: I'll pick up a rental car at the airport and drive to the site audit.</div>
+<br>
+<p><strong>④ variety</strong> /vəˈraɪəti/ (n.)</p>
+<div class="item">뜻: 종류, 다양성</div>
+<div class="item">실전 예문: We import a variety of energy sources, including LNG and coal.</div>
+<br>
+<p><strong>⑤ flexibility</strong> /ˌfleksəˈbɪləti/ (n.)</p>
+<div class="item">뜻: 유연성, 융통성</div>
+<div class="item">실전 예문: Long-term contracts give us stability, but spot purchases give us more flexibility.</div>
+<br>
+<br>
+<p><strong>5. 📝 실전 복습 챌린지 (Practice)</strong></p>
+<br>
+<p><strong>Q1. (쉬움)</strong> 튜터가 요리를 잘하냐고 물어봐요. "네, 저 요리 잘해요. 주말마다 가족을 위해 점심을 만들어요."라고 답해 보세요.</p>
+<p>✅ 모범 답안: "Yes, I'm a good cook. I make lunch for my family every weekend."</p>
+<br>
+<p><strong>Q2. (보통)</strong> 해외 출장 이야기를 하고 있어요. "해외에 가면 보통 렌터카를 빌려요. 어디든 자유롭게 갈 수 있거든요."라고 말해 보세요.</p>
+<p>✅ 모범 답안: "When I travel abroad, I usually get a rental car because it lets me go anywhere I want."</p>
+<br>
+<p><strong>Q3. (어려움)</strong> 대중교통과 자가용 중 무엇을 더 좋아하냐는 질문에 결론까지 말해 보세요. "목적지에 따라 달라요. 도시에서는 교통체증이 심해서 대중교통이 더 빠르고 저렴하지만, 시골에서는 렌터카가 더 편해요."</p>
+<p>✅ 모범 답안: "It really depends on where I'm going. In the city, traffic is terrible, so public transportation is faster and cheaper. But in the countryside, a rental car is much more convenient."</p>
+<br>
+<br>
+<p><strong>6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)</strong></p>
+<br>
+<p>✨ <strong>Good Job</strong></p>
+<p>> "These days, every process of cooking is recorded on YouTube."</p>
+<br>
+<p>Joey, 이 문장 정말 좋았어요! 내가 녹화한 게 아니라 <strong>유튜브에 '녹화되어 올라와 있는' 상태</strong>라는 뜻을 is + recorded 모양으로 정확하게 표현했어요. "These days"로 문장을 열어서 '요즘 흐름'이라는 느낌도 자연스럽게 살렸고요. 회의에서 "All transactions are recorded in the system." 같은 문장으로 바로 바꿔 쓸 수 있는 좋은 틀이에요. 👏</p>
+<br>
+<p>🚀 <strong>내일의 한 문장</strong></p>
+<p>🗣️ "Hi Bell! I'm back from my family trip. We got a rental car, and it gave us so much freedom. Have you ever traveled with a rental car?"</p>
+<br>
+<br>
+<p><strong>[성과 지표]</strong></p>
+<br>
+<p><strong>유창성 점수: 6 / 10</strong></p>
+<br>
+<p><strong>근거</strong></p>
+<div class="item">👍 대화를 끊지 않고 적극적으로 이어 갔고, 질문을 받을 때마다 "How about you?"로 튜터에게 되묻는 <strong>대화 주도력</strong>이 훌륭했어요.</div>
+<div class="item">👍 의견 질문(교통수단, 운동)에서 "It depends on…" <span class="arrow">→</span> 이유 <span class="arrow">→</span> 반대 상황까지 말하며 <strong>구조적으로 답하려는 시도</strong>가 좋았어요.</div>
+<div class="item">👎 한 문장 안에서 같은 말을 여러 번 고쳐 말하는 경우("not a big thin coat, not a big, not a warm coat")가 잦아서 듣는 사람이 따라가기 힘들었어요.</div>
+<div class="item">👎 cook / cooker / rent car처럼 <strong>단어 모양을 헷갈려서</strong> 뜻이 흐려졌어요.</div>
+<div class="item">👎 주인공이 '그것 하나'일 때 동사 끝 s가 자주 빠졌어요. 끝에 s가 없으면 툭 끊겨 들려요. (it give <span class="arrow">→</span> <strong>it gives</strong>, melon have <span class="arrow">→</span> <strong>melon has</strong>) "더 쉽다"도 more easy가 아니라 <strong>easier</strong> 한 단어로 말해요.</div>
+<br>
+<p><strong>🎯 다음 수업 원포인트 액션 플랜</strong></p>
+<p>👉 <strong>"짧게 끊어 말하기"</strong>: 문장이 길어질 것 같으면 <strong>한 문장에 한 가지 생각만</strong> 담아 끊어 말하세요. 고쳐 말하고 싶을 땐 "I mean, …"을 한 번만 쓰고 바로 정답 문장으로 넘어가세요!</p>
+<p>예) "I cook every weekend. <strong>I mean,</strong> Saturday or Sunday lunch. My family loves it."</p></div>
+        </div>
+        <div id="tab-transcript" class="tab-content">
+            <div class="transcript"><span class="student">[Student]</span> Hello, Bell. It&#x27;s Wednesday. Hi.
+
+<span class="tutor">[Tutor]</span> Yeah, it&#x27;s Wednesday. Hi. How are you doing this Wednesday?
+
+<span class="student">[Student]</span> I&#x27;m good. It is the middle of a week and I&#x27;m prepared to travel. Everything&#x27;s good. How was your day? How are you today?
+
+<span class="tutor">[Tutor]</span> Oh, good. Yeah, it was a pretty sunny, nice and sunny day.
+
+<span class="student">[Student]</span> Oh, I see. Is it cold?
+
+<span class="tutor">[Tutor]</span> Not really [?I&#x27;m not really], about 10. It&#x27;s windy. Feels colder.
+
+<span class="student">[Student]</span> I see. This winter is not cold. It is warmer. Better than last year.
+
+<span class="tutor">[Tutor]</span> This is about the usual for Vancouver, like 8.
+
+<span class="student">[Student]</span> Oh, I see. Korea is warmer. Yeah, nowadays. Maybe. [?]
+
+<span class="tutor">[Tutor]</span> How is it? [?]
+
+<span class="student">[Student]</span> I&#x27;m good. I&#x27;m good. Yeah. [?]
+
+<span class="tutor">[Tutor]</span> Yeah, how is the weather in, ah...
+
+<span class="student">[Student]</span> Weather [?whether], maybe it is a little cloudy but not rainy and temperature is five, three, yeah, degree. A little chilly but not a cold.
+
+<span class="tutor">[Tutor]</span> Okay, and that is much warmer than usual?
+
+<span class="student">[Student]</span> Yeah, yeah. Maybe I compared 10 years ago and the December is so cold but nowadays I&#x27;m just wearing my coat, not a big thin coat, not a big, not a warm coat. So yeah, I feel the change in the weather.
+
+<span class="tutor">[Tutor]</span> Okay, kind of just your regular, like a regular coat.
+
+<span class="student">[Student]</span> Yeah, regular coat, not, yeah, warm coat. [?]
+
+<span class="tutor">[Tutor]</span> It&#x27;s a little unusual this time of year.
+
+<span class="student">[Student]</span> Yeah, yeah, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> Today, did you want to have a look at the business daily topic?
+
+<span class="student">[Student]</span> Oh, yes. This day I took two classes one day because next week I don&#x27;t have a class because I&#x27;m traveling with my family. So the first time I had a daily topic already. So how about the speaking practice one? That is we will start the 7 page. You can look this up on page 7. [?]
+
+<span class="tutor">[Tutor]</span> Yeah, page 7. [?]
+
+<span class="student">[Student]</span> We&#x27;ll start the first page 7. [?]
+
+<span class="tutor">[Tutor]</span> Or this, um, we&#x27;ve missed a few, or did you do a few before?
+
+<span class="student">[Student]</span> Okay, yeah, page seven.
+
+<span class="tutor">[Tutor]</span> Okay, page seven. The find and correct most common mistake. Okay, yeah, would you like to find and correct?
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> So that&#x27;s the number one?
+
+<span class="student">[Student]</span> Okay, number one. Okay. The find and correct most common mistakes. The following sentences are grammatically incorrect. Correct or mistakes. He wants to know when I am leaving. When I am leaving, it changed the &quot;am I&quot; [?MI].
+
+<span class="tutor">[Tutor]</span> Yeah, when I am leaving.
+
+<span class="student">[Student]</span> The second, I knew was, I knew was, I knew was whether he was going to come to the party or not. I was, I knew, I was, I knew whether he was, or I knew he was going to come to the party or not. It changed.
+
+<span class="tutor">[Tutor]</span> Yeah, switching [?Sui Ching] &quot;was&quot; and &quot;he.&quot;
+
+<span class="student">[Student]</span> Switching [?Sui Ching] &quot;was&quot; and &quot;he.&quot; And the last thing, my father and I didn&#x27;t used to watch horror movies in the past because I didn&#x27;t used to, because we used to, used to. So how about the didn&#x27;t, my father and I didn&#x27;t used to watch horror movies? [?]
+
+<span class="tutor">[Tutor]</span> Yeah, yeah. We didn&#x27;t use to. Yeah. Okay. Okay. Good. [?]
+
+<span class="student">[Student]</span> And section [?seconds]? Give an opinion. Yeah, this is a good opinion. Logical speaking practice. Answer the question in detail using intro, main, conclusion structure. Maybe this textbook always practice to intro, main, conclusion structure.
+
+<span class="tutor">[Tutor]</span> This is just a way to organize, organize your kind of thought. Yeah, just if you can think of like one point or two points, you don&#x27;t need to do three. So this is one way to present.
+
+<span class="student">[Student]</span> Yeah, it is good way to make a structure.
+
+<span class="tutor">[Tutor]</span> Okay, question. Nowadays people spend a lot of time traveling. Some people like to travel with public transportation. Others like to travel by their own car. Which do you prefer? Give a reason in detail. [?]
+
+<span class="student">[Student]</span> I love to vote and depend on the destination. [?] If that is the local area or abroad area or country area, I prefer take my car, or I take her, I prefer to take, I prefer to take my rent car because freedom, give us the freedom. So when I, when I take a rent car, it is more easy to go where, anywhere, so it give a freedom. But if it&#x27;s the city, the city is so have a traffic jam, so it is more easy to take the take off public transportation such as the subway or bus. It is reduce the time to transportation and low cost. So if I select that situation, I consider the destination.
+
+<span class="tutor">[Tutor]</span> Yeah, especially if you&#x27;re in the city, it&#x27;s hard to drive around usually.
+
+<span class="student">[Student]</span> How about you? Which is the public transportation or your car or a rent car?
+
+<span class="tutor">[Tutor]</span> Yeah, it depends. Definitely if I&#x27;m in a city, it just makes sense. It&#x27;s easier to travel around usually using public transportation. A lot of big cities are pretty good.
+
+<span class="student">[Student]</span> Yeah, I see.
+
+<span class="tutor">[Tutor]</span> But in the countryside, if you&#x27;re going to further places, yeah, it might be better to rent a car.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> This is the next page here.
+
+<span class="student">[Student]</span> Okay. Actual test section [?seconds]. Learning objects. [?] You will practice the actual test to improve your speaking skills. Part A. Listen and answer. Listen to each question carefully and choose one of the given options, you will have five seconds to respond.
+
+<span class="tutor">[Tutor]</span> Okay, we can spend more time talking with these. Okay. So are you from an urban city or a country town?
+
+<span class="student">[Student]</span> I&#x27;m from countryside. I&#x27;m from country towns.
+
+<span class="tutor">[Tutor]</span> Country town or maybe like suburb, suburban area?
+
+<span class="student">[Student]</span> Maybe it is the city, not a country town. Urban city is much adopt answer because I was born to Busan, and Busan is the second city in Korea. So I&#x27;m from the urban city. [?]
+
+<span class="tutor">[Tutor]</span> You could say maybe a smaller city or a suburb city or suburb town.
+
+<span class="student">[Student]</span> That is a middle-sized city, and Busan is the second city in Korea, but, and that is not big big city from better than your country. So it is middle and I from the urban city. [?] How about you? Are you from urban city or country town?
+
+<span class="tutor">[Tutor]</span> Suburb, suburb area. So not the city, not the countryside, yeah.
+
+<span class="student">[Student]</span> I see. Yeah, I heard that when you were a kid, you played treehouse, right? So that is good, yeah.
+
+<span class="tutor">[Tutor]</span> Some people had that, some areas.
+
+<span class="student">[Student]</span> Yeah, it&#x27;s good.
+
+<span class="tutor">[Tutor]</span> And the next question, are you good at cooking or bad at cooking?
+
+<span class="student">[Student]</span> Yeah, I&#x27;m good at cooking. And sometimes every weekend I prepare the lunch, Saturday lunch or Sunday lunch for my family. So usually I make a cook, the traditional Korean food or the Western style food. Yeah. So, yeah, I&#x27;m a good cooker.
+
+<span class="tutor">[Tutor]</span> Yeah. Any favorite things that you like to cook or any specialties?
+
+<span class="student">[Student]</span> Sometimes my son&#x27;s favorite food is pizza, so I made pizza in my house. Or sometimes I... we love gyudon. Gyudon is under the rice and upper the well-drawn beef or pork or chicken. [?] So, yeah, we like that and simple. So if I want to simply lunch and dinner, I cook the gyudon, the Japanese-style gyudon, or hicha or pasta. [?] Everything is possible. But some cook item is that I will learn from the YouTube.
+
+<span class="tutor">[Tutor]</span> Yeah, there&#x27;s lots of guides or lots of help online.
+
+<span class="student">[Student]</span> Yeah, that&#x27;s right. You&#x27;re right. These days, every process of cooking is recorded on YouTube. It&#x27;s possible, so I use them.
+
+<span class="tutor">[Tutor]</span> Yeah, it&#x27;s nice being able to pause, rewind.
+
+<span class="student">[Student]</span> This is a good feature. Okay. And how about you? Are you a good cooker or bad at cooking?
+
+<span class="tutor">[Tutor]</span> I think I&#x27;m a good cook [?cooker]. I like my food that I make.
+
+<span class="student">[Student]</span> What is the best cook in, in your kitchen?
+
+<span class="tutor">[Tutor]</span> A few things. I can make a few different dishes, but maybe something like a brick, or brick, [?] it&#x27;s a different type of dish, or like spanakopita [?spada coppita] or kofta or meatloaf, kofta, meatball type thing. Meatball.
+
+<span class="student">[Student]</span> Ah, meatball. I see.
+
+<span class="tutor">[Tutor]</span> Okay. And this one, do you like eating melons or pears?
+
+<span class="student">[Student]</span> Oh, I like both. But I prefer the pear, melon better than pear because melon have a great smell and taste and smooth. So, yeah, we love the melon. And in the war, usually the summer, the autumn and winter season, we will enjoy the melon. [?] And the summer time, we will enjoy the watermelon because it has so many water and cool. So every kind of watermelon is great for me.
+
+<span class="tutor">[Tutor]</span> Yeah, there&#x27;s lots of varieties, like watermelon.
+
+<span class="student">[Student]</span> Yeah, watermelon.
+
+<span class="tutor">[Tutor]</span> Green melon.
+
+<span class="student">[Student]</span> Green melon, Picasso melon.
+
+<span class="tutor">[Tutor]</span> Yeah, lots of varieties. Well, pears too.
+
+<span class="student">[Student]</span> Pears too. And these go on teacher, any questions with these. You before said parent to pairs, pairs. [?]
+
+<span class="tutor">[Tutor]</span> So there&#x27;s a lot of pear varieties, Bosc, Bartlett [?bosque, artlet]. Okay, so is it a question or not? You said there&#x27;s a lot of varieties of melons and I said there&#x27;s also a lot of types of pears also.
+
+<span class="student">[Student]</span> Pears. Okay.
+
+<span class="tutor">[Tutor]</span> Okay. This one, the sentence building, would you like to read part B and rearrange the sentences?
+
+<span class="student">[Student]</span> Okay. For example, if you hear &quot;studying English in America I will be,&quot; then you say &quot;I will studying English in America.&quot; [?] Okay, just I&#x27;m selector. [?] I quickly got off the bus. Second [?seconds], he used his computer five day a week. Okay, and second [?seconds], he doesn&#x27;t want to go to the party.
+
+<span class="tutor">[Tutor]</span> Yeah, good. You can also say he uses his computer five days a week. Or five days a week.
+
+<span class="student">[Student]</span> Five days a week. I use my computer every day.
+
+<span class="tutor">[Tutor]</span> Every day?
+
+<span class="student">[Student]</span> Yeah, every day. Just turn off lunch time. Turn off the lunch time.
+
+<span class="tutor">[Tutor]</span> Oh, you&#x27;re able to turn it off during lunch?
+
+<span class="student">[Student]</span> Uh, yeah, during the lunch and I work the near park every lunch time, so I turn off my computer and only focus on the work as natural. [?] But except that situation, I usually use my computer.
+
+<span class="tutor">[Tutor]</span> Okay. And we have the last opinion question.
+
+<span class="student">[Student]</span> Okay. Part C, given options. Answer the question detail using intro, main, conclusion structure. You will have 30 seconds to prepare for 60 seconds response.
+
+<span class="tutor">[Tutor]</span> Okay, question. Exercise is considered as an important step in maintaining health, lifestyle. Do you prefer playing outdoor sports or exercising at the gym? Give a reason. [?]
+
+<span class="student">[Student]</span> Hmm. Okay. It depends on what kind of exercise, but usually I prefer playing outdoors much. If I run to the outside or if I swim to the outside, I can see many beautiful things such as trees, leaves, and birds, and rivers. And when I&#x27;m swimming I can see the seaside and beautiful sun, clouds, etc. So I focus on the nature and it gives me freedom. I love to playing outdoor sports better than exercise and at the gym.
+
+<span class="tutor">[Tutor]</span> A much nicer view. Better things to look at.
+
+<span class="student">[Student]</span> Yes, but I live in a city and sometimes it&#x27;s rainy and sometimes it&#x27;s cold and hot. But it is also a good option to exercise at the gym. It has a good condition and it&#x27;s always possible to exercise regular time.
+
+<span class="tutor">[Tutor]</span> Yeah, you don&#x27;t have to worry about if it&#x27;s too icy or too wet outside to run around.
+
+<span class="student">[Student]</span> Yeah, and usually bodybuilding or some exercise or health is only possible at the gym. So, yeah, that&#x27;s also good.
+
+<span class="tutor">[Tutor]</span> Oh, yeah, the weights. Yeah, it&#x27;s hard to access the weights or the machines for weightlifting.
+
+<span class="student">[Student]</span> Yeah, weight training.
+
+<span class="tutor">[Tutor]</span> Yeah. Well, that is about it for time here. I will send you some corrections in just a bit. Any questions about this lesson?
+
+<span class="student">[Student]</span> Oh, no, I don&#x27;t have questions [?cash]. Thank you for your class every day, teacher.
+
+<span class="tutor">[Tutor]</span> Not every day, but...
+
+<span class="student">[Student]</span> Thank you for your class. [?]
+
+<span class="tutor">[Tutor]</span> A couple days, most days a week.
+
+<span class="student">[Student]</span> You&#x27;re right.
+
+<span class="tutor">[Tutor]</span> Have a great day.
+
+<span class="student">[Student]</span> Goodbye.
+
+<span class="tutor">[Tutor]</span> You take care.
+
+<span class="student">[Student]</span> Bye-bye, teacher.</div>
+        </div>
+    </div>
+    <div class="toast" id="toast">✅ 프롬프트가 복사되었습니다!</div>
+    <script>
+        const REVIEW_PROMPT="너는 나의 영어 회화 복습 파트너야. 오늘 내 전화영어 수업 내용을 기반으로 대화하면서 복습을 도와줘.\n\n[오늘 수업 전사 내용]\n[Student] Hello, Bell. It's Wednesday. Hi.\n\n[Tutor] Yeah, it's Wednesday. Hi. How are you doing this Wednesday?\n\n[Student] I'm good. It is the middle of a week and I'm prepared to travel. Everything's good. How was your day? How are you today?\n\n[Tutor] Oh, good. Yeah, it was a pretty sunny, nice and sunny day.\n\n[Student] Oh, I see. Is it cold?\n\n[Tutor] Not really [?I'm not really], about 10. It's windy. Feels colder.\n\n[Student] I see. This winter is not cold. It is warmer. Better than last year.\n\n[Tutor] This is about the usual for Vancouver, like 8.\n\n[Student] Oh, I see. Korea is warmer. Yeah, nowadays. Maybe. [?]\n\n[Tutor] How is it? [?]\n\n[Student] I'm good. I'm good. Yeah. [?]\n\n[Tutor] Yeah, how is the weather in, ah...\n\n[Student] Weather [?whether], maybe it is a little cloudy but not rainy and temperature is five, three, yeah, degree. A little chilly but not a cold.\n\n[Tutor] Okay, and that is much warmer than usual?\n\n[Student] Yeah, yeah. Maybe I compared 10 years ago and the December is so cold but nowadays I'm just wearing my coat, not a big thin coat, not a big, not a warm coat. So yeah, I feel the change in the weather.\n\n[Tutor] Okay, kind of just your regular, like a regular coat.\n\n[Student] Yeah, regular coat, not, yeah, warm coat. [?]\n\n[Tutor] It's a little unusual this time of year.\n\n[Student] Yeah, yeah, you're right.\n\n[Tutor] Today, did you want to have a look at the business daily topic?\n\n[Student] Oh, yes. This day I took two classes one day because next week I don't have a class because I'm traveling with my family. So the first time I had a daily topic already. So how about the speaking practice one? That is we will start the 7 page. You can look this up on page 7. [?]\n\n[Tutor] Yeah, page 7. [?]\n\n[Student] We'll start the first page 7. [?]\n\n[Tutor] Or this, um, we've missed a few, or did you do a few before?\n\n[Student] Okay, yeah, page seven.\n\n[Tutor] Okay, page seven. The find and correct most common mistake. Okay, yeah, would you like to find and correct?\n\n[Student] Okay.\n\n[Tutor] So that's the number one?\n\n[Student] Okay, number one. Okay. The find and correct most common mistakes. The following sentences are grammatically incorrect. Correct or mistakes. He wants to know when I am leaving. When I am leaving, it changed the \"am I\" [?MI].\n\n[Tutor] Yeah, when I am leaving.\n\n[Student] The second, I knew was, I knew was, I knew was whether he was going to come to the party or not. I was, I knew, I was, I knew whether he was, or I knew he was going to come to the party or not. It changed.\n\n[Tutor] Yeah, switching [?Sui Ching] \"was\" and \"he.\"\n\n[Student] Switching [?Sui Ching] \"was\" and \"he.\" And the last thing, my father and I didn't used to watch horror movies in the past because I didn't used to, because we used to, used to. So how about the didn't, my father and I didn't used to watch horror movies? [?]\n\n[Tutor] Yeah, yeah. We didn't use to. Yeah. Okay. Okay. Good. [?]\n\n[Student] And section [?seconds]? Give an opinion. Yeah, this is a good opinion. Logical speaking practice. Answer the question in detail using intro, main, conclusion structure. Maybe this textbook always practice to intro, main, conclusion structure.\n\n[Tutor] This is just a way to organize, organize your kind of thought. Yeah, just if you can think of like one point or two points, you don't need to do three. So this is one way to present.\n\n[Student] Yeah, it is good way to make a structure.\n\n[Tutor] Okay, question. Nowadays people spend a lot of time traveling. Some people like to travel with public transportation. Others like to travel by their own car. Which do you prefer? Give a reason in detail. [?]\n\n[Student] I love to vote and depend on the destination. [?] If that is the local area or abroad area or country area, I prefer take my car, or I take her, I prefer to take, I prefer to take my rent car because freedom, give us the freedom. So when I, when I take a rent car, it is more easy to go where, anywhere, so it give a freedom. But if it's the city, the city is so have a traffic jam, so it is more easy to take the take off public transportation such as the subway or bus. It is reduce the time to transportation and low cost. So if I select that situation, I consider the destination.\n\n[Tutor] Yeah, especially if you're in the city, it's hard to drive around usually.\n\n[Student] How about you? Which is the public transportation or your car or a rent car?\n\n[Tutor] Yeah, it depends. Definitely if I'm in a city, it just makes sense. It's easier to travel around usually using public transportation. A lot of big cities are pretty good.\n\n[Student] Yeah, I see.\n\n[Tutor] But in the countryside, if you're going to further places, yeah, it might be better to rent a car.\n\n[Student] Yeah, you're right.\n\n[Tutor] This is the next page here.\n\n[Student] Okay. Actual test section [?seconds]. Learning objects. [?] You will practice the actual test to improve your speaking skills. Part A. Listen and answer. Listen to each question carefully and choose one of the given options, you will have five seconds to respond.\n\n[Tutor] Okay, we can spend more time talking with these. Okay. So are you from an urban city or a country town?\n\n[Student] I'm from countryside. I'm from country towns.\n\n[Tutor] Country town or maybe like suburb, suburban area?\n\n[Student] Maybe it is the city, not a country town. Urban city is much adopt answer because I was born to Busan, and Busan is the second city in Korea. So I'm from the urban city. [?]\n\n[Tutor] You could say maybe a smaller city or a suburb city or suburb town.\n\n[Student] That is a middle-sized city, and Busan is the second city in Korea, but, and that is not big big city from better than your country. So it is middle and I from the urban city. [?] How about you? Are you from urban city or country town?\n\n[Tutor] Suburb, suburb area. So not the city, not the countryside, yeah.\n\n[Student] I see. Yeah, I heard that when you were a kid, you played treehouse, right? So that is good, yeah.\n\n[Tutor] Some people had that, some areas.\n\n[Student] Yeah, it's good.\n\n[Tutor] And the next question, are you good at cooking or bad at cooking?\n\n[Student] Yeah, I'm good at cooking. And sometimes every weekend I prepare the lunch, Saturday lunch or Sunday lunch for my family. So usually I make a cook, the traditional Korean food or the Western style food. Yeah. So, yeah, I'm a good cooker.\n\n[Tutor] Yeah. Any favorite things that you like to cook or any specialties?\n\n[Student] Sometimes my son's favorite food is pizza, so I made pizza in my house. Or sometimes I... we love gyudon. Gyudon is under the rice and upper the well-drawn beef or pork or chicken. [?] So, yeah, we like that and simple. So if I want to simply lunch and dinner, I cook the gyudon, the Japanese-style gyudon, or hicha or pasta. [?] Everything is possible. But some cook item is that I will learn from the YouTube.\n\n[Tutor] Yeah, there's lots of guides or lots of help online.\n\n[Student] Yeah, that's right. You're right. These days, every process of cooking is recorded on YouTube. It's possible, so I use them.\n\n[Tutor] Yeah, it's nice being able to pause, rewind.\n\n[Student] This is a good feature. Okay. And how about you? Are you a good cooker or bad at cooking?\n\n[Tutor] I think I'm a good cook [?cooker]. I like my food that I make.\n\n[Student] What is the best cook in, in your kitchen?\n\n[Tutor] A few things. I can make a few different dishes, but maybe something like a brick, or brick, [?] it's a different type of dish, or like spanakopita [?spada coppita] or kofta or meatloaf, kofta, meatball type thing. Meatball.\n\n[Student] Ah, meatball. I see.\n\n[Tutor] Okay. And this one, do you like eating melons or pears?\n\n[Student] Oh, I like both. But I prefer the pear, melon better than pear because melon have a great smell and taste and smooth. So, yeah, we love the melon. And in the war, usually the summer, the autumn and winter season, we will enjoy the melon. [?] And the summer time, we will enjoy the watermelon because it has so many water and cool. So every kind of watermelon is great for me.\n\n[Tutor] Yeah, there's lots of varieties, like watermelon.\n\n[Student] Yeah, watermelon.\n\n[Tutor] Green melon.\n\n[Student] Green melon, Picasso melon.\n\n[Tutor] Yeah, lots of varieties. Well, pears too.\n\n[Student] Pears too. And these go on teacher, any questions with these. You before said parent to pairs, pairs. [?]\n\n[Tutor] So there's a lot of pear varieties, Bosc, Bartlett [?bosque, artlet]. Okay, so is it a question or not? You said there's a lot of varieties of melons and I said there's also a lot of types of pears also.\n\n[Student] Pears. Okay.\n\n[Tutor] Okay. This one, the sentence building, would you like to read part B and rearrange the sentences?\n\n[Student] Okay. For example, if you hear \"studying English in America I will be,\" then you say \"I will studying English in America.\" [?] Okay, just I'm selector. [?] I quickly got off the bus. Second [?seconds], he used his computer five day a week. Okay, and second [?seconds], he doesn't want to go to the party.\n\n[Tutor] Yeah, good. You can also say he uses his computer five days a week. Or five days a week.\n\n[Student] Five days a week. I use my computer every day.\n\n[Tutor] Every day?\n\n[Student] Yeah, every day. Just turn off lunch time. Turn off the lunch time.\n\n[Tutor] Oh, you're able to turn it off during lunch?\n\n[Student] Uh, yeah, during the lunch and I work the near park every lunch time, so I turn off my computer and only focus on the work as natural. [?] But except that situation, I usually use my computer.\n\n[Tutor] Okay. And we have the last opinion question.\n\n[Student] Okay. Part C, given options. Answer the question detail using intro, main, conclusion structure. You will have 30 seconds to prepare for 60 seconds response.\n\n[Tutor] Okay, question. Exercise is considered as an important step in maintaining health, lifestyle. Do you prefer playing outdoor sports or exercising at the gym? Give a reason. [?]\n\n[Student] Hmm. Okay. It depends on what kind of exercise, but usually I prefer playing outdoors much. If I run to the outside or if I swim to the outside, I can see many beautiful things such as trees, leaves, and birds, and rivers. And when I'm swimming I can see the seaside and beautiful sun, clouds, etc. So I focus on the nature and it gives me freedom. I love to playing outdoor sports better than exercise and at the gym.\n\n[Tutor] A much nicer view. Better things to look at.\n\n[Student] Yes, but I live in a city and sometimes it's rainy and sometimes it's cold and hot. But it is also a good option to exercise at the gym. It has a good condition and it's always possible to exercise regular time.\n\n[Tutor] Yeah, you don't have to worry about if it's too icy or too wet outside to run around.\n\n[Student] Yeah, and usually bodybuilding or some exercise or health is only possible at the gym. So, yeah, that's also good.\n\n[Tutor] Oh, yeah, the weights. Yeah, it's hard to access the weights or the machines for weightlifting.\n\n[Student] Yeah, weight training.\n\n[Tutor] Yeah. Well, that is about it for time here. I will send you some corrections in just a bit. Any questions about this lesson?\n\n[Student] Oh, no, I don't have questions [?cash]. Thank you for your class every day, teacher.\n\n[Tutor] Not every day, but...\n\n[Student] Thank you for your class. [?]\n\n[Tutor] A couple days, most days a week.\n\n[Student] You're right.\n\n[Tutor] Have a great day.\n\n[Student] Goodbye.\n\n[Tutor] You take care.\n\n[Student] Bye-bye, teacher.\n\n[AI 피드백]\n**0. 📌 Topic**\n\nTopic: Travel Preferences, Hometowns, and Cooking at Home (Speaking Test Practice)\n\n---\n\n**1. 📊 오늘의 대화 요약 (Summary)**\n\n- 밴쿠버와 한국의 겨울 날씨를 비교하며 \"요즘 겨울이 예전보다 따뜻하다\"는 이야기로 시작했어요.\n- 교재 7쪽에서 문장 오류 고치기(He wants to know when I am leaving 등)를 한 뒤, **대중교통 vs. 자가용/렌터카** 중 무엇이 좋은지 intro–main–conclusion 구조로 답했어요.\n- 실전 테스트 파트에서는 **고향(부산, 도시 vs. 시골), 요리 실력(규동, 피자), 멜론 vs. 배, 컴퓨터 사용 습관, 야외 운동 vs. 헬스장**에 대해 이야기했어요.\n\n---\n\n**2. 💬 유창성 업그레이드 (Fluency & Natural Flow)**\n\n**① 수업 일정 설명하기**\n- ❌ 학습자 원문 (As Said): \"This day I took two classes one day because next week I don't have a class because I'm traveling with my family.\"\n- ✅ 자연스러운 표현 (Natural): \"I'm taking two classes today because I'm traveling with my family next week.\"\n- 💎 비즈니스 표현 (Professional): \"I've scheduled two sessions today since I'll be away on a family trip next week.\"\n- 💡 코칭 포인트: \"Today\" already covers \"this day\" and \"one day,\" so you only need to say it once. Using just one \"because\" also makes the reason clear and smooth.\n  → \"today\" 한 단어에 '이날', '하루'라는 뜻이 다 들어 있어서 여러 번 말할 필요가 없어요. because도 한 번만 쓰면 이유가 훨씬 깔끔하게 들려요.\n\n**② 날씨 변화 비교하기**\n- ❌ 학습자 원문 (As Said): \"Maybe I compared 10 years ago and the December is so cold but nowadays I'm just wearing my coat, not a big thin coat, not a big, not a warm coat.\"\n- ✅ 자연스러운 표현 (Natural): \"Compared to 10 years ago, December feels much milder. Back then I needed a heavy winter coat, but now a regular coat is enough.\"\n- 💎 비즈니스 표현 (Professional): \"Compared to a decade ago, winters have become noticeably milder. I no longer need heavy outerwear in December.\"\n- 💡 코칭 포인트: Starting with \"Compared to ~\" tells the listener right away that you're comparing. \"Back then … but now …\" is a natural chunk for showing change over time.\n  → \"Compared to ~\"로 문장을 시작하면 비교하는 이야기라는 게 바로 전달돼요. \"Back then … but now …(그땐 … 근데 지금은 …)\"는 변화를 말할 때 통째로 쓰는 덩어리예요.\n\n**③ 결론 내리기 (목적지에 따라 다르다)**\n- ❌ 학습자 원문 (As Said): \"So if I select that situation, I consider the destination.\"\n- ✅ 자연스러운 표현 (Natural): \"So it really depends on where I'm going.\"\n- 💎 비즈니스 표현 (Professional): \"Ultimately, my choice depends on the destination.\"\n- 💡 코칭 포인트: \"It depends on where I'm going\" is the go-to phrase for wrapping up an \"A or B\" answer. \"Select that situation\" sounds like choosing an item from a menu.\n  → \"It depends on where I'm going\"은 'A냐 B냐' 질문에 답을 마무리할 때 자주 쓰는 표현이에요. \"select that situation\"은 메뉴판에서 하나 고르는 것처럼 들려서 어색해요.\n\n**④ 더 좋아하는 쪽 말하기 (야외 운동 vs. 헬스장)**\n- ❌ 학습자 원문 (As Said): \"I love to playing outdoor sports better than exercise and at the gym.\"\n- ✅ 자연스러운 표현 (Natural): \"I much prefer playing outdoor sports to working out at the gym.\"\n- 💎 비즈니스 표현 (Professional): \"Given the choice, I'd rather exercise outdoors than work out in a gym.\"\n- 💡 코칭 포인트: Use \"love to play\" or \"love playing,\" but don't mix the two. To compare two things, use the chunk \"prefer A to B.\"\n  → \"love to play\"(to 뒤엔 사전에 나오는 모양 그대로) 아니면 \"love playing\", 둘 중 하나만 쓰세요. 두 개를 섞은 \"love to playing\"은 원어민 귀에 걸려요. 둘을 비교할 때는 **\"prefer A to B\"(B보다 A가 좋아)** 를 한 덩어리로 외워 두면 편해요.\n\n**⑤ 고향 소개하기**\n- ❌ 학습자 원문 (As Said): \"Urban city is much adopt answer because I was born to Busan, and Busan is the second city in Korea.\"\n- ✅ 자연스러운 표현 (Natural): \"'Urban city' is the better answer for me. I was born in Busan, the second-largest city in Korea.\"\n- 💎 비즈니스 표현 (Professional): \"I'm originally from Busan, Korea's second-largest city.\"\n- 💡 코칭 포인트: \"Born in + place\" is one fixed chunk. \"Born to\" is used for parents, as in \"born to a farming family.\" Say \"second-largest city,\" not \"second city.\"\n  → 태어난 장소는 **\"born in + 장소\"** 한 덩어리예요. \"born to\"는 '~한 부모에게서 태어났다'(born to a farming family)는 뜻이라 어색해요. \"두 번째로 큰 도시\"는 **second-largest city**라고 해요.\n\n---\n\n**3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)**\n\nCategory: word form (noun vs. verb)\n🎯 오늘의 패턴: 요리하는 '사람'은 cook, 요리하는 '행동'도 cook / cooking, 빌린 차는 rental car (말의 모양 고르기)\n\nJoey가 오늘 요리 이야기를 신나게 잘했는데, **'사람·물건·행동'을 가리키는 말의 모양**이 자꾸 섞였어요.\n\n| ❌ 원문 (As Said) | ✅ 교정 (Corrected) |\n|---|---|\n| \"So usually I make a cook, the traditional Korean food or the Western style food.\" | So usually I **cook** traditional Korean food or Western-style food. |\n| \"So, yeah, I'm a good cooker.\" | So, yeah, I'm a good **cook**. |\n| \"Are you a good cooker or bad at cooking?\" | Are you a good **cook** or bad at cooking? |\n| \"What is the best cook in, in your kitchen?\" | What's the best **dish** you make in your kitchen? |\n| \"I prefer to take my rent car because freedom, give us the freedom.\" | I prefer to take a **rental car** because it gives us freedom. |\n\n📌 **핵심 규칙**\n- 요리하는 사람 = **a cook**. cooker는 '밥솥·냄비'라서, \"I'm a good cooker\"는 원어민 귀엔 \"저는 좋은 밥솥이에요\"처럼 들려요!\n- '요리하다'는 cook 한 단어로 끝나요. (make a cook ❌)\n- 내가 만든 음식은 **dish**예요.\n- 빌린 차는 **rental car** 한 덩어리로 말해요.\n\n🔁 **따라 읽기**\n🗣️ \"I'm a good cook, and gyudon is my best dish.\"\n🗣️ \"What's your best dish?\"\n🗣️ \"A rental car gives us freedom.\"\n\n---\n\n**4. 📗 어휘 확장 (Vocabulary Vault)**\n\n**① suburb** /ˈsʌbɜːrb/ (n.)\n- 뜻: 교외, 도시 근교 지역\n- 실전 예문: Our LNG terminal is located in a suburb outside Busan.\n\n**② mild** /maɪld/ (adj.)\n- 뜻: (날씨가) 온화한, (정도가) 약한\n- 실전 예문: A mild winter usually means lower gas demand and softer energy prices.\n\n**③ rental car** /ˈrentl kɑːr/ (n.)\n- 뜻: 렌터카, 빌린 차\n- 실전 예문: I'll pick up a rental car at the airport and drive to the site audit.\n\n**④ variety** /vəˈraɪəti/ (n.)\n- 뜻: 종류, 다양성\n- 실전 예문: We import a variety of energy sources, including LNG and coal.\n\n**⑤ flexibility** /ˌfleksəˈbɪləti/ (n.)\n- 뜻: 유연성, 융통성\n- 실전 예문: Long-term contracts give us stability, but spot purchases give us more flexibility.\n\n---\n\n**5. 📝 실전 복습 챌린지 (Practice)**\n\n**Q1. (쉬움)** 튜터가 요리를 잘하냐고 물어봐요. \"네, 저 요리 잘해요. 주말마다 가족을 위해 점심을 만들어요.\"라고 답해 보세요.\n✅ 모범 답안: \"Yes, I'm a good cook. I make lunch for my family every weekend.\"\n\n**Q2. (보통)** 해외 출장 이야기를 하고 있어요. \"해외에 가면 보통 렌터카를 빌려요. 어디든 자유롭게 갈 수 있거든요.\"라고 말해 보세요.\n✅ 모범 답안: \"When I travel abroad, I usually get a rental car because it lets me go anywhere I want.\"\n\n**Q3. (어려움)** 대중교통과 자가용 중 무엇을 더 좋아하냐는 질문에 결론까지 말해 보세요. \"목적지에 따라 달라요. 도시에서는 교통체증이 심해서 대중교통이 더 빠르고 저렴하지만, 시골에서는 렌터카가 더 편해요.\"\n✅ 모범 답안: \"It really depends on where I'm going. In the city, traffic is terrible, so public transportation is faster and cheaper. But in the countryside, a rental car is much more convenient.\"\n\n---\n\n**6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)**\n\n✨ **Good Job**\n> \"These days, every process of cooking is recorded on YouTube.\"\n\nJoey, 이 문장 정말 좋았어요! 내가 녹화한 게 아니라 **유튜브에 '녹화되어 올라와 있는' 상태**라는 뜻을 is + recorded 모양으로 정확하게 표현했어요. \"These days\"로 문장을 열어서 '요즘 흐름'이라는 느낌도 자연스럽게 살렸고요. 회의에서 \"All transactions are recorded in the system.\" 같은 문장으로 바로 바꿔 쓸 수 있는 좋은 틀이에요. 👏\n\n🚀 **내일의 한 문장**\n🗣️ \"Hi Bell! I'm back from my family trip. We got a rental car, and it gave us so much freedom. Have you ever traveled with a rental car?\"\n\n---\n\n**[성과 지표]**\n\n**유창성 점수: 6 / 10**\n\n**근거**\n- 👍 대화를 끊지 않고 적극적으로 이어 갔고, 질문을 받을 때마다 \"How about you?\"로 튜터에게 되묻는 **대화 주도력**이 훌륭했어요.\n- 👍 의견 질문(교통수단, 운동)에서 \"It depends on…\" → 이유 → 반대 상황까지 말하며 **구조적으로 답하려는 시도**가 좋았어요.\n- 👎 한 문장 안에서 같은 말을 여러 번 고쳐 말하는 경우(\"not a big thin coat, not a big, not a warm coat\")가 잦아서 듣는 사람이 따라가기 힘들었어요.\n- 👎 cook / cooker / rent car처럼 **단어 모양을 헷갈려서** 뜻이 흐려졌어요.\n- 👎 주인공이 '그것 하나'일 때 동사 끝 s가 자주 빠졌어요. 끝에 s가 없으면 툭 끊겨 들려요. (it give → **it gives**, melon have → **melon has**) \"더 쉽다\"도 more easy가 아니라 **easier** 한 단어로 말해요.\n\n**🎯 다음 수업 원포인트 액션 플랜**\n👉 **\"짧게 끊어 말하기\"**: 문장이 길어질 것 같으면 **한 문장에 한 가지 생각만** 담아 끊어 말하세요. 고쳐 말하고 싶을 땐 \"I mean, …\"을 한 번만 쓰고 바로 정답 문장으로 넘어가세요!\n예) \"I cook every weekend. **I mean,** Saturday or Sunday lunch. My family loves it.\"\n\n위 내용을 바탕으로:\n1. 먼저 오늘 수업에서 내가 틀렸거나 어색했던 표현을 하나 골라서, 관련된 상황을 영어로 질문해줘.\n2. 내가 영어로 대답하면, 자연스러운지 확인하고 더 나은 표현이 있으면 알려줘.\n3. 특히 \"반복 실수 패턴\"에서 지적된 부분을 집중적으로 연습시켜줘.\n4. 이런 식으로 오늘 배운 표현들을 하나씩 복습하자.\n5. 한국어 설명은 필요할 때만 간단히, 대화는 최대한 영어로 진행해줘.\n\n그럼 시작하자!";
+        function startReview(){navigator.clipboard.writeText(REVIEW_PROMPT).then(()=>{showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)}).catch(()=>{const t=document.createElement('textarea');t.value=REVIEW_PROMPT;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)})}
+        function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+        function switchTab(n){document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',n==='feedback'?i===0:i===1));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active')}
+    </script>
+</body>
+</html>
