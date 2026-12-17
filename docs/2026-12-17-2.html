@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+    <title>전화영어 복습 - 2026년 12월 17일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans KR',sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.75;min-height:100vh}
+        .header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-bottom:1px solid rgba(255,255,255,.06);padding:48px 24px 40px;text-align:center}
+        .header-date{font-size:13px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .header h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:16px}
+        .header-meta{display:flex;justify-content:center;gap:24px;font-size:14px;color:#64748b}
+        .header-meta span{display:flex;align-items:center;gap:6px}
+        .cta-section{text-align:center;padding:40px 24px}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:16px;font-weight:600;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:50px;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.35)}
+        .cta-btn svg{width:20px;height:20px}
+        .cta-sub{margin-top:12px;font-size:13px;color:#64748b}
+        .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#38bdf8;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid rgba(56,189,248,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:1000}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .container{max-width:720px;margin:0 auto;padding:0 24px 80px}
+        .tabs{display:flex;gap:4px;background:#1a1a24;padding:4px;border-radius:12px;margin-bottom:32px}
+        .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:500;color:#64748b;background:0 0;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+        .tab.active{background:#262636;color:#f1f5f9}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .feedback h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .feedback h2:first-child{margin-top:0}
+        .feedback p{margin:8px 0;color:#cbd5e1}
+        .feedback .item{padding:6px 0 6px 16px;border-left:2px solid #334155;margin:6px 0;color:#cbd5e1}
+        .feedback .numbered{padding:8px 0 8px 16px;color:#cbd5e1}
+        .feedback .numbered strong{color:#38bdf8}
+        .feedback strong{color:#f1f5f9}
+        .feedback code{background:#1e293b;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#38bdf8}
+        .feedback table{width:100%;border-collapse:collapse;margin:12px 0}
+        .feedback th,.feedback td{padding:10px 14px;text-align:left;border-bottom:1px solid #262636}
+        .feedback th{color:#94a3b8;font-weight:500;font-size:13px}
+        .feedback td{color:#cbd5e1}
+        .arrow{color:#38bdf8;font-weight:700}
+        .transcript{background:#1a1a24;border-radius:12px;padding:28px;font-size:14px;line-height:2;color:#94a3b8;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Noto Sans KR',monospace}
+        .transcript .tutor{color:#38bdf8}
+        .transcript .student{color:#a78bfa}
+        @media(max-width:640px){.header{padding:32px 16px}.header h1{font-size:22px}.cta-btn{padding:14px 28px;font-size:15px}.container{padding:0 16px 60px}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-date">2026년 12월 17일</div>
+        <h1>📚 전화영어 복습</h1>
+        <div class="header-meta">
+            <span>⏱ 19분 54초</span>
+            <span>🎙 전화영어_025180304_20261217080009.m4a</span>
+        </div>
+    </div>
+    <div class="cta-section">
+        <button class="cta-btn" onclick="startReview()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Gemini에서 복습 대화 시작하기
+        </button>
+        <div class="cta-sub">클릭하면 프롬프트가 복사되고 Gemini가 열립니다</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">📋 AI 피드백</button>
+            <button class="tab" onclick="switchTab('transcript')">🎙 수업 전사</button>
+        </div>
+        <div id="tab-feedback" class="tab-content active">
+            <div class="feedback"><p><strong>0. 📌 Topic</strong></p>
+<br>
+<p>Topic: Family Holidays: Recent Trip to Xi'an and Upcoming Christmas Trip to Spain</p>
+<br>
+<br>
+<p><strong>1. 📊 오늘의 대화 요약 (Summary)</strong></p>
+<br>
+<div class="item">처음 만난 튜터 Justin과 12월 날씨를 이야기했어요. 눈 없이 따뜻한 겨울이라 파카 대신 코트를 입는다는 내용이었어요. 이어서 Joey의 <strong>평일엔 서울·경기, 주말엔 부산</strong> 생활을 소개했어요.</div>
+<div class="item">Justin의 아시아 생활(도쿄 <span class="arrow">→</span> 서울 <span class="arrow">→</span> 대만, 이후 일본어 어학연수)을 들었어요. Joey는 예전에 읽은 '세계를 여행하며 무역하는 투자자' 책 이야기를 나눴어요.</div>
+<div class="item">메인 주제 <strong>Family Holidays</strong>에서는 아래 내용을 이야기했어요.</div>
+<div class="item">올여름 <strong>시안(병마용)</strong> 가족여행</div>
+<div class="item">이번 크리스마스 <strong>베이징 경유 스페인 2주 여행</strong>(바르셀로나 <span class="arrow">→</span> 세비야 <span class="arrow">→</span> 마드리드)</div>
+<div class="item">"한국인은 여행도 일처럼 한다"는 이야기</div>
+<div class="item">삿포로 추천</div>
+<br>
+<br>
+<p><strong>2. 💬 유창성 업그레이드 (Fluency & Natural Flow)</strong></p>
+<br>
+<p><strong>① 사는 곳 소개하기</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "It's a difference, my working place and my hometown."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "Actually, I work in one place and my hometown is somewhere else."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "I'm based in Gyeonggi Province for work, but my family lives in Busan, so I commute back and forth every weekend."</div>
+<div class="item">💡 코칭 포인트: "Actually, ... somewhere else" sounds friendly and easy. "I'm based in ~" is the go-to phrase professionals use to say where they work from.</div>
+<p><span class="arrow">→</span> "Actually, ... somewhere else"는 편하고 쉽게 들려요. "I'm based in ~"은 직장인이 '저는 ~에서 근무해요'라고 할 때 가장 많이 쓰는 덩어리예요. "It's a difference"는 원어민 귀엔 '그건 하나의 차이예요'처럼 들려서 뜻이 잘 전달되지 않아요.</p>
+<br>
+<p><strong>② 한국인의 여행 스타일 말하기</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "So they travel is like the work."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "So for Koreans, traveling feels like work."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "Many Koreans approach travel like a project, with a to-do list to check off."</div>
+<div class="item">💡 코칭 포인트: "Traveling feels like work" lets you say "여행이 일처럼 느껴진다" in one smooth line. "Approach A like B" sounds more analytical, which makes it great for meetings.</div>
+<p><span class="arrow">→</span> "Traveling feels like work" 한 줄이면 '여행이 일처럼 느껴진다'가 깔끔하게 나와요. "they travel is"처럼 they와 travel이 겹치면 듣는 사람이 누가 뭘 하는지 헷갈려요. "Approach A like B(A를 B처럼 대하다)"는 좀 더 분석적으로 들려서 회의에서 쓰기 좋아요.</p>
+<br>
+<p><strong>③ 궁금한 것 물어보기</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "I'm curious about what is your favorite city in Asia? Not Seoul."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "I'm curious, what's your favorite city in Asia, other than Seoul?"</div>
+<div class="item">💎 비즈니스 표현 (Professional): "If you don't mind me asking, which city in Asia has been your favorite so far, apart from Seoul?"</div>
+<div class="item">💡 코칭 포인트: Split it into two parts: "I'm curious," then the question. "Other than ~" is the natural way to say "~ 말고". "If you don't mind me asking" makes it sound polite.</div>
+<p><span class="arrow">→</span> "I'm curious,"로 한 번 끊고 질문을 바로 던지면 훨씬 자연스러워요. "~ 말고"는 "other than ~"로 말해요. 앞에 "If you don't mind me asking"을 붙이면 정중하게 들려요.</p>
+<br>
+<br>
+<p><strong>3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)</strong></p>
+<br>
+<p>Category: articles (unnecessary "the" before place names & time periods)</p>
+<p>🎯 오늘의 패턴: 나라·도시 이름이나 "2주", "12시간" 앞에 습관처럼 the를 붙여요</p>
+<br>
+<table>
+<tr><th>❌ 원문 (As Said)</th><th>✅ 교정</th></tr>
+<tr><td>"I visit the Turkey and Dubai etc."</td><td>I've visited <strong>Turkey</strong> and <strong>Dubai</strong>.</td></tr>
+<tr><td>"usually we traveled across country, the China, Japan, Asia and some island"</td><td>We usually traveled around Asia, like <strong>China</strong> and <strong>Japan</strong>, and some islands.</td></tr>
+<tr><td>"Yeah, we stay the two week."</td><td>We're staying <strong>for two weeks</strong>.</td></tr>
+<tr><td>"So the first we will arrive the Barcelona, the directly."</td><td>First, we'll fly directly <strong>to Barcelona</strong>.</td></tr>
+<tr><td>"And then go to the Sevilla."</td><td>And then we'll go <strong>to Seville</strong>.</td></tr>
+<tr><td>"We stayed in Beijing the 12 hour, ... and then go to the Spain."</td><td>We have a <strong>12-hour</strong> layover in Beijing, and then we fly <strong>to Spain</strong>.</td></tr>
+</table>
+<br>
+<p>📌 <strong>핵심 규칙</strong></p>
+<div class="item">Spain, Barcelona, China처럼 <strong>이름 자체가 하나뿐인 곳</strong>은 앞에 아무것도 붙이지 않아요. the가 붙으면 원어민 귀엔 "더 스페인?"처럼 툭 걸려 들려요.</div>
+<div class="item">기간은 "<strong>for + 숫자</strong>" 한 덩어리로 말해요 (for two weeks, for 12 hours).</div>
+<div class="item">둘 이상이면 끝에 s까지 붙여요: two week ❌ <span class="arrow">→</span> two week<strong>s</strong> ✅</div>
+<div class="item">단, "12-hour layover"처럼 기간이 뒤에 오는 말을 꾸며 줄 때는 hour에 s 없이 하이픈(-)으로 묶어요.</div>
+<div class="item">(참고: the United States, the UK처럼 "연합·나라들"이 들어간 이름만 예외예요. 이것들은 통째로 외우면 돼요.)</div>
+<br>
+<p>🔁 <strong>따라 읽기</strong></p>
+<div class="item">🗣️ "First, we'll fly directly to Barcelona."</div>
+<div class="item">🗣️ "We're staying in Spain for two weeks."</div>
+<div class="item">🗣️ "I've visited Turkey, Dubai, China, and Japan."</div>
+<br>
+<br>
+<p><strong>4. 📗 어휘 확장 (Vocabulary Vault)</strong></p>
+<br>
+<p><strong>① commute</strong> /kəˈmjuːt/ (동사·명사)</p>
+<div class="item">뜻: 통근하다, 출퇴근 (멀리 오가는 생활)</div>
+<div class="item">실전 예문: I commute between Seoul and Busan every weekend.</div>
+<br>
+<p><strong>② layover</strong> /ˈleɪˌoʊvər/ (명사)</p>
+<div class="item">뜻: (비행기) 경유 대기 시간</div>
+<div class="item">실전 예문: I had a three-hour layover in Frankfurt on my last business trip.</div>
+<br>
+<p><strong>③ itinerary</strong> /aɪˈtɪnəˌreri/ (명사)</p>
+<div class="item">뜻: 여행·출장 일정표</div>
+<div class="item">실전 예문: Could you send me the itinerary for the site audit next week?</div>
+<br>
+<p><strong>④ for the foreseeable future</strong> /fɔːrˈsiːəbəl/ (덩어리 표현)</p>
+<div class="item">뜻: 당분간, 가까운 미래까지는</div>
+<div class="item">실전 예문: LNG prices will stay volatile for the foreseeable future.</div>
+<br>
+<p><strong>⑤ absorb</strong> /əbˈzɔːrb/ (동사)</p>
+<div class="item">뜻: (문화·정보를) 흡수하다, 제대로 익히다</div>
+<div class="item">실전 예문: I need a few days to absorb all the data from this audit report.</div>
+<br>
+<br>
+<p><strong>5. 📝 실전 복습 챌린지 (Practice)</strong></p>
+<br>
+<p><strong>Q1. (쉬움)</strong> 튜터에게 바르셀로나 일정을 알려주세요.</p>
+<p>"우리는 바르셀로나에 5일 동안 있을 거예요."</p>
+<div class="item">모범 답안: <strong>We're staying in Barcelona for five days.</strong></div>
+<br>
+<p><strong>Q2. (중간)</strong> 스페인 안에서의 이동 경로를 설명해 보세요.</p>
+<p>"세비야까지는 기차를 타고 가고, 그다음 마드리드에서 집으로 돌아와요."</p>
+<div class="item">모범 답안: <strong>We'll take the train to Seville, and then fly home from Madrid.</strong></div>
+<br>
+<p><strong>Q3. (어려움)</strong> 회식 자리에서 동료에게 여행 스타일을 이야기해 보세요.</p>
+<p>"한국 사람들은 여행을 일처럼 생각하는 경향이 있어요. 이번엔 한 도시에 머물면서 문화를 제대로 흡수하고 싶어요."</p>
+<div class="item">모범 답안: <strong>Koreans tend to treat travel like work. This time, I want to stay in one city and really absorb the culture.</strong></div>
+<br>
+<br>
+<p><strong>6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)</strong></p>
+<br>
+<p>✨ <strong>Good Job</strong></p>
+<p>> "Maybe there are many stories, so it is possible, but I'm not sure if it's true or not."</p>
+<br>
+<p>병마용 무덤의 수은 이야기에 대한 답이었는데, 원어민이 그대로 쓸 만큼 자연스러워요. 특히 <strong>"I'm not sure if it's true or not"</strong>은 '그게 사실인지 아닌지 모르겠어요'를 한 덩어리로 정확하게 말한 거예요. 확실하지 않은 정보에 조심스럽게 의견을 낼 때 감사 업무나 회의에서도 바로 쓸 수 있어요. Joey, 이 덩어리는 이미 입에 붙었어요! 👏</p>
+<br>
+<p>🚀 <strong>내일의 한 문장</strong></p>
+<p>> 🗣️ "This Sunday, my family is flying to Spain through Beijing. Other than Barcelona, which city in Spain would you recommend?"</p>
+<br>
+<br>
+<p><strong>[성과 지표]</strong></p>
+<br>
+<p>📈 <strong>유창성 점수: 6 / 10</strong></p>
+<br>
+<p><strong>근거</strong></p>
+<div class="item">👍 처음 만난 튜터에게 먼저 질문을 많이 던지며 대화를 이끌었어요 (Why do you live in Seoul? / What is your favorite city in Asia?).</div>
+<div class="item">👍 "Do you heard Xi'an?"이라고 했다가 바로 <strong>"Have you heard?"</strong>로 스스로 고쳐 말했어요. 이렇게 말하면서 스스로 고치는 습관이 실력을 빠르게 올려 줘요.</div>
+<div class="item">👍 시안의 역사, 병마용 색이 바래는 이유, 항공 노선 비교 같은 복잡한 내용도 끝까지 설명해 냈어요.</div>
+<div class="item">👍 삿포로 추천에서 "If you like the snow, I recommend Sapporo"를 자연스럽게 썼어요. 다만 뒤에 나온 "I recommend to visit"는 "<strong>I recommend visiting</strong> Sapporo"처럼 recommend + -ing 덩어리로 외워 두세요.</div>
+<div class="item">🔧 아래 부분 때문에 듣는 사람이 한 번 더 생각해야 하는 순간이 있었어요.</div>
+<div class="item">나라·도시 이름 앞에 붙인 the</div>
+<div class="item">문장이 길어지면 주인공과 동작이 흐트러지는 점("they are developed some mechanical...")</div>
+<div class="item">🔧 비교할 때 more를 겹쳐 썼어요: "more cheaper", "more short time"</div>
+<div class="item">cheap, short처럼 짧은 말은 끝에 -er만 붙이면 끝이에요 <span class="arrow">→</span> <strong>cheaper</strong>, <strong>shorter</strong></div>
+<div class="item">예: "It's cheaper and shorter."</div>
+<div class="item">🔧 질문을 못 알아들었을 때 "One more, please" 대신 "Sorry, could you say that again?"을 쓰면 더 매끄러워요.</div>
+<br>
+<p>🎯 <strong>다음 수업 원포인트 액션 플랜</strong></p>
+<p>> <strong>"이름 앞엔 the 빼기 + 기간은 for"</strong></p>
+<p>> 수업 시작 전 스페인 여행 경로를 소리 내어 3번 말해 보세요:</p>
+<p>> "We fly to Barcelona, then go to Seville, and come back from Madrid. We're staying for two weeks."</p>
+<p>> 수업 중 Spain, Barcelona, Seville, Madrid 앞에 the가 한 번도 안 붙으면 성공! 🎉</p></div>
+        </div>
+        <div id="tab-transcript" class="tab-content">
+            <div class="transcript"><span class="student">[Student]</span> Hello teacher.
+
+<span class="tutor">[Tutor]</span> Hello, my name is Justin from Care English. How are you?
+
+<span class="student">[Student]</span> Yeah, nice to meet you, Justin. My name is Joey [?Joy]. Yeah, I&#x27;m good, I&#x27;m good. How are you? How was your December? It&#x27;s good?
+
+<span class="tutor">[Tutor]</span> December&#x27;s been good. A little bit of rain, a little cold, but not too bad. How about you?
+
+<span class="student">[Student]</span> Ah, yeah, it&#x27;s similar situation. It is warmer better than last year, but nowadays a little cloudy and a little chilly. Yeah, it&#x27;s good.
+
+<span class="tutor">[Tutor]</span> Yeah, you know, from what I hear, Korea is having one of its warmer years, yeah?
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right. The climate is a little changed, so it is a little warmer.
+
+<span class="tutor">[Tutor]</span> Yeah, no snow yet.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right. Everyone wears a coat, but usually in December, many people wear a parka.
+
+<span class="tutor">[Tutor]</span> Yeah, a parka.
+
+<span class="student">[Student]</span> Yeah, a parka, but nowadays many people wear a coat, another coat. Not hot, not cold.
+
+<span class="tutor">[Tutor]</span> Yeah, instead all we&#x27;re getting is cold rain.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right. Instead of the cold rain, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> Yeah, yeah. Whereabouts in Korea do you currently live?
+
+<span class="student">[Student]</span> One more, please. [?Korean rumor]
+
+<span class="tutor">[Tutor]</span> I said, whereabouts in Korea do you currently live?
+
+<span class="student">[Student]</span> Recovery would. Could you... [?]
+
+<span class="tutor">[Tutor]</span> No, no, no. I said, where in Korea do you currently live?
+
+<span class="student">[Student]</span> Ah, currently live, I see. It&#x27;s a difference, my working place and my hometown. My hometown is Busan. It is South Korea in Korea. But I work in the Gyeonggi Province. It is nearby Seoul. So I live in two cities. And Monday to Friday I stayed in Seoul and Friday Sunday I stayed in Busan because I will meet my family.
+
+<span class="tutor">[Tutor]</span> And you normally, like, you take the KTX between the two?
+
+<span class="student">[Student]</span> Oh yes, you know about Korea. Wow.
+
+<span class="tutor">[Tutor]</span> Yeah, I currently live in Seoul.
+
+<span class="student">[Student]</span> Wow, it&#x27;s so great. And you live in Korea.
+
+<span class="tutor">[Tutor]</span> Yeah, yeah, yeah, yeah.
+
+<span class="student">[Student]</span> I see.
+
+<span class="tutor">[Tutor]</span> Yeah, definitely. But that&#x27;s quite a trip, you know, going from Seoul to Busan every week.
+
+<span class="student">[Student]</span> I see, I understand. What do you live? Why do you live in Seoul? Is it the travel or just teaching the English? What kind of purpose do you live in?
+
+<span class="tutor">[Tutor]</span> So, I made the decision in May of this year to move to Asia. And so I spent June, August, September in Japan. So I was in Tokyo. And then I&#x27;m in Seoul now. And then in January, I&#x27;m going to go to Taiwan.
+
+<span class="student">[Student]</span> Taiwan.
+
+<span class="tutor">[Tutor]</span> Yeah. And so I really, I just want to travel a little bit and kind of experience the culture.
+
+<span class="student">[Student]</span> Wow.
+
+<span class="tutor">[Tutor]</span> You can read books and you can watch movies, but it&#x27;s nothing like actually being there.
+
+<span class="student">[Student]</span> Wow, you have a great lifestyle nowadays. You live and travel to some special cities and experience every country. Wow, it&#x27;s amazing. And sometimes you make money by teaching English. Wow.
+
+<span class="tutor">[Tutor]</span> Yeah, I get to do what I enjoy.
+
+<span class="student">[Student]</span> So a few years ago I read books. That book is the owner said he is a traveler in the world and he is the trader, investor and trader. So he traveled the whole country and traded something, like if you visit Japan, you trade something, and then go move to Seoul and you trade traditional products, etc. So he launched trading as an investor in the world, and he came back with white books, and that has become the best seller of books. [?]
+
+<span class="tutor">[Tutor]</span> That is interesting. Yeah, wow. You&#x27;re right. Minus the trading part, you know. [?]
+
+<span class="student">[Student]</span> Oh yes, oh great. So maybe next destination is Taiwan, right?
+
+<span class="tutor">[Tutor]</span> Yep.
+
+<span class="student">[Student]</span> So what period, how long stay in Asia or how to stay the travel in the world?
+
+<span class="tutor">[Tutor]</span> Um, you know, I think, uh, I really like Asia. Um, I like a lot of the different cultures, um, you know, and so, uh, I think I will stay in Asia for the foreseeable future. And just, you know, ideally, so my most immediate goal is in April of next year, I&#x27;m going to be returning to Japan to study Japanese language so I can learn Japanese. So I&#x27;m going to be attending language school in Japan. So that&#x27;s a two-year program.
+
+<span class="student">[Student]</span> Um, so wow. Uh, where do you live? Uh, where, where do you from? Your, your American or some...
+
+<span class="tutor">[Tutor]</span> Yeah, so I&#x27;m originally born in the States. Uh, so I was born in Texas, you know, everybody knows Texas, yeah. Um, and, uh, I was raised in, uh, Florida.
+
+<span class="student">[Student]</span> Oh, Florida, I see. You&#x27;re great. Okay, good.
+
+<span class="tutor">[Tutor]</span> Okay, thank you. Your improvement, okay. [?] Um, all right, so we have, uh, today&#x27;s topic. Uh, the daily topic today is family holidays. Is that, uh, is that what you wanted to cover?
+
+<span class="student">[Student]</span> Oh yes, it&#x27;s possible. Yeah, it is similar our subject.
+
+<span class="tutor">[Tutor]</span> Okay. Oh, no, this is a... wait, hold on. It looks like you might have already... yeah, so you would have already done the family holidays. Uh, it looks like you had a class early this morning.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> Um, yeah, so I mean, if you would like, we can do the speaking practice instead.
+
+<span class="student">[Student]</span> Uh, oh yeah, everything&#x27;s okay. Yeah, it&#x27;s possible to be talking and it&#x27;s possible also, yeah, daily talking we should do like...
+
+<span class="tutor">[Tutor]</span> Okay, let&#x27;s do the, uh, let&#x27;s do the speaking practice. Uh, let me put that up real quick so that way I can... uh, so it looks like you were on page nine.
+
+<span class="student">[Student]</span> Oh yes, yes. Daily topic is better, the family holidays.
+
+<span class="tutor">[Tutor]</span> Okay, okay. Did you want to do the family holiday instead?
+
+<span class="student">[Student]</span> Yeah, yes.
+
+<span class="tutor">[Tutor]</span> Okay, okay, so we&#x27;ll do family holiday. What... uh, when was the last time you went on holiday?
+
+<span class="student">[Student]</span> My last time holiday?
+
+<span class="tutor">[Tutor]</span> Yep.
+
+<span class="student">[Student]</span> Uh, ah yes, I visited, um, last, uh, this year summer vacation I visited Xi&#x27;an. That is Xi&#x27;an [?He&#x27;an] in China. That is the oldest city. And that is the starting point to go to Europe. So China is starting that point and work there and Southeast and go to Europe and trading something. So maybe thousands of years ago, that is the biggest city in the world. So Xi&#x27;an. Do you heard Xi&#x27;an? Yeah, have you heard?
+
+<span class="tutor">[Tutor]</span> I have not heard.
+
+<span class="student">[Student]</span> Have you heard to the Jin country? Jin of country?
+
+<span class="tutor">[Tutor]</span> I have not.
+
+<span class="student">[Student]</span> Ah, ah, yeah. Jin country king is the made Terracotta when he gone.
+
+<span class="tutor">[Tutor]</span> Ah, the Terracotta Army.
+
+<span class="student">[Student]</span> Yeah, Terracotta Army. Yes.
+
+<span class="tutor">[Tutor]</span> Yeah, yes. I know the Terracotta Army.
+
+<span class="student">[Student]</span> Yeah, that country is the Xi&#x27;an. So we visit that country with my family and stayed one week. So yeah, maybe 10 years ago the Chinese, Chinese is a little old and bad environment, have a bad environment, but nowadays I visit there, they are developed some mechanical and clean the street because every car is almost, cars changed to electronic cars. So I felt amazing that situation because environment is totally different. Yeah.
+
+<span class="tutor">[Tutor]</span> Did you, have you ever heard of the, about the tomb of the Terracotta Army?
+
+<span class="student">[Student]</span> Terracotta Army? Yeah, I visit there.
+
+<span class="tutor">[Tutor]</span> Yeah, but did you hear about the reason why they won&#x27;t open the tomb?
+
+<span class="student">[Student]</span> Ah yes, I heard that. They stay in mind at some place because if that terracotta already, the terracotta have a color, the green, yellows and vivid colors, but if that terracotta meets the air, they change the color, just stone color, sand color. So they don&#x27;t [?don] cover, they don&#x27;t [?don] open the terracotta more. So just remind that some terracotta. But the three kind of way they open the terracotta and you can see that. [?]
+
+<span class="tutor">[Tutor]</span> What about, did you hear about the main tomb? They&#x27;re afraid of mercury poisoning.
+
+<span class="student">[Student]</span> Maybe there are many stories, so it is possible, but I&#x27;m not sure if it&#x27;s true or not.
+
+<span class="tutor">[Tutor]</span> I mean, I don&#x27;t want to find out, that&#x27;s for sure.
+
+<span class="student">[Student]</span> It&#x27;s possible, it&#x27;s possible.
+
+<span class="tutor">[Tutor]</span> Okay, so that was your last trip. And then you said you went with your family.
+
+<span class="student">[Student]</span> Oh yes, you&#x27;re right, that is the last travel. And this Christmas we will go to Spain. So maybe Sunday we will go to Spain, we will departure Sunday morning and go to... ah yeah, so my son and me did first time to Europe, so I&#x27;m expecting but I&#x27;m little afraid too. So...
+
+<span class="tutor">[Tutor]</span> So there&#x27;s you, your wife, your son. Is there another child or is it just that...
+
+<span class="student">[Student]</span> Another child? [?]
+
+<span class="tutor">[Tutor]</span> How many children do you have?
+
+<span class="student">[Student]</span> Just one. Yeah, I have one son.
+
+<span class="tutor">[Tutor]</span> So your wife has been to Europe but you and your son have not?
+
+<span class="student">[Student]</span> This is first time, and because he&#x27;s only 10 years old, so usually we traveled across country, the China, Japan, Asia and some island [?Ireland], but it is first time far away [?power way]. It come to, it takes, it takes ten years, ten hours more. So yeah, it&#x27;s the first time far away [?power way] travel.
+
+<span class="tutor">[Tutor]</span> Okay, so you&#x27;re excited?
+
+<span class="student">[Student]</span> Yes. I visit the Turkey and Dubai etc., but usually if I travel some country, I marked my Google map, and my purpose is to cover the heart in my whole world map [?road map] in the world [?in a word].
+
+<span class="tutor">[Tutor]</span> Yeah, yeah, yeah. [?]
+
+<span class="student">[Student]</span> But maybe almost 30% is the covered heart. Yeah, remark heart.
+
+<span class="tutor">[Tutor]</span> Yeah, that&#x27;s quite a travel. How far is the flight? Is it like an 18-hour flight to get to from... because are you flying out of Gimpo?
+
+<span class="student">[Student]</span> Oh no, because we live in Busan. So yeah, we consider first Gimpo and go to Spain, and second is to go to Beijing and go to Spain. We selected second because that is more cheaper and it is more short time. It took more short time because Chinese airline is close to Russia, but in Korea airline is round, not directly go, just round flight to Europe. So it takes more time than Chinese airline.
+
+<span class="tutor">[Tutor]</span> Okay. Is the Chinese airline, there&#x27;s no direct flight?
+
+<span class="student">[Student]</span> Yeah, because it is go to the Russian air, Russian air, across the Russian air. But other flight is impossible to Russia, across the Russia. So it is more direct and take a short time.
+
+<span class="tutor">[Tutor]</span> Gotcha. Okay. Well, hopefully the trip won&#x27;t be too bad. Um, you know, uh, because like, uh, when I flew from, uh, Texas, so I had to fly from Florida to Texas, Texas to Tokyo, the Texas to Tokyo flight is 16 hours.
+
+<span class="student">[Student]</span> 16 hours. Wow. It&#x27;s a long way.
+
+<span class="tutor">[Tutor]</span> Okay, well, it kind of beat the alternative, because what they wanted to do is they were going to fly me from Florida to Seattle on the West Coast, and then there was going to be a 20-hour layover, and then they were going to bring me like 10 hours to Tokyo. And I was like, no, I just, I just fly, uh, straight from Texas, you know.
+
+<span class="student">[Student]</span> Okay, I see. Yeah, it is a similar situation. We stayed in Beijing the 12 hour, so we had a reservation in Beijing, the airport Beijing, and then take a rest and then go to the Spain.
+
+<span class="tutor">[Tutor]</span> Okay, yeah, yeah. Okay, so, so what do you plan on doing when you go to Spain? First do... Do you have any plans?
+
+<span class="student">[Student]</span> Yeah, we stay the two week. So the first we will arrive the Barcelona, the directly [?directory]. And then my son and me and my wife interested in the architecture in Spain.
+
+<span class="tutor">[Tutor]</span> Yeah, okay.
+
+<span class="student">[Student]</span> Yeah, so we look around and stay there near city. And then go to the Sevilla. Sevilla is the southeast area in Spain. So yeah, so take it by their train, so, and then travel one week later we will come back to Madrid and go out our my home. That&#x27;s my plan.
+
+<span class="tutor">[Tutor]</span> And are you just going to stay in Spain, or are you going to travel slightly outside of Spain?
+
+<span class="student">[Student]</span> Okay, I don&#x27;t follow your sentence, so one more please.
+
+<span class="tutor">[Tutor]</span> So are you going to stay in Spain, or are you going to travel to, like, other countries in Europe?
+
+<span class="student">[Student]</span> Just to Spain. Yeah, whole day. Two weeks we stay in Spain. It&#x27;s close to France or some country, but we just stay and focus on Spain. And I heard today that Morocco is close to Spain, but that is a beautiful house. So I&#x27;m interested, but our time is a limit, so it&#x27;s impossible to be there. [?]
+
+<span class="tutor">[Tutor]</span> I&#x27;m sure that, like, I mean, even if you were, like, I think, you know, you&#x27;ll get a really good, like, feeling for Spain being there the whole two weeks. You know, you don&#x27;t have to worry about rushing from one place to the next, you know.
+
+<span class="student">[Student]</span> So your point is to just stay one point, just focus on some country. Because Korean people are diligent. So they travel is like the work. They visit places, they have the to-do list, and it is the to-do list, you know, travel or trip. So I agree with you. Yeah, it is travel, another work. So we stay one point in one city and run to the culture and meet the people. Yeah, it is good advice for me. [?]
+
+<span class="tutor">[Tutor]</span> Yeah, well, and like, I mean, that&#x27;s like a big reason why, like, uh, like, I wanted to stay, like, in Korea for three months, because then I can really absorb the culture. Like, you get the feeling, you know, versus, you know, just spend a week here and then move on, you know.
+
+<span class="student">[Student]</span> I see. Okay. Yeah, that is great. Visit way, travel way. How about your... I&#x27;m curious about what is your favorite city in Asia? Not Seoul.
+
+<span class="tutor">[Tutor]</span> Uh, I love Tokyo. Um, Tokyo is great. Um, Seoul, Seoul has been great as well. Um, but I also like, uh, uh, Kyoto, um, in Japan. Um, yeah, Kyoto is really nice. Um, I like Kyoto, yeah. Um, yeah, so I mean, I would say that, um, just from a convenient standpoint of, like, getting around, Tokyo is... it&#x27;s far more, like, there&#x27;s more subways. There&#x27;s more... it&#x27;s easier to get around. Yeah.
+
+<span class="student">[Student]</span> Yeah. If you like the snow, I recommend Sapporo because it&#x27;s so beautiful in wintertime. So if you visit Tokyo and in the wintertime, I recommend to visit Sapporo. It&#x27;s a great view.
+
+<span class="tutor">[Tutor]</span> Yeah. Yeah, I want to go to the Hokkaido prefecture because they have Mount Yotei, which I want to see, Mount Yotei. But yeah, so yeah, I will definitely get around to that travel. And, you know, I&#x27;m sure when I do, you know, maybe we&#x27;ll have another lesson and we&#x27;ll be able to talk about it. But I hope you have safe travels on your trip to Spain, and good job today as far as your lesson. And yeah, I look forward to working with you again in the future.
+
+<span class="student">[Student]</span> Okay. Okay. Thank you for your class.
+
+<span class="tutor">[Tutor]</span> Have a good one.
+
+<span class="student">[Student]</span> You. Okay. [?]
+
+<span class="tutor">[Tutor]</span> You take care.
+
+<span class="student">[Student]</span> Bye-bye, teacher.</div>
+        </div>
+    </div>
+    <div class="toast" id="toast">✅ 프롬프트가 복사되었습니다!</div>
+    <script>
+        const REVIEW_PROMPT="너는 나의 영어 회화 복습 파트너야. 오늘 내 전화영어 수업 내용을 기반으로 대화하면서 복습을 도와줘.\n\n[오늘 수업 전사 내용]\n[Student] Hello teacher.\n\n[Tutor] Hello, my name is Justin from Care English. How are you?\n\n[Student] Yeah, nice to meet you, Justin. My name is Joey [?Joy]. Yeah, I'm good, I'm good. How are you? How was your December? It's good?\n\n[Tutor] December's been good. A little bit of rain, a little cold, but not too bad. How about you?\n\n[Student] Ah, yeah, it's similar situation. It is warmer better than last year, but nowadays a little cloudy and a little chilly. Yeah, it's good.\n\n[Tutor] Yeah, you know, from what I hear, Korea is having one of its warmer years, yeah?\n\n[Student] Yeah, you're right. The climate is a little changed, so it is a little warmer.\n\n[Tutor] Yeah, no snow yet.\n\n[Student] Yeah, you're right. Everyone wears a coat, but usually in December, many people wear a parka.\n\n[Tutor] Yeah, a parka.\n\n[Student] Yeah, a parka, but nowadays many people wear a coat, another coat. Not hot, not cold.\n\n[Tutor] Yeah, instead all we're getting is cold rain.\n\n[Student] Yeah, you're right. Instead of the cold rain, you're right.\n\n[Tutor] Yeah, yeah. Whereabouts in Korea do you currently live?\n\n[Student] One more, please. [?Korean rumor]\n\n[Tutor] I said, whereabouts in Korea do you currently live?\n\n[Student] Recovery would. Could you... [?]\n\n[Tutor] No, no, no. I said, where in Korea do you currently live?\n\n[Student] Ah, currently live, I see. It's a difference, my working place and my hometown. My hometown is Busan. It is South Korea in Korea. But I work in the Gyeonggi Province. It is nearby Seoul. So I live in two cities. And Monday to Friday I stayed in Seoul and Friday Sunday I stayed in Busan because I will meet my family.\n\n[Tutor] And you normally, like, you take the KTX between the two?\n\n[Student] Oh yes, you know about Korea. Wow.\n\n[Tutor] Yeah, I currently live in Seoul.\n\n[Student] Wow, it's so great. And you live in Korea.\n\n[Tutor] Yeah, yeah, yeah, yeah.\n\n[Student] I see.\n\n[Tutor] Yeah, definitely. But that's quite a trip, you know, going from Seoul to Busan every week.\n\n[Student] I see, I understand. What do you live? Why do you live in Seoul? Is it the travel or just teaching the English? What kind of purpose do you live in?\n\n[Tutor] So, I made the decision in May of this year to move to Asia. And so I spent June, August, September in Japan. So I was in Tokyo. And then I'm in Seoul now. And then in January, I'm going to go to Taiwan.\n\n[Student] Taiwan.\n\n[Tutor] Yeah. And so I really, I just want to travel a little bit and kind of experience the culture.\n\n[Student] Wow.\n\n[Tutor] You can read books and you can watch movies, but it's nothing like actually being there.\n\n[Student] Wow, you have a great lifestyle nowadays. You live and travel to some special cities and experience every country. Wow, it's amazing. And sometimes you make money by teaching English. Wow.\n\n[Tutor] Yeah, I get to do what I enjoy.\n\n[Student] So a few years ago I read books. That book is the owner said he is a traveler in the world and he is the trader, investor and trader. So he traveled the whole country and traded something, like if you visit Japan, you trade something, and then go move to Seoul and you trade traditional products, etc. So he launched trading as an investor in the world, and he came back with white books, and that has become the best seller of books. [?]\n\n[Tutor] That is interesting. Yeah, wow. You're right. Minus the trading part, you know. [?]\n\n[Student] Oh yes, oh great. So maybe next destination is Taiwan, right?\n\n[Tutor] Yep.\n\n[Student] So what period, how long stay in Asia or how to stay the travel in the world?\n\n[Tutor] Um, you know, I think, uh, I really like Asia. Um, I like a lot of the different cultures, um, you know, and so, uh, I think I will stay in Asia for the foreseeable future. And just, you know, ideally, so my most immediate goal is in April of next year, I'm going to be returning to Japan to study Japanese language so I can learn Japanese. So I'm going to be attending language school in Japan. So that's a two-year program.\n\n[Student] Um, so wow. Uh, where do you live? Uh, where, where do you from? Your, your American or some...\n\n[Tutor] Yeah, so I'm originally born in the States. Uh, so I was born in Texas, you know, everybody knows Texas, yeah. Um, and, uh, I was raised in, uh, Florida.\n\n[Student] Oh, Florida, I see. You're great. Okay, good.\n\n[Tutor] Okay, thank you. Your improvement, okay. [?] Um, all right, so we have, uh, today's topic. Uh, the daily topic today is family holidays. Is that, uh, is that what you wanted to cover?\n\n[Student] Oh yes, it's possible. Yeah, it is similar our subject.\n\n[Tutor] Okay. Oh, no, this is a... wait, hold on. It looks like you might have already... yeah, so you would have already done the family holidays. Uh, it looks like you had a class early this morning.\n\n[Student] Yeah.\n\n[Tutor] Um, yeah, so I mean, if you would like, we can do the speaking practice instead.\n\n[Student] Uh, oh yeah, everything's okay. Yeah, it's possible to be talking and it's possible also, yeah, daily talking we should do like...\n\n[Tutor] Okay, let's do the, uh, let's do the speaking practice. Uh, let me put that up real quick so that way I can... uh, so it looks like you were on page nine.\n\n[Student] Oh yes, yes. Daily topic is better, the family holidays.\n\n[Tutor] Okay, okay. Did you want to do the family holiday instead?\n\n[Student] Yeah, yes.\n\n[Tutor] Okay, okay, so we'll do family holiday. What... uh, when was the last time you went on holiday?\n\n[Student] My last time holiday?\n\n[Tutor] Yep.\n\n[Student] Uh, ah yes, I visited, um, last, uh, this year summer vacation I visited Xi'an. That is Xi'an [?He'an] in China. That is the oldest city. And that is the starting point to go to Europe. So China is starting that point and work there and Southeast and go to Europe and trading something. So maybe thousands of years ago, that is the biggest city in the world. So Xi'an. Do you heard Xi'an? Yeah, have you heard?\n\n[Tutor] I have not heard.\n\n[Student] Have you heard to the Jin country? Jin of country?\n\n[Tutor] I have not.\n\n[Student] Ah, ah, yeah. Jin country king is the made Terracotta when he gone.\n\n[Tutor] Ah, the Terracotta Army.\n\n[Student] Yeah, Terracotta Army. Yes.\n\n[Tutor] Yeah, yes. I know the Terracotta Army.\n\n[Student] Yeah, that country is the Xi'an. So we visit that country with my family and stayed one week. So yeah, maybe 10 years ago the Chinese, Chinese is a little old and bad environment, have a bad environment, but nowadays I visit there, they are developed some mechanical and clean the street because every car is almost, cars changed to electronic cars. So I felt amazing that situation because environment is totally different. Yeah.\n\n[Tutor] Did you, have you ever heard of the, about the tomb of the Terracotta Army?\n\n[Student] Terracotta Army? Yeah, I visit there.\n\n[Tutor] Yeah, but did you hear about the reason why they won't open the tomb?\n\n[Student] Ah yes, I heard that. They stay in mind at some place because if that terracotta already, the terracotta have a color, the green, yellows and vivid colors, but if that terracotta meets the air, they change the color, just stone color, sand color. So they don't [?don] cover, they don't [?don] open the terracotta more. So just remind that some terracotta. But the three kind of way they open the terracotta and you can see that. [?]\n\n[Tutor] What about, did you hear about the main tomb? They're afraid of mercury poisoning.\n\n[Student] Maybe there are many stories, so it is possible, but I'm not sure if it's true or not.\n\n[Tutor] I mean, I don't want to find out, that's for sure.\n\n[Student] It's possible, it's possible.\n\n[Tutor] Okay, so that was your last trip. And then you said you went with your family.\n\n[Student] Oh yes, you're right, that is the last travel. And this Christmas we will go to Spain. So maybe Sunday we will go to Spain, we will departure Sunday morning and go to... ah yeah, so my son and me did first time to Europe, so I'm expecting but I'm little afraid too. So...\n\n[Tutor] So there's you, your wife, your son. Is there another child or is it just that...\n\n[Student] Another child? [?]\n\n[Tutor] How many children do you have?\n\n[Student] Just one. Yeah, I have one son.\n\n[Tutor] So your wife has been to Europe but you and your son have not?\n\n[Student] This is first time, and because he's only 10 years old, so usually we traveled across country, the China, Japan, Asia and some island [?Ireland], but it is first time far away [?power way]. It come to, it takes, it takes ten years, ten hours more. So yeah, it's the first time far away [?power way] travel.\n\n[Tutor] Okay, so you're excited?\n\n[Student] Yes. I visit the Turkey and Dubai etc., but usually if I travel some country, I marked my Google map, and my purpose is to cover the heart in my whole world map [?road map] in the world [?in a word].\n\n[Tutor] Yeah, yeah, yeah. [?]\n\n[Student] But maybe almost 30% is the covered heart. Yeah, remark heart.\n\n[Tutor] Yeah, that's quite a travel. How far is the flight? Is it like an 18-hour flight to get to from... because are you flying out of Gimpo?\n\n[Student] Oh no, because we live in Busan. So yeah, we consider first Gimpo and go to Spain, and second is to go to Beijing and go to Spain. We selected second because that is more cheaper and it is more short time. It took more short time because Chinese airline is close to Russia, but in Korea airline is round, not directly go, just round flight to Europe. So it takes more time than Chinese airline.\n\n[Tutor] Okay. Is the Chinese airline, there's no direct flight?\n\n[Student] Yeah, because it is go to the Russian air, Russian air, across the Russian air. But other flight is impossible to Russia, across the Russia. So it is more direct and take a short time.\n\n[Tutor] Gotcha. Okay. Well, hopefully the trip won't be too bad. Um, you know, uh, because like, uh, when I flew from, uh, Texas, so I had to fly from Florida to Texas, Texas to Tokyo, the Texas to Tokyo flight is 16 hours.\n\n[Student] 16 hours. Wow. It's a long way.\n\n[Tutor] Okay, well, it kind of beat the alternative, because what they wanted to do is they were going to fly me from Florida to Seattle on the West Coast, and then there was going to be a 20-hour layover, and then they were going to bring me like 10 hours to Tokyo. And I was like, no, I just, I just fly, uh, straight from Texas, you know.\n\n[Student] Okay, I see. Yeah, it is a similar situation. We stayed in Beijing the 12 hour, so we had a reservation in Beijing, the airport Beijing, and then take a rest and then go to the Spain.\n\n[Tutor] Okay, yeah, yeah. Okay, so, so what do you plan on doing when you go to Spain? First do... Do you have any plans?\n\n[Student] Yeah, we stay the two week. So the first we will arrive the Barcelona, the directly [?directory]. And then my son and me and my wife interested in the architecture in Spain.\n\n[Tutor] Yeah, okay.\n\n[Student] Yeah, so we look around and stay there near city. And then go to the Sevilla. Sevilla is the southeast area in Spain. So yeah, so take it by their train, so, and then travel one week later we will come back to Madrid and go out our my home. That's my plan.\n\n[Tutor] And are you just going to stay in Spain, or are you going to travel slightly outside of Spain?\n\n[Student] Okay, I don't follow your sentence, so one more please.\n\n[Tutor] So are you going to stay in Spain, or are you going to travel to, like, other countries in Europe?\n\n[Student] Just to Spain. Yeah, whole day. Two weeks we stay in Spain. It's close to France or some country, but we just stay and focus on Spain. And I heard today that Morocco is close to Spain, but that is a beautiful house. So I'm interested, but our time is a limit, so it's impossible to be there. [?]\n\n[Tutor] I'm sure that, like, I mean, even if you were, like, I think, you know, you'll get a really good, like, feeling for Spain being there the whole two weeks. You know, you don't have to worry about rushing from one place to the next, you know.\n\n[Student] So your point is to just stay one point, just focus on some country. Because Korean people are diligent. So they travel is like the work. They visit places, they have the to-do list, and it is the to-do list, you know, travel or trip. So I agree with you. Yeah, it is travel, another work. So we stay one point in one city and run to the culture and meet the people. Yeah, it is good advice for me. [?]\n\n[Tutor] Yeah, well, and like, I mean, that's like a big reason why, like, uh, like, I wanted to stay, like, in Korea for three months, because then I can really absorb the culture. Like, you get the feeling, you know, versus, you know, just spend a week here and then move on, you know.\n\n[Student] I see. Okay. Yeah, that is great. Visit way, travel way. How about your... I'm curious about what is your favorite city in Asia? Not Seoul.\n\n[Tutor] Uh, I love Tokyo. Um, Tokyo is great. Um, Seoul, Seoul has been great as well. Um, but I also like, uh, uh, Kyoto, um, in Japan. Um, yeah, Kyoto is really nice. Um, I like Kyoto, yeah. Um, yeah, so I mean, I would say that, um, just from a convenient standpoint of, like, getting around, Tokyo is... it's far more, like, there's more subways. There's more... it's easier to get around. Yeah.\n\n[Student] Yeah. If you like the snow, I recommend Sapporo because it's so beautiful in wintertime. So if you visit Tokyo and in the wintertime, I recommend to visit Sapporo. It's a great view.\n\n[Tutor] Yeah. Yeah, I want to go to the Hokkaido prefecture because they have Mount Yotei, which I want to see, Mount Yotei. But yeah, so yeah, I will definitely get around to that travel. And, you know, I'm sure when I do, you know, maybe we'll have another lesson and we'll be able to talk about it. But I hope you have safe travels on your trip to Spain, and good job today as far as your lesson. And yeah, I look forward to working with you again in the future.\n\n[Student] Okay. Okay. Thank you for your class.\n\n[Tutor] Have a good one.\n\n[Student] You. Okay. [?]\n\n[Tutor] You take care.\n\n[Student] Bye-bye, teacher.\n\n[AI 피드백]\n**0. 📌 Topic**\n\nTopic: Family Holidays: Recent Trip to Xi'an and Upcoming Christmas Trip to Spain\n\n---\n\n**1. 📊 오늘의 대화 요약 (Summary)**\n\n- 처음 만난 튜터 Justin과 12월 날씨를 이야기했어요. 눈 없이 따뜻한 겨울이라 파카 대신 코트를 입는다는 내용이었어요. 이어서 Joey의 **평일엔 서울·경기, 주말엔 부산** 생활을 소개했어요.\n- Justin의 아시아 생활(도쿄 → 서울 → 대만, 이후 일본어 어학연수)을 들었어요. Joey는 예전에 읽은 '세계를 여행하며 무역하는 투자자' 책 이야기를 나눴어요.\n- 메인 주제 **Family Holidays**에서는 아래 내용을 이야기했어요.\n  - 올여름 **시안(병마용)** 가족여행\n  - 이번 크리스마스 **베이징 경유 스페인 2주 여행**(바르셀로나 → 세비야 → 마드리드)\n  - \"한국인은 여행도 일처럼 한다\"는 이야기\n  - 삿포로 추천\n\n---\n\n**2. 💬 유창성 업그레이드 (Fluency & Natural Flow)**\n\n**① 사는 곳 소개하기**\n- ❌ 학습자 원문 (As Said): \"It's a difference, my working place and my hometown.\"\n- ✅ 자연스러운 표현 (Natural): \"Actually, I work in one place and my hometown is somewhere else.\"\n- 💎 비즈니스 표현 (Professional): \"I'm based in Gyeonggi Province for work, but my family lives in Busan, so I commute back and forth every weekend.\"\n- 💡 코칭 포인트: \"Actually, ... somewhere else\" sounds friendly and easy. \"I'm based in ~\" is the go-to phrase professionals use to say where they work from.\n → \"Actually, ... somewhere else\"는 편하고 쉽게 들려요. \"I'm based in ~\"은 직장인이 '저는 ~에서 근무해요'라고 할 때 가장 많이 쓰는 덩어리예요. \"It's a difference\"는 원어민 귀엔 '그건 하나의 차이예요'처럼 들려서 뜻이 잘 전달되지 않아요.\n\n**② 한국인의 여행 스타일 말하기**\n- ❌ 학습자 원문 (As Said): \"So they travel is like the work.\"\n- ✅ 자연스러운 표현 (Natural): \"So for Koreans, traveling feels like work.\"\n- 💎 비즈니스 표현 (Professional): \"Many Koreans approach travel like a project, with a to-do list to check off.\"\n- 💡 코칭 포인트: \"Traveling feels like work\" lets you say \"여행이 일처럼 느껴진다\" in one smooth line. \"Approach A like B\" sounds more analytical, which makes it great for meetings.\n → \"Traveling feels like work\" 한 줄이면 '여행이 일처럼 느껴진다'가 깔끔하게 나와요. \"they travel is\"처럼 they와 travel이 겹치면 듣는 사람이 누가 뭘 하는지 헷갈려요. \"Approach A like B(A를 B처럼 대하다)\"는 좀 더 분석적으로 들려서 회의에서 쓰기 좋아요.\n\n**③ 궁금한 것 물어보기**\n- ❌ 학습자 원문 (As Said): \"I'm curious about what is your favorite city in Asia? Not Seoul.\"\n- ✅ 자연스러운 표현 (Natural): \"I'm curious, what's your favorite city in Asia, other than Seoul?\"\n- 💎 비즈니스 표현 (Professional): \"If you don't mind me asking, which city in Asia has been your favorite so far, apart from Seoul?\"\n- 💡 코칭 포인트: Split it into two parts: \"I'm curious,\" then the question. \"Other than ~\" is the natural way to say \"~ 말고\". \"If you don't mind me asking\" makes it sound polite.\n → \"I'm curious,\"로 한 번 끊고 질문을 바로 던지면 훨씬 자연스러워요. \"~ 말고\"는 \"other than ~\"로 말해요. 앞에 \"If you don't mind me asking\"을 붙이면 정중하게 들려요.\n\n---\n\n**3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)**\n\nCategory: articles (unnecessary \"the\" before place names & time periods)\n🎯 오늘의 패턴: 나라·도시 이름이나 \"2주\", \"12시간\" 앞에 습관처럼 the를 붙여요\n\n| ❌ 원문 (As Said) | ✅ 교정 |\n|---|---|\n| \"I visit the Turkey and Dubai etc.\" | I've visited **Turkey** and **Dubai**. |\n| \"usually we traveled across country, the China, Japan, Asia and some island\" | We usually traveled around Asia, like **China** and **Japan**, and some islands. |\n| \"Yeah, we stay the two week.\" | We're staying **for two weeks**. |\n| \"So the first we will arrive the Barcelona, the directly.\" | First, we'll fly directly **to Barcelona**. |\n| \"And then go to the Sevilla.\" | And then we'll go **to Seville**. |\n| \"We stayed in Beijing the 12 hour, ... and then go to the Spain.\" | We have a **12-hour** layover in Beijing, and then we fly **to Spain**. |\n\n📌 **핵심 규칙**\n- Spain, Barcelona, China처럼 **이름 자체가 하나뿐인 곳**은 앞에 아무것도 붙이지 않아요. the가 붙으면 원어민 귀엔 \"더 스페인?\"처럼 툭 걸려 들려요.\n- 기간은 \"**for + 숫자**\" 한 덩어리로 말해요 (for two weeks, for 12 hours).\n- 둘 이상이면 끝에 s까지 붙여요: two week ❌ → two week**s** ✅\n- 단, \"12-hour layover\"처럼 기간이 뒤에 오는 말을 꾸며 줄 때는 hour에 s 없이 하이픈(-)으로 묶어요.\n- (참고: the United States, the UK처럼 \"연합·나라들\"이 들어간 이름만 예외예요. 이것들은 통째로 외우면 돼요.)\n\n🔁 **따라 읽기**\n- 🗣️ \"First, we'll fly directly to Barcelona.\"\n- 🗣️ \"We're staying in Spain for two weeks.\"\n- 🗣️ \"I've visited Turkey, Dubai, China, and Japan.\"\n\n---\n\n**4. 📗 어휘 확장 (Vocabulary Vault)**\n\n**① commute** /kəˈmjuːt/ (동사·명사)\n- 뜻: 통근하다, 출퇴근 (멀리 오가는 생활)\n- 실전 예문: I commute between Seoul and Busan every weekend.\n\n**② layover** /ˈleɪˌoʊvər/ (명사)\n- 뜻: (비행기) 경유 대기 시간\n- 실전 예문: I had a three-hour layover in Frankfurt on my last business trip.\n\n**③ itinerary** /aɪˈtɪnəˌreri/ (명사)\n- 뜻: 여행·출장 일정표\n- 실전 예문: Could you send me the itinerary for the site audit next week?\n\n**④ for the foreseeable future** /fɔːrˈsiːəbəl/ (덩어리 표현)\n- 뜻: 당분간, 가까운 미래까지는\n- 실전 예문: LNG prices will stay volatile for the foreseeable future.\n\n**⑤ absorb** /əbˈzɔːrb/ (동사)\n- 뜻: (문화·정보를) 흡수하다, 제대로 익히다\n- 실전 예문: I need a few days to absorb all the data from this audit report.\n\n---\n\n**5. 📝 실전 복습 챌린지 (Practice)**\n\n**Q1. (쉬움)** 튜터에게 바르셀로나 일정을 알려주세요.\n\"우리는 바르셀로나에 5일 동안 있을 거예요.\"\n- 모범 답안: **We're staying in Barcelona for five days.**\n\n**Q2. (중간)** 스페인 안에서의 이동 경로를 설명해 보세요.\n\"세비야까지는 기차를 타고 가고, 그다음 마드리드에서 집으로 돌아와요.\"\n- 모범 답안: **We'll take the train to Seville, and then fly home from Madrid.**\n\n**Q3. (어려움)** 회식 자리에서 동료에게 여행 스타일을 이야기해 보세요.\n\"한국 사람들은 여행을 일처럼 생각하는 경향이 있어요. 이번엔 한 도시에 머물면서 문화를 제대로 흡수하고 싶어요.\"\n- 모범 답안: **Koreans tend to treat travel like work. This time, I want to stay in one city and really absorb the culture.**\n\n---\n\n**6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)**\n\n✨ **Good Job**\n> \"Maybe there are many stories, so it is possible, but I'm not sure if it's true or not.\"\n\n병마용 무덤의 수은 이야기에 대한 답이었는데, 원어민이 그대로 쓸 만큼 자연스러워요. 특히 **\"I'm not sure if it's true or not\"**은 '그게 사실인지 아닌지 모르겠어요'를 한 덩어리로 정확하게 말한 거예요. 확실하지 않은 정보에 조심스럽게 의견을 낼 때 감사 업무나 회의에서도 바로 쓸 수 있어요. Joey, 이 덩어리는 이미 입에 붙었어요! 👏\n\n🚀 **내일의 한 문장**\n> 🗣️ \"This Sunday, my family is flying to Spain through Beijing. Other than Barcelona, which city in Spain would you recommend?\"\n\n---\n\n**[성과 지표]**\n\n📈 **유창성 점수: 6 / 10**\n\n**근거**\n- 👍 처음 만난 튜터에게 먼저 질문을 많이 던지며 대화를 이끌었어요 (Why do you live in Seoul? / What is your favorite city in Asia?).\n- 👍 \"Do you heard Xi'an?\"이라고 했다가 바로 **\"Have you heard?\"**로 스스로 고쳐 말했어요. 이렇게 말하면서 스스로 고치는 습관이 실력을 빠르게 올려 줘요.\n- 👍 시안의 역사, 병마용 색이 바래는 이유, 항공 노선 비교 같은 복잡한 내용도 끝까지 설명해 냈어요.\n- 👍 삿포로 추천에서 \"If you like the snow, I recommend Sapporo\"를 자연스럽게 썼어요. 다만 뒤에 나온 \"I recommend to visit\"는 \"**I recommend visiting** Sapporo\"처럼 recommend + -ing 덩어리로 외워 두세요.\n- 🔧 아래 부분 때문에 듣는 사람이 한 번 더 생각해야 하는 순간이 있었어요.\n  - 나라·도시 이름 앞에 붙인 the\n  - 문장이 길어지면 주인공과 동작이 흐트러지는 점(\"they are developed some mechanical...\")\n- 🔧 비교할 때 more를 겹쳐 썼어요: \"more cheaper\", \"more short time\"\n  - cheap, short처럼 짧은 말은 끝에 -er만 붙이면 끝이에요 → **cheaper**, **shorter**\n  - 예: \"It's cheaper and shorter.\"\n- 🔧 질문을 못 알아들었을 때 \"One more, please\" 대신 \"Sorry, could you say that again?\"을 쓰면 더 매끄러워요.\n\n🎯 **다음 수업 원포인트 액션 플랜**\n> **\"이름 앞엔 the 빼기 + 기간은 for\"**\n> 수업 시작 전 스페인 여행 경로를 소리 내어 3번 말해 보세요:\n> \"We fly to Barcelona, then go to Seville, and come back from Madrid. We're staying for two weeks.\"\n> 수업 중 Spain, Barcelona, Seville, Madrid 앞에 the가 한 번도 안 붙으면 성공! 🎉\n\n위 내용을 바탕으로:\n1. 먼저 오늘 수업에서 내가 틀렸거나 어색했던 표현을 하나 골라서, 관련된 상황을 영어로 질문해줘.\n2. 내가 영어로 대답하면, 자연스러운지 확인하고 더 나은 표현이 있으면 알려줘.\n3. 특히 \"반복 실수 패턴\"에서 지적된 부분을 집중적으로 연습시켜줘.\n4. 이런 식으로 오늘 배운 표현들을 하나씩 복습하자.\n5. 한국어 설명은 필요할 때만 간단히, 대화는 최대한 영어로 진행해줘.\n\n그럼 시작하자!";
+        function startReview(){navigator.clipboard.writeText(REVIEW_PROMPT).then(()=>{showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)}).catch(()=>{const t=document.createElement('textarea');t.value=REVIEW_PROMPT;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)})}
+        function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+        function switchTab(n){document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',n==='feedback'?i===0:i===1));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active')}
+    </script>
+</body>
+</html>
