@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+    <title>전화영어 복습 - 2026년 12월 17일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans KR',sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.75;min-height:100vh}
+        .header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-bottom:1px solid rgba(255,255,255,.06);padding:48px 24px 40px;text-align:center}
+        .header-date{font-size:13px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .header h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:16px}
+        .header-meta{display:flex;justify-content:center;gap:24px;font-size:14px;color:#64748b}
+        .header-meta span{display:flex;align-items:center;gap:6px}
+        .cta-section{text-align:center;padding:40px 24px}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:16px;font-weight:600;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:50px;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.35)}
+        .cta-btn svg{width:20px;height:20px}
+        .cta-sub{margin-top:12px;font-size:13px;color:#64748b}
+        .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#38bdf8;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid rgba(56,189,248,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:1000}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .container{max-width:720px;margin:0 auto;padding:0 24px 80px}
+        .tabs{display:flex;gap:4px;background:#1a1a24;padding:4px;border-radius:12px;margin-bottom:32px}
+        .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:500;color:#64748b;background:0 0;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+        .tab.active{background:#262636;color:#f1f5f9}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .feedback h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .feedback h2:first-child{margin-top:0}
+        .feedback p{margin:8px 0;color:#cbd5e1}
+        .feedback .item{padding:6px 0 6px 16px;border-left:2px solid #334155;margin:6px 0;color:#cbd5e1}
+        .feedback .numbered{padding:8px 0 8px 16px;color:#cbd5e1}
+        .feedback .numbered strong{color:#38bdf8}
+        .feedback strong{color:#f1f5f9}
+        .feedback code{background:#1e293b;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#38bdf8}
+        .feedback table{width:100%;border-collapse:collapse;margin:12px 0}
+        .feedback th,.feedback td{padding:10px 14px;text-align:left;border-bottom:1px solid #262636}
+        .feedback th{color:#94a3b8;font-weight:500;font-size:13px}
+        .feedback td{color:#cbd5e1}
+        .arrow{color:#38bdf8;font-weight:700}
+        .transcript{background:#1a1a24;border-radius:12px;padding:28px;font-size:14px;line-height:2;color:#94a3b8;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Noto Sans KR',monospace}
+        .transcript .tutor{color:#38bdf8}
+        .transcript .student{color:#a78bfa}
+        @media(max-width:640px){.header{padding:32px 16px}.header h1{font-size:22px}.cta-btn{padding:14px 28px;font-size:15px}.container{padding:0 16px 60px}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-date">2026년 12월 17일</div>
+        <h1>📚 전화영어 복습</h1>
+        <div class="header-meta">
+            <span>⏱ 19분 46초</span>
+            <span>🎙 전화영어_025180304_20261217073058.m4a</span>
+        </div>
+    </div>
+    <div class="cta-section">
+        <button class="cta-btn" onclick="startReview()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Gemini에서 복습 대화 시작하기
+        </button>
+        <div class="cta-sub">클릭하면 프롬프트가 복사되고 Gemini가 열립니다</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">📋 AI 피드백</button>
+            <button class="tab" onclick="switchTab('transcript')">🎙 수업 전사</button>
+        </div>
+        <div id="tab-feedback" class="tab-content active">
+            <div class="feedback"><p><strong>0. 📌 Topic</strong></p>
+<br>
+<p>Topic: Family Holidays (Beach vs. Mountains, Tropical Fruits, and Life in Cambodia)</p>
+<br>
+<br>
+<p><strong>1. 📊 오늘의 대화 요약 (Summary)</strong></p>
+<br>
+<div class="item">수업은 튜터가 캄보디아에서 6년째 살고 있다는 이야기로 시작했어요. 이어서 동남아 날씨, 캄보디아 음식, <strong>두리안·망고스틴·패션프루트</strong> 같은 열대 과일에 대해 자유롭게 대화했습니다.</div>
+<div class="item">본 주제 <strong>'Family Holidays'</strong> 에서는 세 가지를 이야기했어요.</div>
+<div class="item">부산에서 가족과 주말마다 해변에 가는 Joey의 일상</div>
+<div class="item"><strong>해변과 산 중 어디를 더 좋아하는지</strong> (겨울에 눈 덮인 산에 올라 마음을 리셋하는 습관 포함)</div>
+<div class="item">꿈의 여행지</div>
+<br>
+<br>
+<p><strong>2. 💬 유창성 업그레이드 (Fluency & Natural Flow)</strong></p>
+<br>
+<p><strong>① 상대가 여행 중인지 사는 건지 물을 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "Is it travel or you live there or you travel now?"</div>
+<div class="item">✅ 자연스러운 표현 (Natural): <strong>"Are you just traveling, or do you actually live there?"</strong></div>
+<div class="item">💎 비즈니스 표현 (Professional): <strong>"Are you based there, or just visiting?"</strong></div>
+<div class="item">💡 코칭 포인트:</div>
+<p>"Just traveling vs. actually live" sets up a clear contrast, so the listener instantly knows what you're asking. "Based" is the go-to word in business for where someone works and lives.</p>
+<p><span class="arrow">→</span> "just traveling"과 "actually live"로 두 선택지를 또렷하게 나누면 상대가 질문을 바로 알아들어요. "based"는 비즈니스에서 '어디를 거점으로 일하고 사는지' 물을 때 가장 많이 쓰는 단어예요.</p>
+<br>
+<p><strong>② "목적에 따라 다르다"고 말할 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "It depends on what purpose that travel"</div>
+<div class="item">✅ 자연스러운 표현 (Natural): <strong>"It depends on the purpose of the trip."</strong></div>
+<div class="item">💎 비즈니스 표현 (Professional): <strong>"It really depends on what the trip is for."</strong></div>
+<div class="item">💡 코칭 포인트:</div>
+<p>"It depends on + a short chunk" is the easiest pattern. Keep the chunk short, like "the purpose of the trip," and you won't get tangled.</p>
+<p><span class="arrow">→</span> "It depends on + 짧은 덩어리"가 제일 쉬운 틀이에요. "the purpose of the trip"처럼 뒤를 짧게 끊으면 말이 꼬이지 않아요.</p>
+<br>
+<p><strong>③ 꿈의 여행지가 딱히 없다고 할 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "So, yeah, I don't have the dream holiday destination."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): <strong>"Honestly, I don't really have one dream destination."</strong></div>
+<div class="item">💎 비즈니스 표현 (Professional): <strong>"There isn't one place at the top of my list. I enjoy exploring anywhere new."</strong></div>
+<div class="item">💡 코칭 포인트:</div>
+<p>"The dream destination" sounds like a specific place you both already know. "One dream destination" means "just one special place." Adding "Honestly" or "really" softens it and sounds more natural.</p>
+<p><span class="arrow">→</span> "the dream destination"이라고 하면 서로 이미 아는 특정 장소처럼 들려요. "one dream destination"이라고 해야 '딱 하나 꼽는 곳'이라는 뜻이 돼요. 앞에 "Honestly"나 "really"를 붙이면 말투가 부드러워져요.</p>
+<br>
+<p><strong>④ "~해 본 적 있어요?"라고 물을 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "Have you ever eat the durian, dried durian snack? It is better."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): <strong>"Have you ever tried dried durian? It's even better."</strong></div>
+<div class="item">💎 비즈니스 표현 (Professional): <strong>"Have you had a chance to try dried durian? I actually prefer it."</strong></div>
+<div class="item">💡 코칭 포인트:</div>
+<p>"Have you ever + tried / eaten / been" is one chunk. "Have you ever eat" sounds cut off to native ears. Use "tried" and you can reuse it for food, places, and activities.</p>
+<p><span class="arrow">→</span> "Have you ever" 뒤에는 '해 본' 모양(tried, eaten, been)이 짝으로 붙어요. "Have you ever eat"이라고 하면 원어민 귀엔 말이 중간에 끊긴 것처럼 들려요. <strong>"Have you ever tried ~?"</strong> 를 한 덩어리로 외워 두세요. 음식, 장소, 활동 어디에나 쓸 수 있어요.</p>
+<br>
+<br>
+<p><strong>3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)</strong></p>
+<br>
+<p>Category: subject-verb agreement</p>
+<p>🎯 오늘의 패턴: 주인공이 '그 나라 하나·그 사람 하나'일 때 동사 끝 s를 빠뜨리는 습관</p>
+<br>
+<table>
+<tr><th>❌ 원문 (As Said)</th><th>✅ 교정 (Corrected)</th></tr>
+<tr><td>"Because I heard today that Thailand have great food."</td><td>Because I heard today that Thailand <strong>has</strong> great food.</td></tr>
+<tr><td>"The Southeast Asia, Southeast Asia have a great fruits."</td><td>Southeast Asia <strong>has</strong> great fruit.</td></tr>
+<tr><td>"…my son always say, wow, when will you arrive?"</td><td>My son always <strong>says</strong>, "When will we get there?"</td></tr>
+<tr><td>"every city, every country have a special, their benefits."</td><td>Every city and every country <strong>has</strong> its own special charm.</td></tr>
+</table>
+<br>
+<p>📌 핵심 규칙: Thailand, my son, every country처럼 주인공이 <strong>'딱 하나'</strong> 면 동사 끝에 s를 붙이세요. have는 <strong>has</strong>, say는 <strong>says</strong>가 돼요. s가 없으면 원어민 귀엔 툭 끊겨 어색하게 들려요. (every가 붙어도 '하나하나씩'이라는 느낌이라 역시 s를 붙여요!)</p>
+<br>
+<p>🔁 따라 읽기:</p>
+<div class="item">🗣️ "Thailand <strong>has</strong> great food."</div>
+<div class="item">🗣️ "My wife <strong>says</strong> durian smells too strong."</div>
+<div class="item">🗣️ "Every country <strong>has</strong> its own charm."</div>
+<br>
+<br>
+<p><strong>4. 📗 어휘 확장 (Vocabulary Vault)</strong></p>
+<br>
+<p><strong>1) destination</strong> /ˌdestɪˈneɪʃn/ (noun)</p>
+<div class="item">뜻: 목적지, 여행지</div>
+<div class="item">실전 예문: *"Qatar is still our main destination for LNG sourcing talks."*</div>
+<br>
+<p><strong>2) recharge</strong> /ˌriːˈtʃɑːrdʒ/ (verb)</p>
+<div class="item">뜻: (몸과 마음을) 재충전하다. Joey가 말한 "reset my mind"를 원어민은 이렇게 말해요.</div>
+<div class="item">실전 예문: *"After the year-end audit, I climb a snowy mountain to recharge."*</div>
+<br>
+<p><strong>3) affordable</strong> /əˈfɔːrdəbl/ (adjective)</p>
+<div class="item">뜻: (가격이) 부담 없는, 저렴한. Joey가 말한 "product price is low"를 한 단어로 표현할 수 있어요.</div>
+<div class="item">실전 예문: *"Living costs in Cambodia are pretty affordable."*</div>
+<br>
+<p><strong>4) linger</strong> /ˈlɪŋɡər/ (verb)</p>
+<div class="item">뜻: (냄새·영향이) 오래 남다. 튜터가 두리안 아이스크림 이야기에서 쓴 단어예요.</div>
+<div class="item">실전 예문: *"The impact of the price drop may linger into next quarter."*</div>
+<br>
+<p><strong>5) permission</strong> /pərˈmɪʃn/ (noun)</p>
+<div class="item">뜻: 허락, 승인</div>
+<div class="item">실전 예문: *"We need permission from the client before sharing the audit results."*</div>
+<br>
+<br>
+<p><strong>5. 📝 실전 복습 챌린지 (Practice)</strong></p>
+<br>
+<p><strong>Q1. (쉬움)</strong> 아이와 등산할 때마다 아들이 늘 "아직 멀었어?"라고 묻는다고 말해 보세요.</p>
+<p>✅ 모범 답안: *"Whenever we hike, my son always <strong>says</strong>, 'Are we there yet?'"*</p>
+<br>
+<p><strong>Q2. (중간)</strong> 튜터가 해변과 산 중 어디가 좋은지 물었어요. "여행 목적에 따라 달라요. 여름엔 해변이 좋고, 겨울엔 재충전하러 눈 덮인 산에 올라요."라고 답해 보세요.</p>
+<p>✅ 모범 답안: *"It depends on the purpose of the trip. In summer, I love the beach, but in winter, I climb snowy mountains to recharge."*</p>
+<br>
+<p><strong>Q3. (어려움)</strong> "부산에는 아름다운 해변이 있고, 제 아내는 두리안 냄새가 너무 강하다고 해요. 말린 두리안 먹어 본 적 있어요?"라고 말해 보세요.</p>
+<p>✅ 모범 답안: *"Busan <strong>has</strong> beautiful beaches. My wife <strong>says</strong> durian smells too strong. Have you ever tried dried durian?"*</p>
+<br>
+<br>
+<p><strong>6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)</strong></p>
+<br>
+<p>✨ <strong>Good Job</strong></p>
+<p>> "Yes. I heard that Cambodian product price is low. So that is also a good environment to live."</p>
+<br>
+<p>Joey, 이 문장 정말 좋았어요! 👏</p>
+<p>① <strong>"I heard that ~"</strong> 으로 들은 정보를 자연스럽게 꺼냈어요.</p>
+<p>② <strong>"So ~"</strong> 로 '살기 좋은 환경이다'라는 내 생각까지 바로 이었어요. 들은 정보에서 내 의견으로 매끄럽게 넘어간 거예요.</p>
+<br>
+<p>대화를 이어가는 아주 좋은 흐름이에요. 조금 다듬으면 *"I heard prices are low in Cambodia, so it sounds like a great place to live."* 처럼 더 깔끔해져요.</p>
+<br>
+<p>🚀 <strong>내일의 한 문장</strong></p>
+<p>> 🗣️ *"Last time you told me about durian popsicles. My hometown, Busan, <strong>has</strong> great seafood. Have you tried any Korean snacks in Phnom Penh?"*</p>
+<br>
+<p>(오늘 배운 <strong>has</strong>와 <strong>Have you tried ~?</strong> 로 지난 대화를 이어받아 시작하면 튜터가 아주 반가워할 거예요!)</p>
+<br>
+<br>
+<p><strong>[성과 지표]</strong></p>
+<br>
+<p><strong>🎯 유창성 점수: 6 / 10</strong></p>
+<br>
+<p><strong>근거:</strong></p>
+<div class="item">👍 <strong>강점</strong></div>
+<div class="item">부산 해변 이야기, 겨울 등산, 두리안 경험 등 자기 이야기를 길게 이어가는 힘이 좋아요.</div>
+<div class="item">"Where do you live now?", "How about the food?"처럼 튜터에게 먼저 질문을 던지며 대화를 주도했어요.</div>
+<div class="item">모르는 단어(popsicle)가 나오면 "What kind of food?"라고 바로 되묻는 태도도 훌륭해요.</div>
+<div class="item">🔧 <strong>보완점</strong></div>
+<div class="item">문장이 길어지면 "so, yeah, and…"로 이어 붙이다가 문장이 엉키는 경우가 많았어요.</div>
+<div class="item">'하나'인 주인공 뒤의 <strong>has / says</strong>를 자주 놓쳤어요.</div>
+<div class="item">"I just curious"(<span class="arrow">→</span> <strong>I'm</strong> just curious), "it close our home"(<span class="arrow">→</span> <strong>it's</strong> close to our home)처럼 <strong>am / is</strong>가 빠지는 경우도 있었어요.</div>
+<br>
+<p><strong>⚡ 다음 수업 원포인트 액션 플랜:</strong></p>
+<p>> <strong>"짧게 끊고, s 챙기기"</strong></p>
+<p>> 다음 수업에서는 한 문장을 <strong>10단어 안팎으로 짧게 끊어서</strong> 말해 보세요.</p>
+<p>> 특히 <strong>Thailand / my son / every country</strong> 같은 '하나' 주인공이 나오면 한 박자 멈추고 <strong>has / says</strong>를 일부러 붙여 보세요.</p>
+<p>> 정확한 짧은 문장 3개가 긴 문장 1개보다 훨씬 잘 전달돼요. 💪</p></div>
+        </div>
+        <div id="tab-transcript" class="tab-content">
+            <div class="transcript"><span class="student">[Student]</span> Hello, teacher. Good morning. Good evening.
+
+<span class="tutor">[Tutor]</span> Good morning. It&#x27;s early morning for me. What time is it for you?
+
+<span class="student">[Student]</span> Early morning? Yes. Now it&#x27;s 7 o&#x27;clock? 7:31? Yeah. What time is it now, teacher?
+
+<span class="tutor">[Tutor]</span> 5:31 a.m. where I am.
+
+<span class="student">[Student]</span> A.m. Oh.
+
+<span class="tutor">[Tutor]</span> Yep.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Bright [?Right] and early.
+
+<span class="student">[Student]</span> I see. Where do you live now?
+
+<span class="tutor">[Tutor]</span> I live in Cambodia.
+
+<span class="student">[Student]</span> Cambodia. I see. So that&#x27;s between, gap [?cab] is the two hours. Okay. I understand.
+
+<span class="tutor">[Tutor]</span> Yeah. Yeah.
+
+<span class="student">[Student]</span> Okay. Is it travel or you live there or you travel now?
+
+<span class="tutor">[Tutor]</span> I live here. I live here.
+
+<span class="student">[Student]</span> Oh, I see.
+
+<span class="tutor">[Tutor]</span> Yeah.
+
+<span class="student">[Student]</span> How about your husband? [?]
+
+<span class="tutor">[Tutor]</span> I&#x27;ve been here for 6 years.
+
+<span class="student">[Student]</span> 6 years? Wow. You moved here 6 years in Cambodia?
+
+<span class="tutor">[Tutor]</span> Yeah, since 2019. I moved here in late 2019, right before the pandemic started. Conveniently.
+
+<span class="student">[Student]</span> Is it start the travel or is it start to move? What kind of the move?
+
+<span class="tutor">[Tutor]</span> I moved for work.
+
+<span class="student">[Student]</span> For work, I see.
+
+<span class="tutor">[Tutor]</span> Yeah. I moved to take a class and then start work as an English teacher.
+
+<span class="student">[Student]</span> I see. You teach English in Cambodia, right? Or you have another job?
+
+<span class="tutor">[Tutor]</span> Right now, I only teach online, but I did teach English at a school in Cambodia at first.
+
+<span class="student">[Student]</span> Wow, great. How about that country nowadays? Is it warm or hot? How about that?
+
+<span class="tutor">[Tutor]</span> It&#x27;s always hot here.
+
+<span class="student">[Student]</span> Always hot.
+
+<span class="tutor">[Tutor]</span> Always above like 30 degrees.
+
+<span class="student">[Student]</span> Wow, it&#x27;s fantastic.
+
+<span class="tutor">[Tutor]</span> Okay. Yeah, you like warm weather?
+
+<span class="student">[Student]</span> Hmm?
+
+<span class="tutor">[Tutor]</span> You like warm weather?
+
+<span class="student">[Student]</span> Oh, yes, of course. Every summertime we will travel to summer country, yeah, so yeah, I love that. In the winter time, because every December it is cold in Korea, so yeah, sometime I miss the hot weather and hot pants or some no show at the church etc. Yeah. [?]
+
+<span class="tutor">[Tutor]</span> Uh, well, you know, my dad came over to come visit me, because we&#x27;re traditionally from a cold, cold corner of the U.S. So it&#x27;s winter where he is now, but he came all the way to Thailand to enjoy the beach. And then, yeah, he wants to retire in Thailand when he gets older, because you don&#x27;t have to deal with ice. Like, you don&#x27;t have to shovel. He&#x27;s an old man. He shouldn&#x27;t have to shovel. You know, he wants to hang out by the pool and be warm.
+
+<span class="student">[Student]</span> Uh-huh. Okay, good. Yes.
+
+<span class="tutor">[Tutor]</span> Yeah. So let&#x27;s take a look at our book for today. Well, it&#x27;s not really the book, but today&#x27;s topic is family holidays.
+
+<span class="student">[Student]</span> Yeah, it is a similar subject you talk.
+
+<span class="tutor">[Tutor]</span> Yeah, exactly. Yes. Um, so, uh, when was the last trip, or when was the last time you went to the beach?
+
+<span class="student">[Student]</span> Yeah. I worked in another city. I worked in Seoul city. But my hometown is Busan. So every weekend, I will meet my family. Our family lives in Busan. So Busan has a beach. So every weekend, we visit the beach. Yeah, every weekend or one time per week, two weeks, yeah, we visit there, because if we drive anywhere, we can cross Gwangan [?Gwanghwamun] Bridge or some, we can see the beach. So, and maybe, but nowadays a little cold, uh, the autumn season. This year autumn season we visit the Haeundae [?the helm] beach and we made a sandcastle and prayed, yeah, take a to swimming near the, to swimming the beach, yeah, and, and watch the sun shed. Yeah, it is so normal life routine. Yeah. [?]
+
+<span class="tutor">[Tutor]</span> Ah, well, that&#x27;s good. Regular exposure to the beach with your family. That sounds awesome.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right. Everywhere we have a beach, and so it is good, yeah, for our family.
+
+<span class="tutor">[Tutor]</span> Yeah, that sounds really nice. It reminds me of when I lived in Maine. We had access to the beach. Couldn&#x27;t swim. Definitely couldn&#x27;t swim in that water. The water was so cold. Even in the summer, even in the summer, it was freezing. Only in 90 degree weather, which is like, um, 40 degrees Celsius, I think, oh yes, only in that weather was it acceptable to go into the ocean. Yeah, and then finally refreshing.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right. Yeah, water is cold in our, yeah, the autumn or springtime, so it is impossible to swim [?see me], but if we wear the seam shirt, it&#x27;s possible to in the wintertime because it kept our temperature our body. So yeah. Yeah, it&#x27;s a great item to see me for swimming. [?]
+
+<span class="tutor">[Tutor]</span> Well, I definitely don&#x27;t need it here in Southeast Asia. The oceans are warm, like, yeah. So, like, it&#x27;s nice. It&#x27;s actually the less, um, bathing suit you have, the better, because it&#x27;s always warm, and it mostly just protects you from the sun. That&#x27;s the important thing.
+
+<span class="student">[Student]</span> And it is another question. How about the food? Because I heard today that Thailand have great food. So how about the Cambodia food? Yeah, I just curious about it.
+
+<span class="tutor">[Tutor]</span> It&#x27;s not as good as Thai food. Don&#x27;t tell anyone here, though. But it&#x27;s pretty okay. In Phnom Penh, you can get any food you want from anywhere. Korean food. You want dakgangjeong chicken? You can get dakgangjeong chicken across the street from E-Mart 24. You want tteokbokki? That&#x27;s another thing at E-Mart 24 that you can get. You want a cheeseburger? You got that. You want traditional curry, amok? Yeah, which is the curry of Cambodia. Yeah, you can get that, and if you find the right place, they&#x27;ll put it in a banana leaf and everything.
+
+<span class="student">[Student]</span> Okay, I like that. Yeah.
+
+<span class="tutor">[Tutor]</span> Yeah, and, um, also the fruit is better tasting than back home.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right. The Southeast Asia, Southeast Asia have a great fruits. Yeah, that is amazing.
+
+<span class="tutor">[Tutor]</span> Yeah, mangoes, juicy juicy yellow mangoes. They got mangosteen, which was a fruit I never even heard of until I came over here.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> Durian, have you tried durian?
+
+<span class="student">[Student]</span> Durian, yeah, of course. I visited Thailand many times. We tried durian and first time it is a little smelly, but nowadays that is the king of the fruit. So that is so tasty for me. But my wife a little don&#x27;t like that, but I love that.
+
+<span class="tutor">[Tutor]</span> You either like it, you either love it or hate it, I feel like. There&#x27;s no in-between. There&#x27;s no meh. But yeah, I also, I enjoy durian to a limited capacity, because I don&#x27;t like my stuff smelling like it. One time my coworker was in the office and he opened up a lunchbox with durian in it, and I was like, are you kidding me? Everybody cleared out. It just smelled like a fart, and I was like, come on, dude. Yeah, like, if he had, like, not a messed up brain, I would have been even more mad, but he had something wrong with him, so...
+
+<span class="student">[Student]</span> Yeah, some hotel is prohibited [?probably] eating, uh, uh, eating durian in hotel room, because that&#x27;s not, is there like the boom, so it is not remove, it is, it can&#x27;t be removed, that&#x27;s mad. So some of this, yeah. [?]
+
+<span class="tutor">[Tutor]</span> Yeah, that&#x27;s perfect, yeah. That&#x27;s durian eating. Yeah, it&#x27;s definitely not for the faint of heart when it comes to smells, but it&#x27;s nice to enjoy outside on a balcony, yeah, like where you smoke or do anything else, basically. [?]
+
+<span class="student">[Student]</span> Have you ever eat the durian, dried durian snack? It is better.
+
+<span class="tutor">[Tutor]</span> Uh, yeah? Really?
+
+<span class="student">[Student]</span> Yeah, dried durian. Dried durian, yeah. That smell is the brew house and still remind a little, but that tastes better. Dry durian. [?]
+
+<span class="tutor">[Tutor]</span> Well, I&#x27;ll have to try it at some point. I know they sell it around here, but usually I&#x27;ll just, you know, I end up with some somehow during durian season. Like, I don&#x27;t even buy it. Like, a friend will be like, &quot;Oh, I know a person with a farm,&quot; and then they&#x27;ll give me a Tupperware full of it, and then I&#x27;ll eat it, and I&#x27;ll be like, okay, that&#x27;s enough durian for the rest of the year for me. But they have popsicles. They have these popsicles that are really good. Really good durian flavor popsicles.
+
+<span class="student">[Student]</span> Yeah. Popsicles are like... What kind of food? Popsicles.
+
+<span class="tutor">[Tutor]</span> It&#x27;s like juice and it&#x27;s frozen.
+
+<span class="student">[Student]</span> Ah.
+
+<span class="tutor">[Tutor]</span> Frozen juice. Kind of like ice cream.
+
+<span class="student">[Student]</span> Ah. I understand. Like the ice cream.
+
+<span class="tutor">[Tutor]</span> Yeah. It&#x27;s on a stick.
+
+<span class="student">[Student]</span> I see. Maybe durian is mixed and then curled with ice, right? [?]
+
+<span class="tutor">[Tutor]</span> Yeah, basically.
+
+<span class="student">[Student]</span> Yeah? Good.
+
+<span class="tutor">[Tutor]</span> It&#x27;s very creamy and delicious. And also it doesn&#x27;t smell too bad, so you can just eat it most places and it won&#x27;t linger.
+
+<span class="student">[Student]</span> Oh, you enjoy the Cambodian ripe. [?]
+
+<span class="tutor">[Tutor]</span> Yeah. And it&#x27;s only 80 cents for the popsicle. So it&#x27;s a very cheap way to eat durian.
+
+<span class="student">[Student]</span> Yes. I heard that Cambodian product price is low. So that is also a good environment to live.
+
+<span class="tutor">[Tutor]</span> Yeah. Also, you could probably just find a durian lying around on a tree or something, but I never know the laws of, like, picking fruit off of trees, so I don&#x27;t touch them, like, unless I&#x27;m given permission from the person who owns the tree. And I&#x27;ve never, like, been given permission to get, like, a durian or a jackfruit off a tree. It&#x27;s just, like, passion fruit. You know passion fruit?
+
+<span class="student">[Student]</span> Yes, I know that. I know that passion fruits, it is more fresh and the little blue greens, right? [?]
+
+<span class="tutor">[Tutor]</span> Yeah, uh, it&#x27;s like, it&#x27;s like a little bit sweet, a little bit sour.
+
+<span class="student">[Student]</span> Ah, shower. Yeah, you&#x27;re right. Shower. And red?
+
+<span class="tutor">[Tutor]</span> No, it&#x27;s, um, yellow. Yellow.
+
+<span class="student">[Student]</span> Ah, I see. Yeah.
+
+<span class="tutor">[Tutor]</span> I think you&#x27;re, you&#x27;re thinking of dragon fruit.
+
+<span class="student">[Student]</span> Dragon. Yeah. Passion fruit, when I visit the Starbucks, I can see their passion fruit juice or, yeah, drink. Yeah. But I don&#x27;t need the main passion fruit fruit. [?]
+
+<span class="tutor">[Tutor]</span> Round. It&#x27;s, I guess it&#x27;s a round green fruit with bright yellow inside, with, like, black seeds in it, and you can dig out the yellow bit, and it&#x27;s like, you know, sweet and sour.
+
+<span class="student">[Student]</span> So shower. Yeah. [?]
+
+<span class="tutor">[Tutor]</span> All right, so moving on. Would you prefer a holiday at the beach or going to the mountains? Why?
+
+<span class="student">[Student]</span> It depends on what purpose that travel, but usually we stayed a holiday in a beach because it close our home and it possible to made a sand castle or something. But when the January or December, it is first time the day I love to visit, I love to climb the mountain cover the snow, because sometimes my mind wanted to reset and want peace of mind. So yeah, I&#x27;m climb the mountain and see the cover the snow, everything, and the tree and rocks, everything, plants, everything is covered in snow. So in the meantime, I feel it become to my, clean my mind and more body is more stronger. So yeah, I love the both.
+
+<span class="tutor">[Tutor]</span> All right. So it just kind of depends on what type of time of year.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> And whether you&#x27;re more of a mountain person or a beach person, right?
+
+<span class="student">[Student]</span> Yeah. Yeah, and who enjoys with me, because if I climb in the mountain with my son, my son always say, wow, when will you arrive? When will you arrive?
+
+<span class="tutor">[Tutor]</span> That&#x27;s me. I&#x27;m that same person. Like, are we there yet? When&#x27;s the top? And then people come down from the top and they&#x27;re like, you&#x27;re almost there. And you&#x27;re never almost there. And that&#x27;s why I don&#x27;t like mountains.
+
+<span class="student">[Student]</span> I see. There is no mountain in Cambodia? Or is there so many mountains?
+
+<span class="tutor">[Tutor]</span> There&#x27;s mountains, yeah, but I don&#x27;t climb them. Yeah, there&#x27;s a nice one called Kulen Mountain, where there&#x27;s, like, a lot of, like, where the water comes from.
+
+<span class="student">[Student]</span> I see.
+
+<span class="tutor">[Tutor]</span> The fresh spring water. They have waterfalls you can swim in and lots of nature, but I also don&#x27;t want to climb a mountain. So if there&#x27;s a car up the mountain, cool. But if I have to walk up there, I&#x27;m done. I&#x27;ve decided I don&#x27;t want to do those anymore.
+
+<span class="student">[Student]</span> Okay, I see.
+
+<span class="tutor">[Tutor]</span> I&#x27;ve decided I&#x27;m done with mountains. Because I used to volunteer as a full-time volunteer, and a lot of work I got stuck with was trail work. And some of the trail work included hauling wood all the way up the mountain so that then we could build an outhouse, so, um, like a bathroom, so people wouldn&#x27;t just, like, poop on top of the mountain, um, because nobody wants that. They&#x27;re like, &quot;Oh, look at this beautiful view. Oh, is that a human... on the ground?&quot; Yeah, um, yeah, because they also had, like, a little, um, place to camp, like a camping shed, um, that&#x27;s, uh, like, slightly better than if you were to use a tent. They had, like, a little heater that you could start a fire with. But, um, yeah, I ended up with a huge headache after, because mountains give me headaches, so I couldn&#x27;t really participate in helping with the outhouse building, because I was, uh, I had a huge migraine, and then I also had to climb down the mountain. So mountains are traumatic for me. I&#x27;m not, I&#x27;m, I&#x27;m not gonna lie, I&#x27;m not gonna go on vacation and go, &quot;Yay, mountains.&quot;
+
+<span class="student">[Student]</span> Okay, I understand. What a reset. [?]
+
+<span class="tutor">[Tutor]</span> Um, do you have a dream holiday destination for a family holiday?
+
+<span class="student">[Student]</span> Oh, yes, more everywhere, because everywhere, every city, every country have a special, their benefits. So, yeah, I don&#x27;t have the dream holiday destination. Yeah.
+
+<span class="tutor">[Tutor]</span> All right. Nice. Cool.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> Well, that&#x27;s all we have time for today. So it was great meeting you, Joey. Or actually, we already had a class before. What am I saying?
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> But it was great talking with you again, Joey. And I&#x27;ll talk with you next time.
+
+<span class="student">[Student]</span> Okay. Thanks for your class. Have a nice day, teacher. Bye-bye.
+
+<span class="tutor">[Tutor]</span> Bye. You too.</div>
+        </div>
+    </div>
+    <div class="toast" id="toast">✅ 프롬프트가 복사되었습니다!</div>
+    <script>
+        const REVIEW_PROMPT="너는 나의 영어 회화 복습 파트너야. 오늘 내 전화영어 수업 내용을 기반으로 대화하면서 복습을 도와줘.\n\n[오늘 수업 전사 내용]\n[Student] Hello, teacher. Good morning. Good evening.\n\n[Tutor] Good morning. It's early morning for me. What time is it for you?\n\n[Student] Early morning? Yes. Now it's 7 o'clock? 7:31? Yeah. What time is it now, teacher?\n\n[Tutor] 5:31 a.m. where I am.\n\n[Student] A.m. Oh.\n\n[Tutor] Yep.\n\n[Student] Okay.\n\n[Tutor] Bright [?Right] and early.\n\n[Student] I see. Where do you live now?\n\n[Tutor] I live in Cambodia.\n\n[Student] Cambodia. I see. So that's between, gap [?cab] is the two hours. Okay. I understand.\n\n[Tutor] Yeah. Yeah.\n\n[Student] Okay. Is it travel or you live there or you travel now?\n\n[Tutor] I live here. I live here.\n\n[Student] Oh, I see.\n\n[Tutor] Yeah.\n\n[Student] How about your husband? [?]\n\n[Tutor] I've been here for 6 years.\n\n[Student] 6 years? Wow. You moved here 6 years in Cambodia?\n\n[Tutor] Yeah, since 2019. I moved here in late 2019, right before the pandemic started. Conveniently.\n\n[Student] Is it start the travel or is it start to move? What kind of the move?\n\n[Tutor] I moved for work.\n\n[Student] For work, I see.\n\n[Tutor] Yeah. I moved to take a class and then start work as an English teacher.\n\n[Student] I see. You teach English in Cambodia, right? Or you have another job?\n\n[Tutor] Right now, I only teach online, but I did teach English at a school in Cambodia at first.\n\n[Student] Wow, great. How about that country nowadays? Is it warm or hot? How about that?\n\n[Tutor] It's always hot here.\n\n[Student] Always hot.\n\n[Tutor] Always above like 30 degrees.\n\n[Student] Wow, it's fantastic.\n\n[Tutor] Okay. Yeah, you like warm weather?\n\n[Student] Hmm?\n\n[Tutor] You like warm weather?\n\n[Student] Oh, yes, of course. Every summertime we will travel to summer country, yeah, so yeah, I love that. In the winter time, because every December it is cold in Korea, so yeah, sometime I miss the hot weather and hot pants or some no show at the church etc. Yeah. [?]\n\n[Tutor] Uh, well, you know, my dad came over to come visit me, because we're traditionally from a cold, cold corner of the U.S. So it's winter where he is now, but he came all the way to Thailand to enjoy the beach. And then, yeah, he wants to retire in Thailand when he gets older, because you don't have to deal with ice. Like, you don't have to shovel. He's an old man. He shouldn't have to shovel. You know, he wants to hang out by the pool and be warm.\n\n[Student] Uh-huh. Okay, good. Yes.\n\n[Tutor] Yeah. So let's take a look at our book for today. Well, it's not really the book, but today's topic is family holidays.\n\n[Student] Yeah, it is a similar subject you talk.\n\n[Tutor] Yeah, exactly. Yes. Um, so, uh, when was the last trip, or when was the last time you went to the beach?\n\n[Student] Yeah. I worked in another city. I worked in Seoul city. But my hometown is Busan. So every weekend, I will meet my family. Our family lives in Busan. So Busan has a beach. So every weekend, we visit the beach. Yeah, every weekend or one time per week, two weeks, yeah, we visit there, because if we drive anywhere, we can cross Gwangan [?Gwanghwamun] Bridge or some, we can see the beach. So, and maybe, but nowadays a little cold, uh, the autumn season. This year autumn season we visit the Haeundae [?the helm] beach and we made a sandcastle and prayed, yeah, take a to swimming near the, to swimming the beach, yeah, and, and watch the sun shed. Yeah, it is so normal life routine. Yeah. [?]\n\n[Tutor] Ah, well, that's good. Regular exposure to the beach with your family. That sounds awesome.\n\n[Student] Yeah, you're right. Everywhere we have a beach, and so it is good, yeah, for our family.\n\n[Tutor] Yeah, that sounds really nice. It reminds me of when I lived in Maine. We had access to the beach. Couldn't swim. Definitely couldn't swim in that water. The water was so cold. Even in the summer, even in the summer, it was freezing. Only in 90 degree weather, which is like, um, 40 degrees Celsius, I think, oh yes, only in that weather was it acceptable to go into the ocean. Yeah, and then finally refreshing.\n\n[Student] Yeah, you're right. Yeah, water is cold in our, yeah, the autumn or springtime, so it is impossible to swim [?see me], but if we wear the seam shirt, it's possible to in the wintertime because it kept our temperature our body. So yeah. Yeah, it's a great item to see me for swimming. [?]\n\n[Tutor] Well, I definitely don't need it here in Southeast Asia. The oceans are warm, like, yeah. So, like, it's nice. It's actually the less, um, bathing suit you have, the better, because it's always warm, and it mostly just protects you from the sun. That's the important thing.\n\n[Student] And it is another question. How about the food? Because I heard today that Thailand have great food. So how about the Cambodia food? Yeah, I just curious about it.\n\n[Tutor] It's not as good as Thai food. Don't tell anyone here, though. But it's pretty okay. In Phnom Penh, you can get any food you want from anywhere. Korean food. You want dakgangjeong chicken? You can get dakgangjeong chicken across the street from E-Mart 24. You want tteokbokki? That's another thing at E-Mart 24 that you can get. You want a cheeseburger? You got that. You want traditional curry, amok? Yeah, which is the curry of Cambodia. Yeah, you can get that, and if you find the right place, they'll put it in a banana leaf and everything.\n\n[Student] Okay, I like that. Yeah.\n\n[Tutor] Yeah, and, um, also the fruit is better tasting than back home.\n\n[Student] Yeah, you're right. The Southeast Asia, Southeast Asia have a great fruits. Yeah, that is amazing.\n\n[Tutor] Yeah, mangoes, juicy juicy yellow mangoes. They got mangosteen, which was a fruit I never even heard of until I came over here.\n\n[Student] Yeah.\n\n[Tutor] Durian, have you tried durian?\n\n[Student] Durian, yeah, of course. I visited Thailand many times. We tried durian and first time it is a little smelly, but nowadays that is the king of the fruit. So that is so tasty for me. But my wife a little don't like that, but I love that.\n\n[Tutor] You either like it, you either love it or hate it, I feel like. There's no in-between. There's no meh. But yeah, I also, I enjoy durian to a limited capacity, because I don't like my stuff smelling like it. One time my coworker was in the office and he opened up a lunchbox with durian in it, and I was like, are you kidding me? Everybody cleared out. It just smelled like a fart, and I was like, come on, dude. Yeah, like, if he had, like, not a messed up brain, I would have been even more mad, but he had something wrong with him, so...\n\n[Student] Yeah, some hotel is prohibited [?probably] eating, uh, uh, eating durian in hotel room, because that's not, is there like the boom, so it is not remove, it is, it can't be removed, that's mad. So some of this, yeah. [?]\n\n[Tutor] Yeah, that's perfect, yeah. That's durian eating. Yeah, it's definitely not for the faint of heart when it comes to smells, but it's nice to enjoy outside on a balcony, yeah, like where you smoke or do anything else, basically. [?]\n\n[Student] Have you ever eat the durian, dried durian snack? It is better.\n\n[Tutor] Uh, yeah? Really?\n\n[Student] Yeah, dried durian. Dried durian, yeah. That smell is the brew house and still remind a little, but that tastes better. Dry durian. [?]\n\n[Tutor] Well, I'll have to try it at some point. I know they sell it around here, but usually I'll just, you know, I end up with some somehow during durian season. Like, I don't even buy it. Like, a friend will be like, \"Oh, I know a person with a farm,\" and then they'll give me a Tupperware full of it, and then I'll eat it, and I'll be like, okay, that's enough durian for the rest of the year for me. But they have popsicles. They have these popsicles that are really good. Really good durian flavor popsicles.\n\n[Student] Yeah. Popsicles are like... What kind of food? Popsicles.\n\n[Tutor] It's like juice and it's frozen.\n\n[Student] Ah.\n\n[Tutor] Frozen juice. Kind of like ice cream.\n\n[Student] Ah. I understand. Like the ice cream.\n\n[Tutor] Yeah. It's on a stick.\n\n[Student] I see. Maybe durian is mixed and then curled with ice, right? [?]\n\n[Tutor] Yeah, basically.\n\n[Student] Yeah? Good.\n\n[Tutor] It's very creamy and delicious. And also it doesn't smell too bad, so you can just eat it most places and it won't linger.\n\n[Student] Oh, you enjoy the Cambodian ripe. [?]\n\n[Tutor] Yeah. And it's only 80 cents for the popsicle. So it's a very cheap way to eat durian.\n\n[Student] Yes. I heard that Cambodian product price is low. So that is also a good environment to live.\n\n[Tutor] Yeah. Also, you could probably just find a durian lying around on a tree or something, but I never know the laws of, like, picking fruit off of trees, so I don't touch them, like, unless I'm given permission from the person who owns the tree. And I've never, like, been given permission to get, like, a durian or a jackfruit off a tree. It's just, like, passion fruit. You know passion fruit?\n\n[Student] Yes, I know that. I know that passion fruits, it is more fresh and the little blue greens, right? [?]\n\n[Tutor] Yeah, uh, it's like, it's like a little bit sweet, a little bit sour.\n\n[Student] Ah, shower. Yeah, you're right. Shower. And red?\n\n[Tutor] No, it's, um, yellow. Yellow.\n\n[Student] Ah, I see. Yeah.\n\n[Tutor] I think you're, you're thinking of dragon fruit.\n\n[Student] Dragon. Yeah. Passion fruit, when I visit the Starbucks, I can see their passion fruit juice or, yeah, drink. Yeah. But I don't need the main passion fruit fruit. [?]\n\n[Tutor] Round. It's, I guess it's a round green fruit with bright yellow inside, with, like, black seeds in it, and you can dig out the yellow bit, and it's like, you know, sweet and sour.\n\n[Student] So shower. Yeah. [?]\n\n[Tutor] All right, so moving on. Would you prefer a holiday at the beach or going to the mountains? Why?\n\n[Student] It depends on what purpose that travel, but usually we stayed a holiday in a beach because it close our home and it possible to made a sand castle or something. But when the January or December, it is first time the day I love to visit, I love to climb the mountain cover the snow, because sometimes my mind wanted to reset and want peace of mind. So yeah, I'm climb the mountain and see the cover the snow, everything, and the tree and rocks, everything, plants, everything is covered in snow. So in the meantime, I feel it become to my, clean my mind and more body is more stronger. So yeah, I love the both.\n\n[Tutor] All right. So it just kind of depends on what type of time of year.\n\n[Student] Yeah.\n\n[Tutor] And whether you're more of a mountain person or a beach person, right?\n\n[Student] Yeah. Yeah, and who enjoys with me, because if I climb in the mountain with my son, my son always say, wow, when will you arrive? When will you arrive?\n\n[Tutor] That's me. I'm that same person. Like, are we there yet? When's the top? And then people come down from the top and they're like, you're almost there. And you're never almost there. And that's why I don't like mountains.\n\n[Student] I see. There is no mountain in Cambodia? Or is there so many mountains?\n\n[Tutor] There's mountains, yeah, but I don't climb them. Yeah, there's a nice one called Kulen Mountain, where there's, like, a lot of, like, where the water comes from.\n\n[Student] I see.\n\n[Tutor] The fresh spring water. They have waterfalls you can swim in and lots of nature, but I also don't want to climb a mountain. So if there's a car up the mountain, cool. But if I have to walk up there, I'm done. I've decided I don't want to do those anymore.\n\n[Student] Okay, I see.\n\n[Tutor] I've decided I'm done with mountains. Because I used to volunteer as a full-time volunteer, and a lot of work I got stuck with was trail work. And some of the trail work included hauling wood all the way up the mountain so that then we could build an outhouse, so, um, like a bathroom, so people wouldn't just, like, poop on top of the mountain, um, because nobody wants that. They're like, \"Oh, look at this beautiful view. Oh, is that a human... on the ground?\" Yeah, um, yeah, because they also had, like, a little, um, place to camp, like a camping shed, um, that's, uh, like, slightly better than if you were to use a tent. They had, like, a little heater that you could start a fire with. But, um, yeah, I ended up with a huge headache after, because mountains give me headaches, so I couldn't really participate in helping with the outhouse building, because I was, uh, I had a huge migraine, and then I also had to climb down the mountain. So mountains are traumatic for me. I'm not, I'm, I'm not gonna lie, I'm not gonna go on vacation and go, \"Yay, mountains.\"\n\n[Student] Okay, I understand. What a reset. [?]\n\n[Tutor] Um, do you have a dream holiday destination for a family holiday?\n\n[Student] Oh, yes, more everywhere, because everywhere, every city, every country have a special, their benefits. So, yeah, I don't have the dream holiday destination. Yeah.\n\n[Tutor] All right. Nice. Cool.\n\n[Student] Yeah.\n\n[Tutor] Well, that's all we have time for today. So it was great meeting you, Joey. Or actually, we already had a class before. What am I saying?\n\n[Student] Okay.\n\n[Tutor] But it was great talking with you again, Joey. And I'll talk with you next time.\n\n[Student] Okay. Thanks for your class. Have a nice day, teacher. Bye-bye.\n\n[Tutor] Bye. You too.\n\n[AI 피드백]\n**0. 📌 Topic**\n\nTopic: Family Holidays (Beach vs. Mountains, Tropical Fruits, and Life in Cambodia)\n\n---\n\n**1. 📊 오늘의 대화 요약 (Summary)**\n\n- 수업은 튜터가 캄보디아에서 6년째 살고 있다는 이야기로 시작했어요. 이어서 동남아 날씨, 캄보디아 음식, **두리안·망고스틴·패션프루트** 같은 열대 과일에 대해 자유롭게 대화했습니다.\n- 본 주제 **'Family Holidays'** 에서는 세 가지를 이야기했어요.\n  - 부산에서 가족과 주말마다 해변에 가는 Joey의 일상\n  - **해변과 산 중 어디를 더 좋아하는지** (겨울에 눈 덮인 산에 올라 마음을 리셋하는 습관 포함)\n  - 꿈의 여행지\n\n---\n\n**2. 💬 유창성 업그레이드 (Fluency & Natural Flow)**\n\n**① 상대가 여행 중인지 사는 건지 물을 때**\n- ❌ 학습자 원문 (As Said): \"Is it travel or you live there or you travel now?\"\n- ✅ 자연스러운 표현 (Natural): **\"Are you just traveling, or do you actually live there?\"**\n- 💎 비즈니스 표현 (Professional): **\"Are you based there, or just visiting?\"**\n- 💡 코칭 포인트:\n  \"Just traveling vs. actually live\" sets up a clear contrast, so the listener instantly knows what you're asking. \"Based\" is the go-to word in business for where someone works and lives.\n  → \"just traveling\"과 \"actually live\"로 두 선택지를 또렷하게 나누면 상대가 질문을 바로 알아들어요. \"based\"는 비즈니스에서 '어디를 거점으로 일하고 사는지' 물을 때 가장 많이 쓰는 단어예요.\n\n**② \"목적에 따라 다르다\"고 말할 때**\n- ❌ 학습자 원문 (As Said): \"It depends on what purpose that travel\"\n- ✅ 자연스러운 표현 (Natural): **\"It depends on the purpose of the trip.\"**\n- 💎 비즈니스 표현 (Professional): **\"It really depends on what the trip is for.\"**\n- 💡 코칭 포인트:\n  \"It depends on + a short chunk\" is the easiest pattern. Keep the chunk short, like \"the purpose of the trip,\" and you won't get tangled.\n  → \"It depends on + 짧은 덩어리\"가 제일 쉬운 틀이에요. \"the purpose of the trip\"처럼 뒤를 짧게 끊으면 말이 꼬이지 않아요.\n\n**③ 꿈의 여행지가 딱히 없다고 할 때**\n- ❌ 학습자 원문 (As Said): \"So, yeah, I don't have the dream holiday destination.\"\n- ✅ 자연스러운 표현 (Natural): **\"Honestly, I don't really have one dream destination.\"**\n- 💎 비즈니스 표현 (Professional): **\"There isn't one place at the top of my list. I enjoy exploring anywhere new.\"**\n- 💡 코칭 포인트:\n  \"The dream destination\" sounds like a specific place you both already know. \"One dream destination\" means \"just one special place.\" Adding \"Honestly\" or \"really\" softens it and sounds more natural.\n  → \"the dream destination\"이라고 하면 서로 이미 아는 특정 장소처럼 들려요. \"one dream destination\"이라고 해야 '딱 하나 꼽는 곳'이라는 뜻이 돼요. 앞에 \"Honestly\"나 \"really\"를 붙이면 말투가 부드러워져요.\n\n**④ \"~해 본 적 있어요?\"라고 물을 때**\n- ❌ 학습자 원문 (As Said): \"Have you ever eat the durian, dried durian snack? It is better.\"\n- ✅ 자연스러운 표현 (Natural): **\"Have you ever tried dried durian? It's even better.\"**\n- 💎 비즈니스 표현 (Professional): **\"Have you had a chance to try dried durian? I actually prefer it.\"**\n- 💡 코칭 포인트:\n  \"Have you ever + tried / eaten / been\" is one chunk. \"Have you ever eat\" sounds cut off to native ears. Use \"tried\" and you can reuse it for food, places, and activities.\n  → \"Have you ever\" 뒤에는 '해 본' 모양(tried, eaten, been)이 짝으로 붙어요. \"Have you ever eat\"이라고 하면 원어민 귀엔 말이 중간에 끊긴 것처럼 들려요. **\"Have you ever tried ~?\"** 를 한 덩어리로 외워 두세요. 음식, 장소, 활동 어디에나 쓸 수 있어요.\n\n---\n\n**3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)**\n\nCategory: subject-verb agreement\n🎯 오늘의 패턴: 주인공이 '그 나라 하나·그 사람 하나'일 때 동사 끝 s를 빠뜨리는 습관\n\n| ❌ 원문 (As Said) | ✅ 교정 (Corrected) |\n|---|---|\n| \"Because I heard today that Thailand have great food.\" | Because I heard today that Thailand **has** great food. |\n| \"The Southeast Asia, Southeast Asia have a great fruits.\" | Southeast Asia **has** great fruit. |\n| \"…my son always say, wow, when will you arrive?\" | My son always **says**, \"When will we get there?\" |\n| \"every city, every country have a special, their benefits.\" | Every city and every country **has** its own special charm. |\n\n📌 핵심 규칙: Thailand, my son, every country처럼 주인공이 **'딱 하나'** 면 동사 끝에 s를 붙이세요. have는 **has**, say는 **says**가 돼요. s가 없으면 원어민 귀엔 툭 끊겨 어색하게 들려요. (every가 붙어도 '하나하나씩'이라는 느낌이라 역시 s를 붙여요!)\n\n🔁 따라 읽기:\n- 🗣️ \"Thailand **has** great food.\"\n- 🗣️ \"My wife **says** durian smells too strong.\"\n- 🗣️ \"Every country **has** its own charm.\"\n\n---\n\n**4. 📗 어휘 확장 (Vocabulary Vault)**\n\n**1) destination** /ˌdestɪˈneɪʃn/ (noun)\n- 뜻: 목적지, 여행지\n- 실전 예문: *\"Qatar is still our main destination for LNG sourcing talks.\"*\n\n**2) recharge** /ˌriːˈtʃɑːrdʒ/ (verb)\n- 뜻: (몸과 마음을) 재충전하다. Joey가 말한 \"reset my mind\"를 원어민은 이렇게 말해요.\n- 실전 예문: *\"After the year-end audit, I climb a snowy mountain to recharge.\"*\n\n**3) affordable** /əˈfɔːrdəbl/ (adjective)\n- 뜻: (가격이) 부담 없는, 저렴한. Joey가 말한 \"product price is low\"를 한 단어로 표현할 수 있어요.\n- 실전 예문: *\"Living costs in Cambodia are pretty affordable.\"*\n\n**4) linger** /ˈlɪŋɡər/ (verb)\n- 뜻: (냄새·영향이) 오래 남다. 튜터가 두리안 아이스크림 이야기에서 쓴 단어예요.\n- 실전 예문: *\"The impact of the price drop may linger into next quarter.\"*\n\n**5) permission** /pərˈmɪʃn/ (noun)\n- 뜻: 허락, 승인\n- 실전 예문: *\"We need permission from the client before sharing the audit results.\"*\n\n---\n\n**5. 📝 실전 복습 챌린지 (Practice)**\n\n**Q1. (쉬움)** 아이와 등산할 때마다 아들이 늘 \"아직 멀었어?\"라고 묻는다고 말해 보세요.\n✅ 모범 답안: *\"Whenever we hike, my son always **says**, 'Are we there yet?'\"*\n\n**Q2. (중간)** 튜터가 해변과 산 중 어디가 좋은지 물었어요. \"여행 목적에 따라 달라요. 여름엔 해변이 좋고, 겨울엔 재충전하러 눈 덮인 산에 올라요.\"라고 답해 보세요.\n✅ 모범 답안: *\"It depends on the purpose of the trip. In summer, I love the beach, but in winter, I climb snowy mountains to recharge.\"*\n\n**Q3. (어려움)** \"부산에는 아름다운 해변이 있고, 제 아내는 두리안 냄새가 너무 강하다고 해요. 말린 두리안 먹어 본 적 있어요?\"라고 말해 보세요.\n✅ 모범 답안: *\"Busan **has** beautiful beaches. My wife **says** durian smells too strong. Have you ever tried dried durian?\"*\n\n---\n\n**6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)**\n\n✨ **Good Job**\n> \"Yes. I heard that Cambodian product price is low. So that is also a good environment to live.\"\n\nJoey, 이 문장 정말 좋았어요! 👏\n① **\"I heard that ~\"** 으로 들은 정보를 자연스럽게 꺼냈어요.\n② **\"So ~\"** 로 '살기 좋은 환경이다'라는 내 생각까지 바로 이었어요. 들은 정보에서 내 의견으로 매끄럽게 넘어간 거예요.\n\n대화를 이어가는 아주 좋은 흐름이에요. 조금 다듬으면 *\"I heard prices are low in Cambodia, so it sounds like a great place to live.\"* 처럼 더 깔끔해져요.\n\n🚀 **내일의 한 문장**\n> 🗣️ *\"Last time you told me about durian popsicles. My hometown, Busan, **has** great seafood. Have you tried any Korean snacks in Phnom Penh?\"*\n\n(오늘 배운 **has**와 **Have you tried ~?** 로 지난 대화를 이어받아 시작하면 튜터가 아주 반가워할 거예요!)\n\n---\n\n**[성과 지표]**\n\n**🎯 유창성 점수: 6 / 10**\n\n**근거:**\n- 👍 **강점**\n  - 부산 해변 이야기, 겨울 등산, 두리안 경험 등 자기 이야기를 길게 이어가는 힘이 좋아요.\n  - \"Where do you live now?\", \"How about the food?\"처럼 튜터에게 먼저 질문을 던지며 대화를 주도했어요.\n  - 모르는 단어(popsicle)가 나오면 \"What kind of food?\"라고 바로 되묻는 태도도 훌륭해요.\n- 🔧 **보완점**\n  - 문장이 길어지면 \"so, yeah, and…\"로 이어 붙이다가 문장이 엉키는 경우가 많았어요.\n  - '하나'인 주인공 뒤의 **has / says**를 자주 놓쳤어요.\n  - \"I just curious\"(→ **I'm** just curious), \"it close our home\"(→ **it's** close to our home)처럼 **am / is**가 빠지는 경우도 있었어요.\n\n**⚡ 다음 수업 원포인트 액션 플랜:**\n> **\"짧게 끊고, s 챙기기\"**\n> 다음 수업에서는 한 문장을 **10단어 안팎으로 짧게 끊어서** 말해 보세요.\n> 특히 **Thailand / my son / every country** 같은 '하나' 주인공이 나오면 한 박자 멈추고 **has / says**를 일부러 붙여 보세요.\n> 정확한 짧은 문장 3개가 긴 문장 1개보다 훨씬 잘 전달돼요. 💪\n\n위 내용을 바탕으로:\n1. 먼저 오늘 수업에서 내가 틀렸거나 어색했던 표현을 하나 골라서, 관련된 상황을 영어로 질문해줘.\n2. 내가 영어로 대답하면, 자연스러운지 확인하고 더 나은 표현이 있으면 알려줘.\n3. 특히 \"반복 실수 패턴\"에서 지적된 부분을 집중적으로 연습시켜줘.\n4. 이런 식으로 오늘 배운 표현들을 하나씩 복습하자.\n5. 한국어 설명은 필요할 때만 간단히, 대화는 최대한 영어로 진행해줘.\n\n그럼 시작하자!";
+        function startReview(){navigator.clipboard.writeText(REVIEW_PROMPT).then(()=>{showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)}).catch(()=>{const t=document.createElement('textarea');t.value=REVIEW_PROMPT;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)})}
+        function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+        function switchTab(n){document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',n==='feedback'?i===0:i===1));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active')}
+    </script>
+</body>
+</html>
