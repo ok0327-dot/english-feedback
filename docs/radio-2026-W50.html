@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+<title>🎙️ 라디오 2026-W50</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.7}
+.header{background:linear-gradient(135deg,#241a3a,#3a2410,#0f3460);padding:42px 24px 30px;text-align:center;border-bottom:1px solid rgba(255,255,255,.06)}
+.header h1{font-size:24px;color:#f5f0ff;margin-bottom:8px}
+.header .range{font-size:13px;color:#c4b5fd;letter-spacing:1px}
+.nav{max-width:760px;margin:0 auto;padding:14px 20px 0;display:flex;justify-content:space-between;font-size:13px}
+.nav a{color:#64748b;text-decoration:none;padding:6px 10px;border-radius:8px}.nav a:hover{color:#a78bfa;background:#16161d}
+.container{max-width:760px;margin:0 auto;padding:18px 20px 80px}
+.card{background:#16161d;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px;margin-bottom:18px}
+.card h2{font-size:16px;color:#f1f5f9;margin-bottom:12px}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.pbtn{border:none;border-radius:10px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;color:#0f0f13;background:linear-gradient(135deg,#a78bfa,#818cf8)}
+.pbtn.alt{background:#1e293b;color:#cbd5e1}
+.pbtn:active{transform:translateY(1px)}
+.speed{display:flex;align-items:center;gap:6px;font-size:12px;color:#94a3b8;margin-left:auto}
+.speed input{accent-color:#a78bfa}
+.stage{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.bubble{max-width:88%;padding:11px 14px;border-radius:14px;font-size:14px;border:1px solid transparent;transition:all .2s}
+.bubble .who{display:block;font-size:11px;font-weight:700;margin-bottom:3px;opacity:.8}
+.bubble.mc{align-self:flex-start;background:#1e1b2e;border-color:rgba(167,139,250,.25)}.bubble.mc .who{color:#a78bfa}
+.bubble.coach{align-self:flex-end;background:#1a2433;border-color:rgba(56,189,248,.22)}.bubble.coach .who{color:#38bdf8}
+.bubble.on{border-color:#fbbf24;box-shadow:0 0 0 1px #fbbf24}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mode{display:flex;flex-direction:column;gap:4px;align-items:center;padding:16px 10px;background:#0f0f13;border:1px solid rgba(255,255,255,.08);border-radius:12px;color:#cbd5e1;cursor:pointer;font-size:13px;text-align:center}
+.mode:hover{border-color:rgba(167,139,250,.4);color:#a78bfa}.mode .ico{font-size:22px}.mode .sub{font-size:11px;color:#64748b}
+.muted{color:#64748b;font-size:12px}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#a78bfa;padding:13px 26px;border-radius:12px;font-size:14px;border:1px solid rgba(167,139,250,.25);opacity:0;transition:all .4s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.epweek{font-size:13px;color:#a78bfa;font-weight:700;margin-bottom:6px}
+audio{width:100%;margin-top:4px}
+.archive{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.archive a{font-size:12.5px;color:#94a3b8;text-decoration:none;padding:8px 12px;background:#0f0f13;border:1px solid rgba(255,255,255,.06);border-radius:8px}
+.archive a:hover{color:#a78bfa;border-color:rgba(167,139,250,.3)}
+.weeklist{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.weekrow{display:flex;align-items:center;gap:10px;font-size:13px;color:#cbd5e1;text-decoration:none;padding:11px 13px;background:#0f0f13;border:1px solid rgba(255,255,255,.06);border-radius:10px}
+.weekrow:hover{border-color:rgba(167,139,250,.4);color:#a78bfa}
+.weekrow.active{border-color:rgba(167,139,250,.5);background:#1e1b2e}
+.weekrow .wk{font-weight:700;color:#a78bfa;white-space:nowrap}
+.weekrow .wr{color:#64748b}
+.weekrow .wk-audio{margin-left:auto;font-size:14px;min-width:18px;text-align:right}
+.foot{text-align:center;font-size:11px;color:#475569;margin-top:26px;line-height:1.8}
+</style></head><body>
+<div class="header"><h1>🎙️ 라디오 · 2026-W50</h1>
+<div class="range">12/7~12/11 · 주차 기록 · 브라우저 음성으로 청취</div></div>
+<div class="nav"><a href="radio.html">← 최신 라디오</a><a href="review-index.html">📚 복습 목록 →</a></div>
+<div class="container">
+
+  <div class="card"><h2>🎧 오디오 에피소드 <span class="muted" style="font-weight:400">· 진짜 음성 · 이 주차</span></h2>
+    <div id="audio-latest" class="muted">에피소드 불러오는 중…</div></div>
+
+  <div class="card"><h2>🗂 주차별 라디오 기록 <span class="muted" style="font-weight:400">· 최신순 · 누적</span></h2>
+    <div class="weeklist"><a class="weekrow" data-wk="2026-W51" href="radio.html"><span class="wk">2026-W51</span><span class="wr">12/14~12/18 · 11회</span><span class="wk-audio"></span></a><a class="weekrow active" data-wk="2026-W50" href="radio-2026-W50.html"><span class="wk">2026-W50 · 현재</span><span class="wr">12/7~12/11 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W49" href="radio-2026-W49.html"><span class="wk">2026-W49</span><span class="wr">11/30~12/4 · 3회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W48" href="radio-2026-W48.html"><span class="wk">2026-W48</span><span class="wr">11/23~11/27 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W47" href="radio-2026-W47.html"><span class="wk">2026-W47</span><span class="wr">11/16~11/20 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W46" href="radio-2026-W46.html"><span class="wk">2026-W46</span><span class="wr">11/9~11/13 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W45" href="radio-2026-W45.html"><span class="wk">2026-W45</span><span class="wr">11/2~11/6 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W44" href="radio-2026-W44.html"><span class="wk">2026-W44</span><span class="wr">10/26~10/30 · 4회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W43" href="radio-2026-W43.html"><span class="wk">2026-W43</span><span class="wr">10/19~10/23 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W42" href="radio-2026-W42.html"><span class="wk">2026-W42</span><span class="wr">10/12~10/16 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W41" href="radio-2026-W41.html"><span class="wk">2026-W41</span><span class="wr">10/5~10/9 · 4회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W39" href="radio-2026-W39.html"><span class="wk">2026-W39</span><span class="wr">9/21~9/25 · 3회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W38" href="radio-2026-W38.html"><span class="wk">2026-W38</span><span class="wr">9/14~9/18 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W37" href="radio-2026-W37.html"><span class="wk">2026-W37</span><span class="wr">9/7~9/11 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W36" href="radio-2026-W36.html"><span class="wk">2026-W36</span><span class="wr">8/31~9/4 · 4회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W34" href="radio-2026-W34.html"><span class="wk">2026-W34</span><span class="wr">8/17~8/21 · 8회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W33" href="radio-2026-W33.html"><span class="wk">2026-W33</span><span class="wr">8/10~8/14 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W32" href="radio-2026-W32.html"><span class="wk">2026-W32</span><span class="wr">8/3~8/7 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W31" href="radio-2026-W31.html"><span class="wk">2026-W31</span><span class="wr">7/27~7/31 · 3회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W30" href="radio-2026-W30.html"><span class="wk">2026-W30</span><span class="wr">7/20~7/24 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W29" href="radio-2026-W29.html"><span class="wk">2026-W29</span><span class="wr">7/13~7/17 · 4회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W28" href="radio-2026-W28.html"><span class="wk">2026-W28</span><span class="wr">7/6~7/10 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W27" href="radio-2026-W27.html"><span class="wk">2026-W27</span><span class="wr">6/29~7/3 · 3회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W26" href="radio-2026-W26.html"><span class="wk">2026-W26</span><span class="wr">6/22~6/26 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W25" href="radio-2026-W25.html"><span class="wk">2026-W25</span><span class="wr">6/15~6/19 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W24" href="radio-2026-W24.html"><span class="wk">2026-W24</span><span class="wr">6/8~6/12 · 5회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W23" href="radio-2026-W23.html"><span class="wk">2026-W23</span><span class="wr">6/1~6/5 · 1회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W22" href="radio-2026-W22.html"><span class="wk">2026-W22</span><span class="wr">5/25~5/29 · 3회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W21" href="radio-2026-W21.html"><span class="wk">2026-W21</span><span class="wr">5/18~5/22 · 3회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W20" href="radio-2026-W20.html"><span class="wk">2026-W20</span><span class="wr">5/11~5/15 · 4회</span><span class="wk-audio"></span></a><a class="weekrow" data-wk="2026-W19" href="radio-2026-W19.html"><span class="wk">2026-W19</span><span class="wr">5/4~5/8 · 1회</span><span class="wk-audio"></span></a></div></div>
+
+  <div class="card"><h2>▶ 바로 듣기 <span class="muted" style="font-weight:400">· 브라우저 음성(즉시·폴백)</span></h2>
+    <div class="player">
+      <button class="pbtn" id="play">▶ 재생</button>
+      <button class="pbtn alt" id="pause">⏸ 일시정지</button>
+      <button class="pbtn alt" id="resume">▶ 이어듣기</button>
+      <button class="pbtn alt" id="stop">⏹ 처음부터</button>
+      <label class="speed">속도 <input type="range" id="rate" min="0.7" max="1.3" step="0.1" value="1"> <span id="rv">1.0x</span></label>
+    </div>
+    <div class="muted" id="ttswarn" style="margin-bottom:8px"></div>
+    <div class="muted" style="margin:2px 0 10px;font-size:11.5px;line-height:1.7">💡 재생 중에는 화면이 자동으로 꺼지지 않게 막아요(Wake&nbsp;Lock). 다만 직접 화면을 끄면 브라우저 음성은 멈출 수 있어요 — <b>화면을 끈 채 듣고 싶다면 맨 위 🎧 오디오 에피소드(MP3)</b>를 쓰세요. 잠금화면에서도 재생됩니다.</div>
+    <div class="stage" id="stage"></div>
+  </div>
+
+  <div class="card"><h2>💬 이 내용으로 AI와 이야기하기</h2>
+    <div class="muted" style="margin-bottom:10px">클릭하면 이 주차 요약 프롬프트가 복사되고 Gemini가 열립니다. 붙여넣고 대화하세요.</div>
+    <div class="modes">
+      <div class="mode" onclick="copyOpen('chat')"><span class="ico">💬</span>튜터 대화<span class="sub">약점 집중 연습</span></div>
+      <div class="mode" onclick="copyOpen('lecture')"><span class="ico">🎓</span>강의식 설명<span class="sub">규칙+예문+퀴즈</span></div>
+      <div class="mode" onclick="copyOpen('radio')"><span class="ico">🎙</span>라디오 인터뷰<span class="sub">게스트 롤플레이</span></div>
+    </div>
+  </div>
+
+  <div class="card"><h2>📓 NotebookLM 팟캐스트로 듣기 <span class="sub">고품질·무료</span></h2>
+    <div class="muted" style="margin-bottom:12px">이번 주 학습 다이제스트(교정·강사 피드백·어휘 전부)를 복사해 <b>NotebookLM</b>에 붙여넣고 <b>Audio Overview</b>를 만들면, 2인 진행 영어 팟캐스트가 무료로 생성됩니다(현재 TTS보다 자연스러움).</div>
+    <div class="modes">
+      <div class="mode" onclick="window.open('https://notebooklm.google.com/','_blank');copyDigest()"><span class="ico">📓</span>복사+NotebookLM 열기<span class="sub">원클릭 반자동</span></div>
+      <div class="mode" onclick="copyDigest()"><span class="ico">📋</span>다이제스트만 복사<span class="sub">붙여넣기용 텍스트</span></div>
+    </div>
+  </div>
+
+  <div class="foot">대본: scripts/build_radio.py · 다이제스트: scripts/build_digest.py · 음성: 브라우저 Web Speech(무료) · 주차별 누적 · 매주 금요일 Claude 갱신</div>
+</div>
+
+<pre id="radio-src" hidden>민지|en|You&#x27;re tuned in to Joey FM, ninety-nine point one! Your mistakes, our hit songs.
+알렉스|en|Ha! Hit songs? Okay, I like it. Hello, everybody!
+민지|en|On today&#x27;s show: a weekend full of kimchi, a house with brand-new locks, and a man who thinks he is a butterfly.
+알렉스|en|Wait, wait. A butterfly? Is that a real story?
+민지|en|It&#x27;s real, and you told it on Friday, Joey. Stay tuned, we&#x27;ll get there.
+알렉스|en|I&#x27;m Alex, your English coach.
+민지|en|And I&#x27;m Minji, your host. This is week fifty. Five classes, Monday to Friday. Not one day off!
+알렉스|en|Five for five! Dream homes, working abroad, treehouses, Wi-Fi, and dreams. That&#x27;s a big week.
+민지|en|So, Alex, where do we start?
+알렉스|en|With the best part, your tutor&#x27;s notebook. It&#x27;s time for Tutor Rewind!
+민지|en|Rewind to Monday. You were telling your tutor about your weekend. The whole family was making kimchi.
+알렉스|en|Mmm, now I&#x27;m hungry. So what did Joey say?
+민지|en|You said: We visit the mother-in-law.
+알렉스|en|Hmm. But the weekend is already over, right? So something has to change. Can you fix it? Three, two, one.
+민지|en|Your tutor&#x27;s fix: We visited my mother-in-law.
+알렉스|en|Visited! Do you hear that little ending? It tells me, this is finished. It&#x27;s a memory now.
+민지|en|And it&#x27;s my, not the. Because if you say the mother-in-law, I want to ask, whose?
+알렉스|en|Ha, exactly! Is she everybody&#x27;s mother-in-law? With family, we say my. My mom, my son, my mother-in-law.
+민지|en|Say it with us, Joey. We visited my mother-in-law.
+알렉스|en|One more time, with a smile. We visited my mother-in-law.
+민지|ko|한 줄 정리: 월요일에 &#x27;We visit the mother-in-law&#x27;라고 했는데, &#x27;We visited my mother-in-law&#x27;가 자연스러워요. 끝난 일은 visited, 가족은 my예요.
+민지|ko|기억 팁: 주말 얘기, 어제 얘기는 이미 끝난 일이에요. 말끝에 &#x27;끝났다&#x27; 소리를 하나 붙인다고 생각하세요.
+알렉스|en|Okay, same Monday lesson. Now we&#x27;re inside your dream home. New house, new keys.
+민지|en|Ooh, this one made me smile. You said: For safe I change my every locker.
+알렉스|en|A locker? Like at the gym? How many lockers does this house have?
+민지|en|That&#x27;s my question too! So what&#x27;s the right word, Joey? Three, two, one.
+알렉스|en|Your tutor&#x27;s fix: For safety I would change every lock.
+민지|en|Ah, I see. A lock is on your door. A locker is that metal box at the gym.
+알렉스|en|Right. And for safety is one chunk. You see it on signs. For safety, please hold the handrail.
+민지|en|For safety. Every lock. For safety, I would change every lock.
+민지|ko|한 줄 정리: locker는 헬스장 사물함이고, 문에 달린 자물쇠는 lock이에요. &#x27;안전을 위해&#x27;는 통째로 &#x27;for safety&#x27;.
+알렉스|en|One more from Monday. This time you left the house and talked about the whole city.
+민지|en|You said: The Seoul is the focus in everything.
+알렉스|en|So close! Just two tiny words are off. Play it again in your head. Three, two, one.
+민지|en|Your tutor&#x27;s fix: Seoul is the focus of everything.
+알렉스|en|City names walk alone. Seoul, Busan, New York. No the in front.
+민지|en|They&#x27;re famous enough already. They don&#x27;t need a helper!
+알렉스|en|Ha! I&#x27;m stealing that line. And then, the focus of everything. Keep focus and of together.
+민지|en|And guess what? On Thursday, your AI coach caught the same habit, those little words a and the.
+알렉스|en|Two coaches, one habit. That&#x27;s a real priority.
+민지|ko|한 줄 정리: 월요일에 &#x27;The Seoul is the focus in everything&#x27;이라고 했는데, &#x27;Seoul is the focus of everything&#x27;이에요. 도시 이름 앞에는 the를 안 붙여요.
+민지|ko|강사와 AI가 둘 다 잡은 습관이에요. a와 the, 이번 주의 진짜 우선순위로 기억해 두세요.
+알렉스|en|Coming up after the game: why do have and has keep fighting? Stay with us!
+민지|en|Game time! This week we play Real or Wrong. Alex reads a sentence, and you shout, real, or wrong!
+알렉스|en|Shout it! Well, if you&#x27;re on the subway, maybe whisper.
+민지|en|Good advice. Okay, number one!
+알렉스|en|We made more high building. Real or wrong? Three, two, one.
+민지|en|Wrong! Your tutor&#x27;s fix: We made much higher buildings.
+알렉스|en|High is a short word, so just add a little er at the end. High, higher. And there are many, so buildings.
+민지|ko|정답 메모: &#x27;more high building&#x27; 말고 &#x27;much higher buildings&#x27;. 짧은 말은 끝에 er만 붙여요.
+알렉스|en|Number two. I&#x27;m not very good with my hands. Is that real or wrong? Three, two, one.
+민지|en|Real! That&#x27;s the fixed version. In Wednesday&#x27;s treehouse lesson, you first said: But usually, I&#x27;m not good at with my hand.
+알렉스|en|At and with, side by side. That&#x27;s a traffic jam! Pick one. Good with my hands.
+민지|en|Alex, are you good with your hands?
+알렉스|en|Me? I built a chair once. Nobody is allowed to sit on it.
+민지|en|Ha! Okay, so that&#x27;s a no.
+민지|ko|정답 메모: &#x27;손재주가 없어요&#x27;는 통째로 &#x27;I&#x27;m not very good with my hands&#x27;. at은 빼고, 손은 두 개니까 hands예요.
+알렉스|en|Last one, number three. That is so memorial day. Real or wrong? Three, two, one.
+민지|en|Wrong! Your tutor&#x27;s fix: That is such a memorable day.
+알렉스|en|Memorial Day is a holiday in America. Memorable means you will never forget it.
+민지|en|Like your first day in your dream house. Such a memorable day!
+민지|ko|정답 메모: 잊지 못할 날은 &#x27;such a memorable day&#x27;. Memorial Day는 미국의 현충일 같은 날 이름이에요.
+알렉스|en|So, Joey, how many did you get? Three out of three? Then coffee is on Minji.
+민지|en|Hey! When did I say that?
+알렉스|en|Now, Why It Happens. Let&#x27;s go to Thursday, the Wi-Fi lesson. You said: And that every area have Wi-Fi.
+민지|en|And what&#x27;s the natural way?
+알렉스|en|Every area has Wi-Fi. Every area has. Every room has.
+민지|en|But Alex, every area means a lot of areas, right? So why has? That feels strange.
+알렉스|en|Great question! The word every walks up to each one and checks them, one by one. One area, has. Next area, has.
+민지|en|Ohh, like a teacher calling names. One student at a time!
+알렉스|en|Perfect picture. And in Korean, 있다 is always 있다. The shape never changes, so your brain says, one shape is enough.
+민지|ko|한국어 &#x27;있다&#x27;는 누가 와도 모양이 그대로예요. 영어는 하나씩 가리킬 때 have가 has로 바뀌어요. every는 &#x27;하나하나&#x27;라서 has예요.
+알렉스|en|So here&#x27;s a little rhythm. Every area has. Every room has. My building has. Your turn, Minji!
+민지|en|Every area has. Every room has. My building has. Oh, it sounds like a song!
+알렉스|en|See? I told you. Hit songs!
+민지|ko|쉬운 기억법: every 다음엔 has. 노래처럼 세 번만 소리 내서 따라 해 보세요.
+민지|en|Okay, we&#x27;re halfway through the show. Quick Korean check, so nothing runs away.
+민지|ko|중간 정리 첫째, 월요일 수업: &#x27;We visit the mother-in-law&#x27; 말고 &#x27;We visited my mother-in-law&#x27;.
+민지|ko|둘째, 월요일 수업: &#x27;For safe&#x27; 말고 &#x27;For safety&#x27;, &#x27;locker&#x27; 말고 &#x27;lock&#x27;.
+민지|ko|셋째, 목요일 수업: &#x27;every area have&#x27; 말고 &#x27;every area has&#x27;.
+알렉스|en|Welcome to the Correction Clinic! Doctor Alex is here. Listen, then repeat after Minji.
+민지|en|Doctor Alex? Since when?
+알렉스|en|Since today. First patient, Tuesday, working abroad. You said: So I consider just one day or two days, and I forgive.
+민지|en|Try this. I thought about it for a day or two, but I gave up.
+알렉스|en|Forgive is for people. Minji, I forgive you for the coffee. Give up is for plans.
+민지|en|Wow. Thank you, doctor.
+민지|ko|메모: forgive는 &#x27;용서하다&#x27;예요. 하려던 걸 포기했을 땐 &#x27;I gave up&#x27;.
+알렉스|en|Next, Wednesday, the treehouse. You said: Yeah, it is really difficult, but achievement for me.
+민지|en|Try this. It&#x27;s really hard, but it gives me a real sense of achievement.
+알렉스|en|A sense of achievement. That warm feeling when you finish something hard.
+민지|en|Like five classes in one week!
+민지|ko|메모: &#x27;성취감, 보람&#x27;은 통째로 &#x27;a sense of achievement&#x27;예요.
+알렉스|en|Also Wednesday. You said: Is your right answer to your question?
+민지|en|Try this. Does that answer your question? Short and polite. You can use it in your next meeting.
+민지|ko|메모: 설명을 마치고 확인할 땐 &#x27;Does that answer your question?&#x27; 회의에서 바로 쓸 수 있어요.
+알렉스|en|Last patient, Friday. You said: But I think that schedule is a part of my life. So nowadays, it&#x27;s okay. I&#x27;m good.
+민지|en|Try this. It&#x27;s just part of my life now. I&#x27;m used to it.
+알렉스|en|I&#x27;m used to it. Four small words, and you sound so natural.
+민지|ko|메모: &#x27;이제 익숙해요&#x27;는 &#x27;I&#x27;m used to it&#x27;. 한 덩어리로 외우면 편해요.
+알렉스|en|And the clinic is closed! Everybody goes home healthy.
+민지|en|Time for Culture Corner. And here comes our butterfly!
+알렉스|en|Finally! Who is this butterfly man?
+민지|en|It&#x27;s the story you told on Friday, Joey. A long time ago, there was a Chinese philosopher. One night, he dreamed he was a butterfly.
+알렉스|en|His name was Zhuangzi. He lived more than two thousand years ago.
+민지|en|He flew freely in the sky and felt so happy. And then, he woke up.
+알렉스|en|And here&#x27;s the famous question. Am I a man who dreamed of a butterfly? Or am I a butterfly, dreaming of a man?
+민지|en|Whoa. That&#x27;s too deep for a Friday!
+알렉스|en|Ha! But listen to the story words. Flew, felt, woke up. Start with a long time ago, and every word stays in the old days.
+민지|en|And when your own dream feels real, say this. It felt so real that I couldn&#x27;t tell if it was a dream or a real memory.
+민지|ko|문화 한 줄: 장자의 나비 꿈 이야기예요. 옛날이야기는 flew, felt, woke up처럼 끝까지 &#x27;지난 일&#x27; 모양으로 가요.
+민지|ko|하나 더: philosophy는 &#x27;철학&#x27;, philosopher는 &#x27;철학자&#x27;예요. 사람이면 끝이 er로 끝나요.
+알렉스|en|Topic Talk! Four useful words from your week. Ready, Minji?
+민지|en|Ready! Number one, mortgage. It&#x27;s the money you borrow from a bank to buy a house.
+알렉스|en|Careful, the t is sleeping. Mortgage. My mortgage is huge!
+민지|en|Number two, double-edged sword. One side helps you, and the other side can hurt you.
+알렉스|en|Wi-Fi at work is a double-edged sword. It&#x27;s fast, but you&#x27;re never really off work.
+민지|en|Ouch. So true! Number three, outweigh.
+알렉스|en|The pros outweigh the cons. The good things are heavier than the bad things.
+민지|en|And number four, ready-made. You don&#x27;t build it. You just buy it.
+알렉스|en|Like my new chair. Ready-made. Much safer.
+민지|en|Good choice, Alex. Very good choice.
+민지|ko|이번 주 단어: mortgage는 주택담보대출, double-edged sword는 양날의 검, outweigh는 &#x27;더 크다&#x27;, ready-made는 기성품이에요.
+알렉스|en|Before we sign off, here are three things to put in your pocket.
+민지|ko|하나, 끝난 일은 &#x27;We visit&#x27; 말고 &#x27;We visited&#x27;. 끝소리 하나로 지난 일이 돼요.
+민지|ko|둘, &#x27;every area have&#x27; 말고 &#x27;every area has&#x27;. every는 하나하나예요.
+민지|ko|셋, &#x27;The Seoul&#x27; 말고 그냥 &#x27;Seoul&#x27;. 도시 이름은 혼자 다녀요.
+알렉스|en|Your mission for next week: catch the word every. When you say every, has comes next.
+민지|en|Every week has a mission. Hey, I just did it!
+알렉스|en|Ha! You see? It works. Just notice it first. Perfect can wait.
+민지|ko|다음 주 미션: every가 나오면 has. 먼저 알아채기만 해도 성공이에요.
+민지|en|This has been Joey FM, ninety-nine point one. Thank you for five days of hard work, Joey!
+알렉스|en|Sweet dreams tonight. And if you turn into a butterfly, please call us!
+민지|en|See you next Friday! Bye!</pre>
+<div class="toast" id="toast">✅ 복사됐어요! Gemini에 붙여넣으세요</div>
+<script>
+const PAGE_WEEK="2026-W50";
+const PROMPTS={chat:"아래는 이번 주 내 전화영어 학습 요약이야.\n\n[이번 주: 2026-W50 · 5회 수업]\n누적 약점 Top: Subject–Verb Agreement(21회), Articles (a/an/the)(21회), Verb Tense(18회)\nAI 교정(❌→✅):\n  - So both emotions have them. → So they probably have mixed feelings.\n  - Usually the buying house is a big part of the budget. → Buying a house usually takes up a big chunk of your budget.\n  - That kind of house has efficiency, like the small, use a small land, they lived many area. → Apartments are really efficient. A lot of people can live on a small piece of land.\n  - So before to enter my house, I'm take a picture in front of home house → Before we move in, I'll take a picture in front of the house.\n  - I suggest to you just we select the daily topic. How about this? It's better. → How about we do the daily topic today?\n  - So I consider just one day or two days, and I forgive, because it is a problem to move everything. → I thought about it for a day or two, but I gave up because moving everything would be a big hassle.\n강사 교정(❌→✅):\n  - It far away almost  400 km → My hometown Busan is about 400 kilometers from Pangyo.\n  - Past event it is similar dream → In the past I had a similar dream.\n  - we go to a small picnic → We went on a small picnic.\n  - Last year I visit the beach → Last year I visited the beach.\n  - DEY are in  LIVRARY or OPPICE, focused ON DEIR work. → THEY are in  LIBRARY (pronounced LIE-BRAIR-EE) or OFFICE, focused on THEIR work.\n  - My office is the ninth floor. → My office is ON the ninth floor.\n핵심 어휘: fermented(발효된), suburbs(교외, 도시 근교), renovate((집·건물을) 고치다, 리모델링하다), mortgage(주택담보대출 (집을 사려고 받는 대출)), affordable((가격이) 감당할 수 있는, 적당한), expatriate(해외 파견 직원, 주재원 (줄여서 expat))\n\n위 약점·교정을 주제로 나와 영어로 대화하면서 복습시켜줘. 먼저 약점 1개와 관련된 상황을 영어로 질문하고, 내 대답이 자연스러운지 교정해줘. 한국어 설명은 필요할 때만 짧게.",lecture:"아래는 이번 주 내 전화영어 학습 요약이야.\n\n[이번 주: 2026-W50 · 5회 수업]\n누적 약점 Top: Subject–Verb Agreement(21회), Articles (a/an/the)(21회), Verb Tense(18회)\nAI 교정(❌→✅):\n  - So both emotions have them. → So they probably have mixed feelings.\n  - Usually the buying house is a big part of the budget. → Buying a house usually takes up a big chunk of your budget.\n  - That kind of house has efficiency, like the small, use a small land, they lived many area. → Apartments are really efficient. A lot of people can live on a small piece of land.\n  - So before to enter my house, I'm take a picture in front of home house → Before we move in, I'll take a picture in front of the house.\n  - I suggest to you just we select the daily topic. How about this? It's better. → How about we do the daily topic today?\n  - So I consider just one day or two days, and I forgive, because it is a problem to move everything. → I thought about it for a day or two, but I gave up because moving everything would be a big hassle.\n강사 교정(❌→✅):\n  - It far away almost  400 km → My hometown Busan is about 400 kilometers from Pangyo.\n  - Past event it is similar dream → In the past I had a similar dream.\n  - we go to a small picnic → We went on a small picnic.\n  - Last year I visit the beach → Last year I visited the beach.\n  - DEY are in  LIVRARY or OPPICE, focused ON DEIR work. → THEY are in  LIBRARY (pronounced LIE-BRAIR-EE) or OFFICE, focused on THEIR work.\n  - My office is the ninth floor. → My office is ON the ninth floor.\n핵심 어휘: fermented(발효된), suburbs(교외, 도시 근교), renovate((집·건물을) 고치다, 리모델링하다), mortgage(주택담보대출 (집을 사려고 받는 대출)), affordable((가격이) 감당할 수 있는, 적당한), expatriate(해외 파견 직원, 주재원 (줄여서 expat))\n\n위 내용을 강의식으로 차근차근 설명해줘. 각 약점이 왜 틀렸는지 규칙을 짚고, 쉬운 예문 2~3개씩 더 들어주고, 마지막에 1분 요약과 연습문제 3개를 줘.",radio:"아래는 이번 주 내 전화영어 학습 요약이야.\n\n[이번 주: 2026-W50 · 5회 수업]\n누적 약점 Top: Subject–Verb Agreement(21회), Articles (a/an/the)(21회), Verb Tense(18회)\nAI 교정(❌→✅):\n  - So both emotions have them. → So they probably have mixed feelings.\n  - Usually the buying house is a big part of the budget. → Buying a house usually takes up a big chunk of your budget.\n  - That kind of house has efficiency, like the small, use a small land, they lived many area. → Apartments are really efficient. A lot of people can live on a small piece of land.\n  - So before to enter my house, I'm take a picture in front of home house → Before we move in, I'll take a picture in front of the house.\n  - I suggest to you just we select the daily topic. How about this? It's better. → How about we do the daily topic today?\n  - So I consider just one day or two days, and I forgive, because it is a problem to move everything. → I thought about it for a day or two, but I gave up because moving everything would be a big hassle.\n강사 교정(❌→✅):\n  - It far away almost  400 km → My hometown Busan is about 400 kilometers from Pangyo.\n  - Past event it is similar dream → In the past I had a similar dream.\n  - we go to a small picnic → We went on a small picnic.\n  - Last year I visit the beach → Last year I visited the beach.\n  - DEY are in  LIVRARY or OPPICE, focused ON DEIR work. → THEY are in  LIBRARY (pronounced LIE-BRAIR-EE) or OFFICE, focused on THEIR work.\n  - My office is the ninth floor. → My office is ON the ninth floor.\n핵심 어휘: fermented(발효된), suburbs(교외, 도시 근교), renovate((집·건물을) 고치다, 리모델링하다), mortgage(주택담보대출 (집을 사려고 받는 대출)), affordable((가격이) 감당할 수 있는, 적당한), expatriate(해외 파견 직원, 주재원 (줄여서 expat))\n\n너는 라디오 진행자, 나는 오늘의 게스트야. 내 이번 주 영어 학습 여정을 주제로 인터뷰하듯 대화해줘. 가볍고 격려하는 톤으로, 중간중간 위 교정 표현을 자연스럽게 연습시켜줘. 영어 위주, 한국어는 가끔."};
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function copyOpen(mode){const txt=PROMPTS[mode]||'';const go=()=>{showToast('✅ 복사됐어요! Gemini에 붙여넣으세요');setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600);};navigator.clipboard.writeText(txt).then(go).catch(()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();go();});}
+function clip(txt,msg){const go=()=>showToast(msg);navigator.clipboard.writeText(txt).then(go).catch(()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();go();});}
+function copyDigest(){fetch('digest-latest.txt',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>clip(t,'📓 다이제스트 복사됨! NotebookLM에 붙여넣으세요')).catch(()=>showToast('⚠️ 다이제스트가 아직 없어요 (금요일 생성)'));}
+
+// ── 라디오 플레이어 (Web Speech API) ──
+const RAW=document.getElementById('radio-src').textContent.trim();
+const LINES=RAW.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i1=l.indexOf('|'),i2=l.indexOf('|',i1+1);return{sp:l.slice(0,i1),lang:l.slice(i1+1,i2),text:l.slice(i2+1)};});
+const stage=document.getElementById('stage');
+LINES.forEach((ln,i)=>{const d=document.createElement('div');d.className='bubble '+(ln.sp==='민지'?'mc':'coach');d.dataset.idx=i;d.innerHTML='<span class="who">'+ln.sp+'</span>'+ln.text;stage.appendChild(d);});
+const synth=window.speechSynthesis;
+let voices=[],koV=null,enV=null;
+function pickVoices(){voices=synth?synth.getVoices():[];koV=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ko'))||null;enV=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en'))||null;}
+if(synth){pickVoices();synth.onvoiceschanged=pickVoices;}
+let idx=0,playing=false,rate=1,wakeLock=null;
+async function acquireWake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null;});}}catch(e){}}
+function releaseWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}}
+function highlight(i){document.querySelectorAll('.bubble').forEach(b=>b.classList.toggle('on',(+b.dataset.idx)===i));const el=document.querySelector('.bubble.on');if(el)el.scrollIntoView({block:'center',behavior:'smooth'});}
+function speakAt(i){if(!synth||i>=LINES.length){playing=false;releaseWake();highlight(-1);idx=0;return;}idx=i;highlight(i);const ln=LINES[i];const u=new SpeechSynthesisUtterance(ln.text);u.lang=ln.lang==='ko'?'ko-KR':'en-US';const v=ln.lang==='ko'?koV:enV;if(v)u.voice=v;u.rate=rate;u.pitch=ln.sp==='민지'?1.15:0.85;u.onend=()=>{if(playing)speakAt(i+1);};u.onerror=()=>{if(playing)setTimeout(()=>speakAt(i+1),250);};synth.speak(u);}
+document.getElementById('play').onclick=()=>{if(!synth){document.getElementById('ttswarn').textContent='이 브라우저는 음성 재생을 지원하지 않아요. 대본을 읽어주세요.';return;}if(playing)return;playing=true;acquireWake();synth.cancel();speakAt(idx>=LINES.length?0:idx);};
+document.getElementById('pause').onclick=()=>{if(synth&&synth.speaking)synth.pause();};
+document.getElementById('resume').onclick=()=>{if(synth){synth.resume();if(playing)acquireWake();}};
+document.getElementById('stop').onclick=()=>{playing=false;releaseWake();if(synth)synth.cancel();idx=0;highlight(-1);};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&playing){if(synth)synth.resume();acquireWake();}});
+const rE=document.getElementById('rate');rE.oninput=()=>{rate=parseFloat(rE.value);document.getElementById('rv').textContent=rate.toFixed(1)+'x';};
+if(!synth)document.getElementById('ttswarn').textContent='⚠️ 이 브라우저는 음성 합성을 지원하지 않아 대본만 표시됩니다.';
+
+// ── 오디오 에피소드: 이 페이지의 주차(PAGE_WEEK) MP3 표시 + 목록에 🎧 뱃지 ──
+fetch('radio/episodes.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(eps=>{
+  if(!Array.isArray(eps))eps=[];
+  eps.forEach(e=>{const row=document.querySelector('.weekrow[data-wk="'+e.week+'"] .wk-audio');if(row)row.textContent='🎧';});
+  const L=document.getElementById('audio-latest');
+  const mine=eps.find(e=>e.week===PAGE_WEEK);
+  if(mine){
+    L.innerHTML='<div class="epweek">'+mine.week+' · '+(mine.date||'')+'</div><audio id="ep-audio" controls preload="none" src="radio/'+mine.file+'"></audio>';
+    const au=document.getElementById('ep-audio');
+    // 잠금화면/화면 꺼짐에서도 재생 + 컨트롤 노출(MediaSession). 진짜 음성 파일이라 백그라운드 OK.
+    if(au&&'mediaSession' in navigator){
+      try{navigator.mediaSession.metadata=new MediaMetadata({title:'영어 주간 라디오 '+mine.week,artist:'민지 & 알렉스 · 당근영어',album:'Weekly English Radio'});}catch(e){}
+      try{navigator.mediaSession.setActionHandler('play',()=>au.play());navigator.mediaSession.setActionHandler('pause',()=>au.pause());}catch(e){}
+    }
+  }
+  else{L.textContent='이 주차 오디오(MP3)는 아직 없어요. 아래 ▶ 바로 듣기(브라우저 음성)로 들어보세요.';}
+}).catch(()=>{document.getElementById('audio-latest').textContent='오디오 목록을 불러오지 못했어요. 아래 ▶ 바로 듣기로 들어보세요.';});
+</script>
+</body></html>
