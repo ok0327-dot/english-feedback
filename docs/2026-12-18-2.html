@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="당근영어"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><script src="install-banner.js" defer></script><script src="sw-reg.js" defer></script>
+    <title>전화영어 복습 - 2026년 12월 18일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans KR',sans-serif;background:#0f0f13;color:#e4e4e7;line-height:1.75;min-height:100vh}
+        .header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-bottom:1px solid rgba(255,255,255,.06);padding:48px 24px 40px;text-align:center}
+        .header-date{font-size:13px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+        .header h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:16px}
+        .header-meta{display:flex;justify-content:center;gap:24px;font-size:14px;color:#64748b}
+        .header-meta span{display:flex;align-items:center;gap:6px}
+        .cta-section{text-align:center;padding:40px 24px}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:16px;font-weight:600;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:50px;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.35)}
+        .cta-btn svg{width:20px;height:20px}
+        .cta-sub{margin-top:12px;font-size:13px;color:#64748b}
+        .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#38bdf8;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid rgba(56,189,248,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:1000}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .container{max-width:720px;margin:0 auto;padding:0 24px 80px}
+        .tabs{display:flex;gap:4px;background:#1a1a24;padding:4px;border-radius:12px;margin-bottom:32px}
+        .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:500;color:#64748b;background:0 0;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+        .tab.active{background:#262636;color:#f1f5f9}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .feedback h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .feedback h2:first-child{margin-top:0}
+        .feedback p{margin:8px 0;color:#cbd5e1}
+        .feedback .item{padding:6px 0 6px 16px;border-left:2px solid #334155;margin:6px 0;color:#cbd5e1}
+        .feedback .numbered{padding:8px 0 8px 16px;color:#cbd5e1}
+        .feedback .numbered strong{color:#38bdf8}
+        .feedback strong{color:#f1f5f9}
+        .feedback code{background:#1e293b;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#38bdf8}
+        .feedback table{width:100%;border-collapse:collapse;margin:12px 0}
+        .feedback th,.feedback td{padding:10px 14px;text-align:left;border-bottom:1px solid #262636}
+        .feedback th{color:#94a3b8;font-weight:500;font-size:13px}
+        .feedback td{color:#cbd5e1}
+        .arrow{color:#38bdf8;font-weight:700}
+        .transcript{background:#1a1a24;border-radius:12px;padding:28px;font-size:14px;line-height:2;color:#94a3b8;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Noto Sans KR',monospace}
+        .transcript .tutor{color:#38bdf8}
+        .transcript .student{color:#a78bfa}
+        @media(max-width:640px){.header{padding:32px 16px}.header h1{font-size:22px}.cta-btn{padding:14px 28px;font-size:15px}.container{padding:0 16px 60px}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-date">2026년 12월 18일</div>
+        <h1>📚 전화영어 복습</h1>
+        <div class="header-meta">
+            <span>⏱ 20분 26초</span>
+            <span>🎙 전화영어_025180304_20261218080100.m4a</span>
+        </div>
+    </div>
+    <div class="cta-section">
+        <button class="cta-btn" onclick="startReview()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Gemini에서 복습 대화 시작하기
+        </button>
+        <div class="cta-sub">클릭하면 프롬프트가 복사되고 Gemini가 열립니다</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">📋 AI 피드백</button>
+            <button class="tab" onclick="switchTab('transcript')">🎙 수업 전사</button>
+        </div>
+        <div id="tab-feedback" class="tab-content active">
+            <div class="feedback"><p><strong>0. 📌 Topic</strong></p>
+<p>Topic: Using Hotel Amenities on Business Trips</p>
+<br>
+<br>
+<p><strong>1. 📊 오늘의 대화 요약 (Summary)</strong></p>
+<div class="item">'Hotel amenities'를 주제로 헬스장 사진을 묘사하면서 <strong>reflection / mirror</strong>라는 단어를 익혔습니다.</div>
+<div class="item">Joey는 출장 호텔을 고르는 기준으로 <strong>위치(사무실과의 거리), 수영장, 깨끗한 객실, Wi-Fi</strong>를 꼽았습니다. 조식은 일부만 이용하고 나머지는 현지 음식을 즐긴다는 이야기와, Airbnb보다 호텔을 선호하는 이유(긴급 상황에 직원 도움)도 나눴습니다.</div>
+<div class="item">마지막으로 작년 싱가포르 출장 때 주말 체류 일정을 취소하고, 비용을 조금 더 내고 가족에게 일찍 돌아온 경험을 이야기했습니다.</div>
+<br>
+<br>
+<p><strong>2. 💬 유창성 업그레이드 (Fluency & Natural Flow)</strong></p>
+<br>
+<p><strong>① 튜터의 눈 건강을 걱정할 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "Just don't look the textbook."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "Take it easy on your eyes, okay?"</div>
+<div class="item">💎 비즈니스 표현 (Professional): "Please don't strain your eyes. Your recovery comes first."</div>
+<div class="item">💡 코칭 포인트: "Take it easy on your eyes" sounds warm and caring, while "don't look the textbook" can sound like a command. Also, "look" needs "at" when you point to something: *look at the textbook*. "Strain your eyes" is the exact phrase native speakers use for tired eyes.</div>
+<p><span class="arrow">→</span> "Take it easy on your eyes"는 따뜻하게 챙겨 주는 말로 들려요. 원문은 명령처럼 들릴 수 있어요. 그리고 무언가를 '보다'라고 할 때는 <strong>look at + 대상</strong>을 한 덩어리로 써요(look at the textbook). "strain your eyes(눈을 혹사하다)"는 원어민이 눈이 피곤할 때 딱 쓰는 표현이에요.</p>
+<br>
+<p><strong>② 출장 중 시간 낭비를 줄이고 싶다고 할 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "So usually I try to reduce time, waste time."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "So I try not to waste any time getting around."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "I try to minimize my commute so I can focus on work."</div>
+<div class="item">💡 코칭 포인트: "Try not to waste time" is one natural chunk, so you don't need both "reduce" and "waste." "Minimize my commute" sounds sharp and efficient in a business setting.</div>
+<p><span class="arrow">→</span> "try not to waste time"을 한 덩어리로 말하면 reduce와 waste를 둘 다 쓸 필요가 없어요. "minimize my commute(이동 시간을 최소화하다)"는 비즈니스 자리에서 깔끔하고 효율적으로 들려요.</p>
+<br>
+<p><strong>③ 호텔이 사무실에서 멀면 불편하다고 할 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "So if the hotel located in the far away from my office, it is a little problem"</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "If the hotel is far from my office, it's a bit of a hassle."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "If the hotel is too far from the office, commuting becomes a real hassle."</div>
+<div class="item">💡 코칭 포인트: Just say "be far from ~" as one chunk. "Located in the far away" is too heavy. "A bit of a hassle" is the natural way to say "a little problem" when something is annoying or inconvenient.</div>
+<p><span class="arrow">→</span> '~에서 멀다'는 <strong>be far from ~</strong>을 통째로 외워 두세요. "located in the far away"는 너무 무겁게 들려요. '좀 번거롭다'는 "a little problem"보다 <strong>a bit of a hassle</strong>이 훨씬 자연스러워요. 튜터가 짚어 준 <strong>far의 f 소리</strong>(윗니를 아랫입술에 살짝 대고 바람을 내기)도 함께 연습해 보세요.</p>
+<br>
+<p><strong>④ 아침 수영 루틴을 말할 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "I love to swimming, so if I wake up in my hotel..."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "I love swimming, so when I wake up at the hotel, the first thing I do is hit the pool."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "I'm a keen swimmer, so I usually start my day with a swim at the hotel pool."</div>
+<div class="item">💡 코칭 포인트: Pick one chunk: "love to swim" or "love swimming." Don't mix them. Use "when" for something that happens every day. "If" sounds like waking up might not happen!</div>
+<p><span class="arrow">→</span> <strong>love to swim</strong> 또는 <strong>love swimming</strong> 중 하나만 고르세요. to 뒤에는 swim처럼 사전에 나오는 모양 그대로 붙여요. 매일 일어나는 일에는 if 대신 <strong>when</strong>을 써요. if를 쓰면 원어민 귀엔 "혹시 일어나게 되면"처럼 들려요.</p>
+<br>
+<p><strong>⑤ Airbnb보다 호텔이 좋다고 할 때</strong></p>
+<div class="item">❌ 학습자 원문 (As Said): "In my case, I love to stay in a hotel better than Airbnb."</div>
+<div class="item">✅ 자연스러운 표현 (Natural): "Personally, I prefer hotels to Airbnbs."</div>
+<div class="item">💎 비즈니스 표현 (Professional): "For business travel, I generally opt for hotels over Airbnbs."</div>
+<div class="item">💡 코칭 포인트: "Prefer A to B" is the go-to chunk for comparing two choices. "Love ~ better than" sounds a bit clunky. "Opt for A over B" sounds more polished and decisive.</div>
+<p><span class="arrow">→</span> 두 가지를 비교할 때는 <strong>prefer A to B</strong>를 통째로 외워 두세요. "love ~ better than"은 살짝 덜컹거리게 들려요. <strong>opt for A over B</strong>는 더 세련되고 단호한 느낌을 줘요.</p>
+<br>
+<br>
+<p><strong>3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)</strong></p>
+<br>
+<p>Category: unnecessary "be" before action verbs (I'm + base verb)</p>
+<p>🎯 오늘의 패턴: "내가 ~해요"라고 말할 때 I'm을 붙이지 말고 <strong>I + 동작</strong>을 바로 붙이기</p>
+<br>
+<p>Joey는 평소 습관이나 순서를 설명할 때 <strong>I'm + go / check / compare</strong>처럼 'm을 습관적으로 끼워 넣었어요. 원어민 귀에는 "I'm go"가 문장이 중간에 걸려 넘어지는 소리처럼 들려요.</p>
+<br>
+<table>
+<tr><th>❌ 원문 (As Said)</th><th>✅ 교정 (Corrected)</th></tr>
+<tr><td>"I'm just go to the swimming pool"</td><td>I just go to the swimming pool.</td></tr>
+<tr><td>"So first I'm check there it is close to my office"</td><td>So first, I check if it's close to my office.</td></tr>
+<tr><td>"sometimes I'm compare that facility"</td><td>Sometimes I compare the facilities.</td></tr>
+<tr><td>"so I'm check the system and go to there"</td><td>So I check the system and go there.</td></tr>
+<tr><td>"I'm just include one or two day breakfast"</td><td>I just include breakfast for one or two days.</td></tr>
+<tr><td>"sometime I'm just go outside"</td><td>Sometimes I just go outside.</td></tr>
+</table>
+<br>
+<p>📌 <strong>핵심 규칙</strong>: 평소에 하는 일은 <strong>I + 동작</strong>을 바로 붙여요(I go, I check). I'm은 뒤에 <strong>-ing가 붙거나(I'm swimming)</strong> <strong>기분·상태를 말할 때(I'm tired)</strong>에만 써요.</p>
+<p>➕ 덤 팁: '~에 가다'는 <strong>go there</strong>(there 앞에 to 없음), '자주'는 <strong>sometimes</strong>(끝에 s까지)로 입에 붙여 두세요.</p>
+<br>
+<p>🔁 <strong>따라 읽기</strong></p>
+<p>🗣️ "First, I check if the hotel is close to my office."</p>
+<p>🗣️ "In the morning, I just go to the swimming pool."</p>
+<p>🗣️ "Sometimes I compare the pools at different hotels."</p>
+<br>
+<br>
+<p><strong>4. 📗 어휘 확장 (Vocabulary Vault)</strong></p>
+<br>
+<div class="numbered"><strong>1.</strong> <strong>amenity</strong> /əˈmenəti/ (명사)</div>
+<div class="item">뜻: 편의시설 (수영장, 헬스장, 셔틀 등. 한국식 '어메니티'보다 넓은 의미)</div>
+<div class="item">실전 예문: *The hotel's amenities include a gym and a business center.*</div>
+<br>
+<div class="numbered"><strong>2.</strong> <strong>reflection</strong> /rɪˈflekʃən/ (명사)</div>
+<div class="item">뜻: (거울·유리에 비친) 모습, 반사</div>
+<div class="item">실전 예문: *I could see my reflection in the meeting room window.*</div>
+<br>
+<div class="numbered"><strong>3.</strong> <strong>proximity</strong> /prɑːkˈsɪməti/ (명사)</div>
+<div class="item">뜻: 가까움, 근접성</div>
+<div class="item">실전 예문: *I chose this hotel for its proximity to the client's office.*</div>
+<br>
+<div class="numbered"><strong>4.</strong> <strong>housekeeping</strong> /ˈhaʊsˌkiːpɪŋ/ (명사)</div>
+<div class="item">뜻: (호텔) 객실 청소 서비스</div>
+<div class="item">실전 예문: *Housekeeping is really important when I stay for a week.*</div>
+<br>
+<div class="numbered"><strong>5.</strong> <strong>complimentary</strong> /ˌkɑːmplɪˈmentəri/ (형용사)</div>
+<div class="item">뜻: 무료로 제공되는 ("free"를 격식 있게 말할 때)</div>
+<div class="item">실전 예문: *Does the room come with complimentary breakfast?*</div>
+<br>
+<br>
+<p><strong>5. 📝 실전 복습 챌린지 (Practice)</strong></p>
+<br>
+<p><strong>Q1. (쉬움)</strong> 출장 갈 때의 평소 습관을 말해 보세요.</p>
+<p>"출장 가면 저는 먼저 호텔 위치를 확인해요."</p>
+<p>✅ 모범 답안: *When I go on business trips, I first check the hotel's location.*</p>
+<br>
+<p><strong>Q2. (보통)</strong> 동료에게 숙소 취향을 말해 보세요.</p>
+<p>"개인적으로 저는 Airbnb보다 호텔이 더 좋아요. 무슨 일이 생기면 직원이 도와주니까요."</p>
+<p>✅ 모범 답안: *Personally, I prefer hotels to Airbnbs because the staff can help me if something happens.*</p>
+<br>
+<p><strong>Q3. (어려움)</strong> 출장 숙소를 고르는 기준을 격식 있게 설명해 보세요.</p>
+<p>"출장 중에는 이동 시간을 최소화하려고 해서, 고객사 사무실과 가까운 호텔을 골라요. 그리고 무료 조식이 있는지도 확인해요."</p>
+<p>✅ 모범 답안: *On business trips, I try to minimize my commute, so I choose hotels in close proximity to the client's office. I also check if they offer complimentary breakfast.*</p>
+<br>
+<br>
+<p><strong>6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)</strong></p>
+<br>
+<p>✨ <strong>Good Job</strong></p>
+<p>> "But this amenity includes the facility, like the swimming pools, spa, and gym. Is that right?"</p>
+<br>
+<p>Joey가 한국식 '어메니티'(로션, 샴푸)와 영어 amenity(수영장, 헬스장 같은 시설)의 차이를 <strong>스스로 알아채고, 예시까지 들어 확인한 질문</strong>이에요. 튜터도 "that's a very good question"이라고 칭찬했죠. 이렇게 단어의 뜻 차이를 직접 묻는 태도가 실력을 가장 빨리 늘려 줍니다. 👏</p>
+<br>
+<p>🚀 <strong>내일의 한 문장</strong></p>
+<p>🗣️ *"How are your eyes doing? I hope you're taking it easy on them. By the way, when I travel, I always prefer hotels with a pool!"*</p>
+<br>
+<br>
+<p><strong>[성과 지표]</strong></p>
+<br>
+<p>📈 <strong>유창성 점수: 6.5 / 10</strong></p>
+<br>
+<p><strong>근거</strong></p>
+<div class="item">👍 수영장, 위치, 청소, 가족 이야기까지 <strong>긴 답변을 멈추지 않고 이어 가는 힘</strong>이 좋았어요. 특히 싱가포르 경험에서는 감정(lonely, happy)까지 잘 전달했어요.</div>
+<div class="item">👍 모르는 단어(mirror)가 나와도 "reflecting to window"처럼 돌려 말하며 끝까지 대화를 이어 갔어요.</div>
+<div class="item">🔧 습관을 말할 때 "I'm + 동작"이 반복되어 문장이 자주 걸려 넘어지듯 들렸어요.</div>
+<div class="item">🔧 호텔 하나를 주인공으로 말할 때 have에 s 소리가 빠졌어요("Every hotel have", "if their hotel have"). 주인공이 '그 호텔 하나'면 <strong>has</strong>로 말해요: *Every hotel has a different swimming pool.*</div>
+<div class="item">🔧 비슷한 소리 구분이 필요해요. <strong>on</strong>(짧게 '안')과 <strong>one</strong>('원'), 그리고 <strong>far</strong>의 f 소리를 연습해 보세요.</div>
+<br>
+<p>🎯 <strong>다음 수업 원포인트 액션 플랜</strong></p>
+<p>> <strong>"I'm"이 입에서 나오려는 순간, 뒤에 -ing가 없으면 'm을 빼고 바로 동작을 말하기!</strong></p>
+<p>> 수업 전에 *"I check… I go… I compare… I swim…"*을 소리 내어 5번 읽고 들어가세요. 🏊‍♂️</p></div>
+        </div>
+        <div id="tab-transcript" class="tab-content">
+            <div class="transcript"><span class="student">[Student]</span> Hello. Hello, teacher.
+
+<span class="tutor">[Tutor]</span> Hi, Joey.
+
+<span class="student">[Student]</span> Yeah, welcome back. [?]
+
+<span class="tutor">[Tutor]</span> Thank you. I hope you&#x27;ve had a good week.
+
+<span class="student">[Student]</span> Oh, yeah, of course. I&#x27;m good.
+
+<span class="tutor">[Tutor]</span> Lovely. Great.
+
+<span class="student">[Student]</span> How are you feeling now? Is it better?
+
+<span class="tutor">[Tutor]</span> Oh, I&#x27;m doing better. Yes, I have to use eye drops and I have to visit the doctor in a couple of weeks for a recheck. But other than that, the surgery went quite well and I&#x27;m already noticing some improvement in my eyesight. So it&#x27;s great.
+
+<span class="student">[Student]</span> I see. Just don&#x27;t look the textbook. I hope you are much better now.
+
+<span class="tutor">[Tutor]</span> Well, yeah, me too. But I&#x27;m fortunate that, um, basically my computer, and I have two screens, and the computer and the second screen are only six to eight inches away from my face. So there&#x27;s not a lot of squinting or bleariness or anything. Um, yeah, it&#x27;s really good. Um, I&#x27;ll have the second eye done in February, and then I&#x27;m done. Completely done.
+
+<span class="student">[Student]</span> Okay, I see. Good.
+
+<span class="tutor">[Tutor]</span> All right. If you&#x27;re ready, I have today&#x27;s topic up. Would you like to work on that today?
+
+<span class="student">[Student]</span> Oh, yes. No problem. Yeah. Today&#x27;s topic is... just a moment.
+
+<span class="tutor">[Tutor]</span> Yes. Yes. All right. [?]
+
+<span class="student">[Student]</span> Yeah. All right. That is about the hotel, using hotel amenities.
+
+<span class="tutor">[Tutor]</span> Very good reading. All right. So as usual, Joey, I&#x27;m going to ask you to look at the picture and try to describe it with as much detail as possible. Once again, you&#x27;re my last class, so take your time.
+
+<span class="student">[Student]</span> Okay, I see. Before I read that sentence, I have a question, teacher. Usually in Korea, the hotel in America is to only say their lotion and skin and small things. Like they give the hotel, give the item from the hotel.
+
+<span class="tutor">[Tutor]</span> Okay.
+
+<span class="student">[Student]</span> But this amenity includes the facility, like the swimming pools, spa, and gym. Is that right?
+
+<span class="tutor">[Tutor]</span> Yes. Yes, that&#x27;s a very good question. Yes, I understand that for Koreans, when you hear about amenities, as you said, it&#x27;s things like shaving cream, shampoo, body lotion.
+
+<span class="student">[Student]</span> Yes.
+
+<span class="tutor">[Tutor]</span> You get those in American hotels, but the amenities are the fitness room, the restaurant, the shuttle service. You got it. Excellent. Good background.
+
+<span class="student">[Student]</span> Yes, I can. I understand. And describe this picture.
+
+<span class="tutor">[Tutor]</span> Please, when you&#x27;re ready. Take your time.
+
+<span class="student">[Student]</span> I can see a picture and this picture describing a guy working out [?walking out] in a gym. He used a waiting machine and threw his arm there. [?] And he wore a blue shirt and black pants. And this picture, I guess, this is the reflecting to window. Yeah, reflecting to...
+
+<span class="tutor">[Tutor]</span> Why is that? [?]
+
+<span class="student">[Student]</span> It&#x27;s in the gym. Yeah, he can see it. [?]
+
+<span class="tutor">[Tutor]</span> Yeah. Okay. So the word you&#x27;re looking for, you&#x27;re kind of saying like reflecting window. Try this word. Reflection.
+
+<span class="student">[Student]</span> Reflection. And that is not window. And maybe...
+
+<span class="tutor">[Tutor]</span> No.
+
+<span class="student">[Student]</span> I forgot that word. And this is the...
+
+<span class="tutor">[Tutor]</span> Mirror.
+
+<span class="student">[Student]</span> Mirror.
+
+<span class="tutor">[Tutor]</span> Let&#x27;s try. Mirror. [?]
+
+<span class="student">[Student]</span> Yes, mirrors. This is reflecting mirrors.
+
+<span class="tutor">[Tutor]</span> Very good. Very good. No, you&#x27;re absolutely right. Most gyms have a mirror so that you can see your reflection while you&#x27;re working out. All right. That was great, Joey.
+
+<span class="student">[Student]</span> Thank you.
+
+<span class="tutor">[Tutor]</span> All right. Let&#x27;s get you to read the questions and respond for number two.
+
+<span class="student">[Student]</span> Okay. What kind of hotels do you usually stay in one business trips? What amenities do you typically include today? Typically includes. [?] Okay. Usually I&#x27;m selector sister to five star [?] and select the hotel, and the first thing I check the location because this is their business trip. So my purpose is work and task. So I focus on my office, my work. So usually I try to reduce time, waste time. So first I&#x27;m check there it is close to my office and it is close to my destination, and yeah, and select or clean and have a facility [?], yeah, in hotel. Yeah, I&#x27;m checking there.
+
+<span class="tutor">[Tutor]</span> I understand. Uh-huh. Yeah, and that&#x27;s pretty commonplace in many hotels around the world. They&#x27;ll often have a fitness center. They often have a pool. They might have a restaurant. Yeah. And sometimes they have like conference or meeting rooms. Yeah. If they host like, you know, conferences and things. All right. Very good. All right. So let&#x27;s get you to read question number three and respond.
+
+<span class="student">[Student]</span> Okay. What do you generally do during your free time on business trips? Explain [?is plain]. I love to swimming, so if I wake up in my hotel, I&#x27;m just go to the swimming pool and then I&#x27;m swimming one hour and take a shower and enjoy the spa and come back my, yeah, hotel and start a new day. So in the morning I used the spa and swimming, and after work I came back my hotel. Sometime I&#x27;m used to bar or sometime I&#x27;m just go outside because in the daytime I spend the time to work. So in the night or afternoon, I look around that city and get busy to great construction or architecture, etc. [?]
+
+<span class="tutor">[Tutor]</span> Yeah, I&#x27;m the same way. If I&#x27;m staying for a few days, I don&#x27;t like to just sit in my hotel room. I like to go out and explore. I had to spend an overnight in Tijuana, Mexico on the US border. I had a lovely view of the wall, the immigration wall. Oh, it&#x27;s ugly. But there were other things I got to do, like I went to a market and I looked around. So yeah, I&#x27;m that same way. I like to look around when I&#x27;m staying in places.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> All right. Fair enough. Before we go on to part two, I just want to help you with one word in question two.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> You said, &quot;What kind of hotels do you usually stay in one business trips?&quot; Now, it&#x27;s okay. There&#x27;s always confusion with O-N and O-N-E. And you pronounced it like the number one or like your currency. I&#x27;m going to get you to try this. On.
+
+<span class="student">[Student]</span> On. On business trips.
+
+<span class="tutor">[Tutor]</span> Very good. Yeah, no problem. I&#x27;ll put the sentence in with the soundbite.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Because it&#x27;s a very common mistake. The rest of it was great. You&#x27;re doing fine.
+
+<span class="student">[Student]</span> Okay, good. Yes.
+
+<span class="tutor">[Tutor]</span> All right. Let&#x27;s go on to part two.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> And let&#x27;s get you to read that first question and respond.
+
+<span class="student">[Student]</span> Okay. What is your favorite thing about staying in a hotel? Why do you enjoy that? My favorite thing is the swimming. So first I check if their hotel have a swimming pool because my hobby is to check the swimming pool in a hotel. Every hotel have a different swimming pool. So yeah, I&#x27;m correct my moment swimming pool [?] and sometimes I&#x27;m compare that facility or some how long stay, how long have a swimming pool lane [?rain], and yes, some hotel have outside in swimming pool and that swimming pool is there with their nature, nature, so it&#x27;s so beautiful. Sometimes in rain times, I&#x27;m swimming in a swimming pool, and in the night, I can stare at the sky during the swimming. That so beautiful. So yeah, first I check the swimming pool in my hotel.
+
+<span class="tutor">[Tutor]</span> Oh, I understand. A lot of people think it&#x27;s a special thing if you can swim in a pool at night. Sometimes the hotels don&#x27;t like you to do that, but it depends on the hotel. But the idea of being in the moonlight or seeing all the stars, yeah, that&#x27;s a wonderful thing. Very, very nice. Okay, let&#x27;s get you to read and respond to question number two.
+
+<span class="student">[Student]</span> Okay, what things do you consider when choosing a place to stay on a business trip? Why?
+
+<span class="tutor">[Tutor]</span> Okay, so you&#x27;ve already mentioned about it needs to have a pool.
+
+<span class="student">[Student]</span> Yes, and I checked the location because I will go to my visit trip office [?] 9 a.m. or more earlier because this is for the task. So if the hotel located in the far away from my office, it is a little problem because I don&#x27;t know the metro system or bus system, so I&#x27;m check the system and go to there. If that is they&#x27;re just traveling, I enjoy them, but it is the business trip, so I reduced my waste time. So I&#x27;m just first I check the location I wanted to work there. And the second is the clean room because 9 to 6 I go outside, I work in the office, so if I came back, I&#x27;m pleasure [?], yeah, clean my room and remake my bed and some things. So it is good if that hotel have a good clean service. That&#x27;s also consideration for me.
+
+<span class="tutor">[Tutor]</span> It can make a big difference. Even if you&#x27;re staying in an older hotel or motel, as long as it&#x27;s clean and well kept, it makes a big difference at the end of a long day. I would agree. What do you think about free breakfast?
+
+<span class="student">[Student]</span> Free breakfast? [?]
+
+<span class="tutor">[Tutor]</span> Free breakfast. [?]
+
+<span class="student">[Student]</span> Free breakfast? [?]
+
+<span class="tutor">[Tutor]</span> A free morning meal.
+
+<span class="student">[Student]</span> Ah, that is so special for me. I love it. Yeah, I love it, but, ah, sometimes it&#x27;s a problem for me because I accept my breakfast [?] because sometimes I travel with my family and that breakfast service is so great. And then I go outside, I can enjoy the local food or local some special food. So I&#x27;m just include people that I stayed seven days in hotel [?], I&#x27;m just include one or two day breakfast. And other things, I&#x27;m just using the local food because it is so special experience for me, our family.
+
+<span class="tutor">[Tutor]</span> Sure. Okay. Oh, sure. Uh-huh. I totally understand. When I was in Ensenada, Mexico, I got a free breakfast every day, which was wonderful because it was fresh Mexican food. And then when I walked through the neighborhood, you couldn&#x27;t put your arm out without hitting a fish taco stand. So if nothing else, I had a chance to try some really delicious foods. And sometimes those breakfasts can be very filling.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Okay. Now, question two says, what do you consider when choosing a place to stay? You&#x27;ve talked about the amenities. You&#x27;ve talked about the distance of the hotel to the office or vice versa.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> Are there any other things that you think about? I know you also mentioned about a clean room. Do you think about anything like shuttle service, Wi-Fi?
+
+<span class="student">[Student]</span> Yeah, Wi-Fi is so important. Because we use the roaming service. But without Wi-Fi [?Wi] we can contact the Internet. [?] So it is a limit to the world, yeah, travel.
+
+<span class="tutor">[Tutor]</span> Yeah, I know that some hotels, especially if they cater to businessmen, they have what is called a business center. And sometimes what this is, is it&#x27;s just an area or room in the hotel where you have access to a printer, a scanner, and some old-school people still use fax machines.
+
+<span class="student">[Student]</span> Yeah, you&#x27;re right.
+
+<span class="tutor">[Tutor]</span> I know that that is often something that people look for. Okay, now our last question talks about that most people like to stay in hotels, but others prefer to stay in short-term apartments or what are called hotel suites. When you&#x27;re traveling, are you okay in just a hotel room or do you prefer kind of a hotel suite?
+
+<span class="student">[Student]</span> I understand. Yeah, that&#x27;s a lot of questions. In my case, I love to stay in a hotel better than Airbnb. Yeah, everything has pros and cons. And Airbnb is possible to contact field [?] or more local culture as a making cook, able to making cook. But some emergency situation, I don&#x27;t have people to help. But hotel keep their staff every day and every hour. So if some emergency situation, I call the staff and just solve that problem. So usually when I travel to other country, I select the hotel better than Airbnb.
+
+<span class="tutor">[Tutor]</span> Yes, I understand. And you have to, you know, yeah, just for the sake of safety, I would agree with you.
+
+<span class="student">[Student]</span> Yeah.
+
+<span class="tutor">[Tutor]</span> Okay. I have a different question for you now.
+
+<span class="student">[Student]</span> Uh-huh.
+
+<span class="tutor">[Tutor]</span> You&#x27;re in a situation where right now you live in a dormitory during the week. You go home on the weekends.
+
+<span class="student">[Student]</span> Okay.
+
+<span class="tutor">[Tutor]</span> Because you&#x27;re already spending so much time away from your family, do you enjoy business trips? Or do you prefer business trips only on your work days? Like maybe you don&#x27;t want them going over your weekends with your family?
+
+<span class="student">[Student]</span> I understand. I have the same experience. Last year, I visited Singapore. And if possible, I came back on Friday. But it also has an option to stay on Sunday, only me. So first, I have a plan to stay on Sunday. But this week impossible to meet my family [?], so I just stay Saturday, but I canceled my flight and, yeah, because I feel lonely. That is so luxury hotel and have a good facility, have a good, great amenity, but I feel a little lonely and I don&#x27;t find the meaning of my life, my travel. So I cancel and pay a bit more and came back the Saturday. And just I meet the one day, Sunday I meet my family. I feel happy. So it&#x27;s better to with my family. Yeah.
+
+<span class="tutor">[Tutor]</span> Uh-huh. Yeah. Yeah. Family is important. Um, I know that when I traveled long term to teach English, I was gone an average of anywhere from a month to three months, and you really learn how valuable and meaningful family is to you. So I totally appreciate what you&#x27;re saying. All right, sir. All right. So the only thing we worked on today that I&#x27;ve caught so far is you talked about reflecting glass, and I helped you with the word reflection in the mirror. We worked on the difference between the number word one and the word on. And we had one slip of the tongue. You said, &quot;if the hotel is far away from the office,&quot; so we just wanted to use an F. Far.
+
+<span class="student">[Student]</span> Far. Far away. [?]
+
+<span class="tutor">[Tutor]</span> Yeah, very minor. So you did great, as usual. Did you have any questions or concerns?
+
+<span class="student">[Student]</span> Oh, I don&#x27;t have questions. Thank you for your question. [?] And I hope you&#x27;re feeling better.
+
+<span class="tutor">[Tutor]</span> Thank you. I&#x27;ll talk to you on Monday. Take care. Bye-bye.
+
+<span class="student">[Student]</span> Bye-bye, teacher. Have a nice day.</div>
+        </div>
+    </div>
+    <div class="toast" id="toast">✅ 프롬프트가 복사되었습니다!</div>
+    <script>
+        const REVIEW_PROMPT="너는 나의 영어 회화 복습 파트너야. 오늘 내 전화영어 수업 내용을 기반으로 대화하면서 복습을 도와줘.\n\n[오늘 수업 전사 내용]\n[Student] Hello. Hello, teacher.\n\n[Tutor] Hi, Joey.\n\n[Student] Yeah, welcome back. [?]\n\n[Tutor] Thank you. I hope you've had a good week.\n\n[Student] Oh, yeah, of course. I'm good.\n\n[Tutor] Lovely. Great.\n\n[Student] How are you feeling now? Is it better?\n\n[Tutor] Oh, I'm doing better. Yes, I have to use eye drops and I have to visit the doctor in a couple of weeks for a recheck. But other than that, the surgery went quite well and I'm already noticing some improvement in my eyesight. So it's great.\n\n[Student] I see. Just don't look the textbook. I hope you are much better now.\n\n[Tutor] Well, yeah, me too. But I'm fortunate that, um, basically my computer, and I have two screens, and the computer and the second screen are only six to eight inches away from my face. So there's not a lot of squinting or bleariness or anything. Um, yeah, it's really good. Um, I'll have the second eye done in February, and then I'm done. Completely done.\n\n[Student] Okay, I see. Good.\n\n[Tutor] All right. If you're ready, I have today's topic up. Would you like to work on that today?\n\n[Student] Oh, yes. No problem. Yeah. Today's topic is... just a moment.\n\n[Tutor] Yes. Yes. All right. [?]\n\n[Student] Yeah. All right. That is about the hotel, using hotel amenities.\n\n[Tutor] Very good reading. All right. So as usual, Joey, I'm going to ask you to look at the picture and try to describe it with as much detail as possible. Once again, you're my last class, so take your time.\n\n[Student] Okay, I see. Before I read that sentence, I have a question, teacher. Usually in Korea, the hotel in America is to only say their lotion and skin and small things. Like they give the hotel, give the item from the hotel.\n\n[Tutor] Okay.\n\n[Student] But this amenity includes the facility, like the swimming pools, spa, and gym. Is that right?\n\n[Tutor] Yes. Yes, that's a very good question. Yes, I understand that for Koreans, when you hear about amenities, as you said, it's things like shaving cream, shampoo, body lotion.\n\n[Student] Yes.\n\n[Tutor] You get those in American hotels, but the amenities are the fitness room, the restaurant, the shuttle service. You got it. Excellent. Good background.\n\n[Student] Yes, I can. I understand. And describe this picture.\n\n[Tutor] Please, when you're ready. Take your time.\n\n[Student] I can see a picture and this picture describing a guy working out [?walking out] in a gym. He used a waiting machine and threw his arm there. [?] And he wore a blue shirt and black pants. And this picture, I guess, this is the reflecting to window. Yeah, reflecting to...\n\n[Tutor] Why is that? [?]\n\n[Student] It's in the gym. Yeah, he can see it. [?]\n\n[Tutor] Yeah. Okay. So the word you're looking for, you're kind of saying like reflecting window. Try this word. Reflection.\n\n[Student] Reflection. And that is not window. And maybe...\n\n[Tutor] No.\n\n[Student] I forgot that word. And this is the...\n\n[Tutor] Mirror.\n\n[Student] Mirror.\n\n[Tutor] Let's try. Mirror. [?]\n\n[Student] Yes, mirrors. This is reflecting mirrors.\n\n[Tutor] Very good. Very good. No, you're absolutely right. Most gyms have a mirror so that you can see your reflection while you're working out. All right. That was great, Joey.\n\n[Student] Thank you.\n\n[Tutor] All right. Let's get you to read the questions and respond for number two.\n\n[Student] Okay. What kind of hotels do you usually stay in one business trips? What amenities do you typically include today? Typically includes. [?] Okay. Usually I'm selector sister to five star [?] and select the hotel, and the first thing I check the location because this is their business trip. So my purpose is work and task. So I focus on my office, my work. So usually I try to reduce time, waste time. So first I'm check there it is close to my office and it is close to my destination, and yeah, and select or clean and have a facility [?], yeah, in hotel. Yeah, I'm checking there.\n\n[Tutor] I understand. Uh-huh. Yeah, and that's pretty commonplace in many hotels around the world. They'll often have a fitness center. They often have a pool. They might have a restaurant. Yeah. And sometimes they have like conference or meeting rooms. Yeah. If they host like, you know, conferences and things. All right. Very good. All right. So let's get you to read question number three and respond.\n\n[Student] Okay. What do you generally do during your free time on business trips? Explain [?is plain]. I love to swimming, so if I wake up in my hotel, I'm just go to the swimming pool and then I'm swimming one hour and take a shower and enjoy the spa and come back my, yeah, hotel and start a new day. So in the morning I used the spa and swimming, and after work I came back my hotel. Sometime I'm used to bar or sometime I'm just go outside because in the daytime I spend the time to work. So in the night or afternoon, I look around that city and get busy to great construction or architecture, etc. [?]\n\n[Tutor] Yeah, I'm the same way. If I'm staying for a few days, I don't like to just sit in my hotel room. I like to go out and explore. I had to spend an overnight in Tijuana, Mexico on the US border. I had a lovely view of the wall, the immigration wall. Oh, it's ugly. But there were other things I got to do, like I went to a market and I looked around. So yeah, I'm that same way. I like to look around when I'm staying in places.\n\n[Student] Okay.\n\n[Tutor] All right. Fair enough. Before we go on to part two, I just want to help you with one word in question two.\n\n[Student] Okay.\n\n[Tutor] You said, \"What kind of hotels do you usually stay in one business trips?\" Now, it's okay. There's always confusion with O-N and O-N-E. And you pronounced it like the number one or like your currency. I'm going to get you to try this. On.\n\n[Student] On. On business trips.\n\n[Tutor] Very good. Yeah, no problem. I'll put the sentence in with the soundbite.\n\n[Student] Okay.\n\n[Tutor] Because it's a very common mistake. The rest of it was great. You're doing fine.\n\n[Student] Okay, good. Yes.\n\n[Tutor] All right. Let's go on to part two.\n\n[Student] Okay.\n\n[Tutor] And let's get you to read that first question and respond.\n\n[Student] Okay. What is your favorite thing about staying in a hotel? Why do you enjoy that? My favorite thing is the swimming. So first I check if their hotel have a swimming pool because my hobby is to check the swimming pool in a hotel. Every hotel have a different swimming pool. So yeah, I'm correct my moment swimming pool [?] and sometimes I'm compare that facility or some how long stay, how long have a swimming pool lane [?rain], and yes, some hotel have outside in swimming pool and that swimming pool is there with their nature, nature, so it's so beautiful. Sometimes in rain times, I'm swimming in a swimming pool, and in the night, I can stare at the sky during the swimming. That so beautiful. So yeah, first I check the swimming pool in my hotel.\n\n[Tutor] Oh, I understand. A lot of people think it's a special thing if you can swim in a pool at night. Sometimes the hotels don't like you to do that, but it depends on the hotel. But the idea of being in the moonlight or seeing all the stars, yeah, that's a wonderful thing. Very, very nice. Okay, let's get you to read and respond to question number two.\n\n[Student] Okay, what things do you consider when choosing a place to stay on a business trip? Why?\n\n[Tutor] Okay, so you've already mentioned about it needs to have a pool.\n\n[Student] Yes, and I checked the location because I will go to my visit trip office [?] 9 a.m. or more earlier because this is for the task. So if the hotel located in the far away from my office, it is a little problem because I don't know the metro system or bus system, so I'm check the system and go to there. If that is they're just traveling, I enjoy them, but it is the business trip, so I reduced my waste time. So I'm just first I check the location I wanted to work there. And the second is the clean room because 9 to 6 I go outside, I work in the office, so if I came back, I'm pleasure [?], yeah, clean my room and remake my bed and some things. So it is good if that hotel have a good clean service. That's also consideration for me.\n\n[Tutor] It can make a big difference. Even if you're staying in an older hotel or motel, as long as it's clean and well kept, it makes a big difference at the end of a long day. I would agree. What do you think about free breakfast?\n\n[Student] Free breakfast? [?]\n\n[Tutor] Free breakfast. [?]\n\n[Student] Free breakfast? [?]\n\n[Tutor] A free morning meal.\n\n[Student] Ah, that is so special for me. I love it. Yeah, I love it, but, ah, sometimes it's a problem for me because I accept my breakfast [?] because sometimes I travel with my family and that breakfast service is so great. And then I go outside, I can enjoy the local food or local some special food. So I'm just include people that I stayed seven days in hotel [?], I'm just include one or two day breakfast. And other things, I'm just using the local food because it is so special experience for me, our family.\n\n[Tutor] Sure. Okay. Oh, sure. Uh-huh. I totally understand. When I was in Ensenada, Mexico, I got a free breakfast every day, which was wonderful because it was fresh Mexican food. And then when I walked through the neighborhood, you couldn't put your arm out without hitting a fish taco stand. So if nothing else, I had a chance to try some really delicious foods. And sometimes those breakfasts can be very filling.\n\n[Student] Okay.\n\n[Tutor] Okay. Now, question two says, what do you consider when choosing a place to stay? You've talked about the amenities. You've talked about the distance of the hotel to the office or vice versa.\n\n[Student] Yeah.\n\n[Tutor] Are there any other things that you think about? I know you also mentioned about a clean room. Do you think about anything like shuttle service, Wi-Fi?\n\n[Student] Yeah, Wi-Fi is so important. Because we use the roaming service. But without Wi-Fi [?Wi] we can contact the Internet. [?] So it is a limit to the world, yeah, travel.\n\n[Tutor] Yeah, I know that some hotels, especially if they cater to businessmen, they have what is called a business center. And sometimes what this is, is it's just an area or room in the hotel where you have access to a printer, a scanner, and some old-school people still use fax machines.\n\n[Student] Yeah, you're right.\n\n[Tutor] I know that that is often something that people look for. Okay, now our last question talks about that most people like to stay in hotels, but others prefer to stay in short-term apartments or what are called hotel suites. When you're traveling, are you okay in just a hotel room or do you prefer kind of a hotel suite?\n\n[Student] I understand. Yeah, that's a lot of questions. In my case, I love to stay in a hotel better than Airbnb. Yeah, everything has pros and cons. And Airbnb is possible to contact field [?] or more local culture as a making cook, able to making cook. But some emergency situation, I don't have people to help. But hotel keep their staff every day and every hour. So if some emergency situation, I call the staff and just solve that problem. So usually when I travel to other country, I select the hotel better than Airbnb.\n\n[Tutor] Yes, I understand. And you have to, you know, yeah, just for the sake of safety, I would agree with you.\n\n[Student] Yeah.\n\n[Tutor] Okay. I have a different question for you now.\n\n[Student] Uh-huh.\n\n[Tutor] You're in a situation where right now you live in a dormitory during the week. You go home on the weekends.\n\n[Student] Okay.\n\n[Tutor] Because you're already spending so much time away from your family, do you enjoy business trips? Or do you prefer business trips only on your work days? Like maybe you don't want them going over your weekends with your family?\n\n[Student] I understand. I have the same experience. Last year, I visited Singapore. And if possible, I came back on Friday. But it also has an option to stay on Sunday, only me. So first, I have a plan to stay on Sunday. But this week impossible to meet my family [?], so I just stay Saturday, but I canceled my flight and, yeah, because I feel lonely. That is so luxury hotel and have a good facility, have a good, great amenity, but I feel a little lonely and I don't find the meaning of my life, my travel. So I cancel and pay a bit more and came back the Saturday. And just I meet the one day, Sunday I meet my family. I feel happy. So it's better to with my family. Yeah.\n\n[Tutor] Uh-huh. Yeah. Yeah. Family is important. Um, I know that when I traveled long term to teach English, I was gone an average of anywhere from a month to three months, and you really learn how valuable and meaningful family is to you. So I totally appreciate what you're saying. All right, sir. All right. So the only thing we worked on today that I've caught so far is you talked about reflecting glass, and I helped you with the word reflection in the mirror. We worked on the difference between the number word one and the word on. And we had one slip of the tongue. You said, \"if the hotel is far away from the office,\" so we just wanted to use an F. Far.\n\n[Student] Far. Far away. [?]\n\n[Tutor] Yeah, very minor. So you did great, as usual. Did you have any questions or concerns?\n\n[Student] Oh, I don't have questions. Thank you for your question. [?] And I hope you're feeling better.\n\n[Tutor] Thank you. I'll talk to you on Monday. Take care. Bye-bye.\n\n[Student] Bye-bye, teacher. Have a nice day.\n\n[AI 피드백]\n**0. 📌 Topic**\nTopic: Using Hotel Amenities on Business Trips\n\n---\n\n**1. 📊 오늘의 대화 요약 (Summary)**\n- 'Hotel amenities'를 주제로 헬스장 사진을 묘사하면서 **reflection / mirror**라는 단어를 익혔습니다.\n- Joey는 출장 호텔을 고르는 기준으로 **위치(사무실과의 거리), 수영장, 깨끗한 객실, Wi-Fi**를 꼽았습니다. 조식은 일부만 이용하고 나머지는 현지 음식을 즐긴다는 이야기와, Airbnb보다 호텔을 선호하는 이유(긴급 상황에 직원 도움)도 나눴습니다.\n- 마지막으로 작년 싱가포르 출장 때 주말 체류 일정을 취소하고, 비용을 조금 더 내고 가족에게 일찍 돌아온 경험을 이야기했습니다.\n\n---\n\n**2. 💬 유창성 업그레이드 (Fluency & Natural Flow)**\n\n**① 튜터의 눈 건강을 걱정할 때**\n- ❌ 학습자 원문 (As Said): \"Just don't look the textbook.\"\n- ✅ 자연스러운 표현 (Natural): \"Take it easy on your eyes, okay?\"\n- 💎 비즈니스 표현 (Professional): \"Please don't strain your eyes. Your recovery comes first.\"\n- 💡 코칭 포인트: \"Take it easy on your eyes\" sounds warm and caring, while \"don't look the textbook\" can sound like a command. Also, \"look\" needs \"at\" when you point to something: *look at the textbook*. \"Strain your eyes\" is the exact phrase native speakers use for tired eyes.\n  → \"Take it easy on your eyes\"는 따뜻하게 챙겨 주는 말로 들려요. 원문은 명령처럼 들릴 수 있어요. 그리고 무언가를 '보다'라고 할 때는 **look at + 대상**을 한 덩어리로 써요(look at the textbook). \"strain your eyes(눈을 혹사하다)\"는 원어민이 눈이 피곤할 때 딱 쓰는 표현이에요.\n\n**② 출장 중 시간 낭비를 줄이고 싶다고 할 때**\n- ❌ 학습자 원문 (As Said): \"So usually I try to reduce time, waste time.\"\n- ✅ 자연스러운 표현 (Natural): \"So I try not to waste any time getting around.\"\n- 💎 비즈니스 표현 (Professional): \"I try to minimize my commute so I can focus on work.\"\n- 💡 코칭 포인트: \"Try not to waste time\" is one natural chunk, so you don't need both \"reduce\" and \"waste.\" \"Minimize my commute\" sounds sharp and efficient in a business setting.\n  → \"try not to waste time\"을 한 덩어리로 말하면 reduce와 waste를 둘 다 쓸 필요가 없어요. \"minimize my commute(이동 시간을 최소화하다)\"는 비즈니스 자리에서 깔끔하고 효율적으로 들려요.\n\n**③ 호텔이 사무실에서 멀면 불편하다고 할 때**\n- ❌ 학습자 원문 (As Said): \"So if the hotel located in the far away from my office, it is a little problem\"\n- ✅ 자연스러운 표현 (Natural): \"If the hotel is far from my office, it's a bit of a hassle.\"\n- 💎 비즈니스 표현 (Professional): \"If the hotel is too far from the office, commuting becomes a real hassle.\"\n- 💡 코칭 포인트: Just say \"be far from ~\" as one chunk. \"Located in the far away\" is too heavy. \"A bit of a hassle\" is the natural way to say \"a little problem\" when something is annoying or inconvenient.\n  → '~에서 멀다'는 **be far from ~**을 통째로 외워 두세요. \"located in the far away\"는 너무 무겁게 들려요. '좀 번거롭다'는 \"a little problem\"보다 **a bit of a hassle**이 훨씬 자연스러워요. 튜터가 짚어 준 **far의 f 소리**(윗니를 아랫입술에 살짝 대고 바람을 내기)도 함께 연습해 보세요.\n\n**④ 아침 수영 루틴을 말할 때**\n- ❌ 학습자 원문 (As Said): \"I love to swimming, so if I wake up in my hotel...\"\n- ✅ 자연스러운 표현 (Natural): \"I love swimming, so when I wake up at the hotel, the first thing I do is hit the pool.\"\n- 💎 비즈니스 표현 (Professional): \"I'm a keen swimmer, so I usually start my day with a swim at the hotel pool.\"\n- 💡 코칭 포인트: Pick one chunk: \"love to swim\" or \"love swimming.\" Don't mix them. Use \"when\" for something that happens every day. \"If\" sounds like waking up might not happen!\n  → **love to swim** 또는 **love swimming** 중 하나만 고르세요. to 뒤에는 swim처럼 사전에 나오는 모양 그대로 붙여요. 매일 일어나는 일에는 if 대신 **when**을 써요. if를 쓰면 원어민 귀엔 \"혹시 일어나게 되면\"처럼 들려요.\n\n**⑤ Airbnb보다 호텔이 좋다고 할 때**\n- ❌ 학습자 원문 (As Said): \"In my case, I love to stay in a hotel better than Airbnb.\"\n- ✅ 자연스러운 표현 (Natural): \"Personally, I prefer hotels to Airbnbs.\"\n- 💎 비즈니스 표현 (Professional): \"For business travel, I generally opt for hotels over Airbnbs.\"\n- 💡 코칭 포인트: \"Prefer A to B\" is the go-to chunk for comparing two choices. \"Love ~ better than\" sounds a bit clunky. \"Opt for A over B\" sounds more polished and decisive.\n  → 두 가지를 비교할 때는 **prefer A to B**를 통째로 외워 두세요. \"love ~ better than\"은 살짝 덜컹거리게 들려요. **opt for A over B**는 더 세련되고 단호한 느낌을 줘요.\n\n---\n\n**3. 🔧 고질적 문법 '한 놈만 패기' (Target Grammar)**\n\nCategory: unnecessary \"be\" before action verbs (I'm + base verb)\n🎯 오늘의 패턴: \"내가 ~해요\"라고 말할 때 I'm을 붙이지 말고 **I + 동작**을 바로 붙이기\n\nJoey는 평소 습관이나 순서를 설명할 때 **I'm + go / check / compare**처럼 'm을 습관적으로 끼워 넣었어요. 원어민 귀에는 \"I'm go\"가 문장이 중간에 걸려 넘어지는 소리처럼 들려요.\n\n| ❌ 원문 (As Said) | ✅ 교정 (Corrected) |\n|---|---|\n| \"I'm just go to the swimming pool\" | I just go to the swimming pool. |\n| \"So first I'm check there it is close to my office\" | So first, I check if it's close to my office. |\n| \"sometimes I'm compare that facility\" | Sometimes I compare the facilities. |\n| \"so I'm check the system and go to there\" | So I check the system and go there. |\n| \"I'm just include one or two day breakfast\" | I just include breakfast for one or two days. |\n| \"sometime I'm just go outside\" | Sometimes I just go outside. |\n\n📌 **핵심 규칙**: 평소에 하는 일은 **I + 동작**을 바로 붙여요(I go, I check). I'm은 뒤에 **-ing가 붙거나(I'm swimming)** **기분·상태를 말할 때(I'm tired)**에만 써요.\n➕ 덤 팁: '~에 가다'는 **go there**(there 앞에 to 없음), '자주'는 **sometimes**(끝에 s까지)로 입에 붙여 두세요.\n\n🔁 **따라 읽기**\n🗣️ \"First, I check if the hotel is close to my office.\"\n🗣️ \"In the morning, I just go to the swimming pool.\"\n🗣️ \"Sometimes I compare the pools at different hotels.\"\n\n---\n\n**4. 📗 어휘 확장 (Vocabulary Vault)**\n\n1. **amenity** /əˈmenəti/ (명사)\n   - 뜻: 편의시설 (수영장, 헬스장, 셔틀 등. 한국식 '어메니티'보다 넓은 의미)\n   - 실전 예문: *The hotel's amenities include a gym and a business center.*\n\n2. **reflection** /rɪˈflekʃən/ (명사)\n   - 뜻: (거울·유리에 비친) 모습, 반사\n   - 실전 예문: *I could see my reflection in the meeting room window.*\n\n3. **proximity** /prɑːkˈsɪməti/ (명사)\n   - 뜻: 가까움, 근접성\n   - 실전 예문: *I chose this hotel for its proximity to the client's office.*\n\n4. **housekeeping** /ˈhaʊsˌkiːpɪŋ/ (명사)\n   - 뜻: (호텔) 객실 청소 서비스\n   - 실전 예문: *Housekeeping is really important when I stay for a week.*\n\n5. **complimentary** /ˌkɑːmplɪˈmentəri/ (형용사)\n   - 뜻: 무료로 제공되는 (\"free\"를 격식 있게 말할 때)\n   - 실전 예문: *Does the room come with complimentary breakfast?*\n\n---\n\n**5. 📝 실전 복습 챌린지 (Practice)**\n\n**Q1. (쉬움)** 출장 갈 때의 평소 습관을 말해 보세요.\n\"출장 가면 저는 먼저 호텔 위치를 확인해요.\"\n✅ 모범 답안: *When I go on business trips, I first check the hotel's location.*\n\n**Q2. (보통)** 동료에게 숙소 취향을 말해 보세요.\n\"개인적으로 저는 Airbnb보다 호텔이 더 좋아요. 무슨 일이 생기면 직원이 도와주니까요.\"\n✅ 모범 답안: *Personally, I prefer hotels to Airbnbs because the staff can help me if something happens.*\n\n**Q3. (어려움)** 출장 숙소를 고르는 기준을 격식 있게 설명해 보세요.\n\"출장 중에는 이동 시간을 최소화하려고 해서, 고객사 사무실과 가까운 호텔을 골라요. 그리고 무료 조식이 있는지도 확인해요.\"\n✅ 모범 답안: *On business trips, I try to minimize my commute, so I choose hotels in close proximity to the client's office. I also check if they offer complimentary breakfast.*\n\n---\n\n**6. ✨ 자신감 충전 & 내일의 미션 (Confidence & Mission)**\n\n✨ **Good Job**\n> \"But this amenity includes the facility, like the swimming pools, spa, and gym. Is that right?\"\n\nJoey가 한국식 '어메니티'(로션, 샴푸)와 영어 amenity(수영장, 헬스장 같은 시설)의 차이를 **스스로 알아채고, 예시까지 들어 확인한 질문**이에요. 튜터도 \"that's a very good question\"이라고 칭찬했죠. 이렇게 단어의 뜻 차이를 직접 묻는 태도가 실력을 가장 빨리 늘려 줍니다. 👏\n\n🚀 **내일의 한 문장**\n🗣️ *\"How are your eyes doing? I hope you're taking it easy on them. By the way, when I travel, I always prefer hotels with a pool!\"*\n\n---\n\n**[성과 지표]**\n\n📈 **유창성 점수: 6.5 / 10**\n\n**근거**\n- 👍 수영장, 위치, 청소, 가족 이야기까지 **긴 답변을 멈추지 않고 이어 가는 힘**이 좋았어요. 특히 싱가포르 경험에서는 감정(lonely, happy)까지 잘 전달했어요.\n- 👍 모르는 단어(mirror)가 나와도 \"reflecting to window\"처럼 돌려 말하며 끝까지 대화를 이어 갔어요.\n- 🔧 습관을 말할 때 \"I'm + 동작\"이 반복되어 문장이 자주 걸려 넘어지듯 들렸어요.\n- 🔧 호텔 하나를 주인공으로 말할 때 have에 s 소리가 빠졌어요(\"Every hotel have\", \"if their hotel have\"). 주인공이 '그 호텔 하나'면 **has**로 말해요: *Every hotel has a different swimming pool.*\n- 🔧 비슷한 소리 구분이 필요해요. **on**(짧게 '안')과 **one**('원'), 그리고 **far**의 f 소리를 연습해 보세요.\n\n🎯 **다음 수업 원포인트 액션 플랜**\n> **\"I'm\"이 입에서 나오려는 순간, 뒤에 -ing가 없으면 'm을 빼고 바로 동작을 말하기!**\n> 수업 전에 *\"I check… I go… I compare… I swim…\"*을 소리 내어 5번 읽고 들어가세요. 🏊‍♂️\n\n위 내용을 바탕으로:\n1. 먼저 오늘 수업에서 내가 틀렸거나 어색했던 표현을 하나 골라서, 관련된 상황을 영어로 질문해줘.\n2. 내가 영어로 대답하면, 자연스러운지 확인하고 더 나은 표현이 있으면 알려줘.\n3. 특히 \"반복 실수 패턴\"에서 지적된 부분을 집중적으로 연습시켜줘.\n4. 이런 식으로 오늘 배운 표현들을 하나씩 복습하자.\n5. 한국어 설명은 필요할 때만 간단히, 대화는 최대한 영어로 진행해줘.\n\n그럼 시작하자!";
+        function startReview(){navigator.clipboard.writeText(REVIEW_PROMPT).then(()=>{showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)}).catch(()=>{const t=document.createElement('textarea');t.value=REVIEW_PROMPT;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();setTimeout(()=>window.open('https://gemini.google.com/app','_blank'),600)})}
+        function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+        function switchTab(n){document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',n==='feedback'?i===0:i===1));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active')}
+    </script>
+</body>
+</html>
